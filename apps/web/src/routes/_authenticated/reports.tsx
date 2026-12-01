@@ -10,7 +10,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "cn"
 import { Page } from "@/components/page"
-import { Field, ListToolbar, Panel, Segmented, ToolbarSelect } from "@/components/panel"
+import { Field, ListToolbar, Panel, ToolbarSelect } from "@/components/panel"
 import { LoadError, LoadingList } from "@/components/states"
 import { Amount } from "@/components/finance-parts"
 import { isoDay } from "@/components/booking-parts"
@@ -121,20 +121,24 @@ function ReportsPage() {
         </Link>
       }
     >
+      {/* One card holds the page: filters, totals, chart and table (the one-card rule). */}
+      <Panel className="gap-5" holdsSections>
       <ListToolbar
         filters={
-          <div className="[&>div]:grid-cols-2 desk:max-w-[640px] desk:[&>div]:grid-cols-4">
-            <Segmented
-              label={t`Period`}
-              value={period}
-              onChange={setPeriod}
-              options={[
-                { key: "MONTH", label: <Trans>This month</Trans> },
-                { key: "THREE", label: <Trans>3 months</Trans> },
-                { key: "SIX", label: <Trans>6 months</Trans> },
-                { key: "CUSTOM", label: <Trans>Custom</Trans> },
-              ]}
-            />
+          // The same filter tabs as every other list.
+          <div role="group" aria-label={t`Period`} className="flex min-w-0 flex-wrap gap-2">
+            {(
+              [
+                ["MONTH", <Trans key="m">This month</Trans>],
+                ["THREE", <Trans key="3">3 months</Trans>],
+                ["SIX", <Trans key="6">6 months</Trans>],
+                ["CUSTOM", <Trans key="c">Custom</Trans>],
+              ] as const
+            ).map(([key, label]) => (
+              <button key={key} type="button" className="am-tab" aria-pressed={period === key} onClick={() => setPeriod(key)}>
+                {label}
+              </button>
+            ))}
           </div>
         }
       >
@@ -189,7 +193,7 @@ function ReportsPage() {
           )}
           <Chart rows={rows} lang={lang} monthLabel={(d) => dateFormat({ month: "short" }).format(d)} format={number} />
           {/* Four narrow columns that fit the card at any width: nothing scrolls sideways. */}
-          <section className="min-w-0 border border-border bg-card shadow-sm">
+          <section className="min-w-0 border border-border bg-card">
             <table className="w-full table-fixed border-collapse text-sm desk:text-[15px]">
               <thead>
                 <tr className="border-b border-border text-start text-[13px] font-semibold text-muted-foreground">
@@ -225,13 +229,15 @@ function ReportsPage() {
           </section>
         </>
       )}
+      </Panel>
     </Page>
   )
 }
 
 function Stat({ label, note, children }: { label: React.ReactNode; note?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="box-border flex h-full min-w-0 flex-col gap-1 border border-border bg-card px-5 py-6 shadow-sm">
+    // A tinted tile, not a card: it sits inside the page's one card.
+    <section className="box-border flex h-full min-w-0 flex-col gap-1 bg-secondary px-5 py-5">
       <span className="text-[15px] text-muted-foreground">{label}</span>
       {children}
       {note && <span className="mt-auto text-[13px] text-muted-foreground">{note}</span>}

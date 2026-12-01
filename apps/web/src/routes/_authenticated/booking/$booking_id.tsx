@@ -105,7 +105,7 @@ function BookingPage() {
   const checkIn = booking && accessToken && (
     <Button
       type="button"
-      className="h-14 w-full"
+      className="w-full"
       disabled={busy || !booking.ready_for_check_in}
       onClick={() => void run(() => checkInBooking(accessToken, booking.id), t`Guest checked in.`)}
     >
@@ -116,7 +116,7 @@ function BookingPage() {
   const checkOut = booking && accessToken && (
     <Button
       type="button"
-      className="h-14 w-full"
+      className="w-full"
       disabled={busy}
       onClick={() => void run(() => checkOutBooking(accessToken, booking.id), t`Guest checked out.`)}
     >

@@ -22,7 +22,7 @@ import { placeCounts } from "@/lib/places"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { OverdueChip, StatusBadge, TicketStatusChip, TypeLabel } from "@/components/place-shared"
-import { DetailRow, DetailsLink, PlaceStatusText, PriorityText, StatCard } from "@/components/home-parts"
+import { DetailRow, DetailsLink, PhoneReportBar, PlaceStatusText, PriorityText, StatCard } from "@/components/home-parts"
 import { Page } from "@/components/page"
 import { Amount } from "@/components/finance-parts"
 import { AddBookingPopup } from "@/components/booking-form"
@@ -266,15 +266,16 @@ function ManagerHome() {
       {/* The figures, then the places in one card. */}
       <div className="flex min-w-0 flex-col gap-4 desk:gap-6">
         <div className="min-w-0">
-          <div className="grid items-start gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))]">
+          <div className="grid items-stretch gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))]">
             <StatCard
               compactOnPhone
               icon={<Wrench strokeWidth={1.8} />}
               iconTone="warn"
               title={<Trans>Tickets waiting for your review</Trans>}
               value={number(pendingCount)}
+              // No note until the figures arrive: "nothing" before they load would be untrue.
               note={
-                oldestDays === null ? (
+                pending === null ? null : oldestDays === null ? (
                   <Trans>Nothing to review.</Trans>
                 ) : oldestDays === 0 ? (
                   <Trans>The oldest arrived today</Trans>
@@ -309,7 +310,7 @@ function ManagerHome() {
               iconTone="info"
               title={<Trans>Bookings today</Trans>}
               value={number(checkIns + checkOuts)}
-              note={arrivalsNote(checkIns, checkOuts)}
+              note={loading ? null : arrivalsNote(checkIns, checkOuts)}
               details={checkIns + checkOuts > 0 ? <TodayDetails rows={today} /> : undefined}
               // Who arrives and leaves today is the morning's first question: up to three show at once.
               startOpen={checkIns + checkOuts > 0 && checkIns + checkOuts <= 3}
@@ -321,7 +322,7 @@ function ManagerHome() {
               title={<Trans>Maintenance spending in {month}</Trans>}
               value={loading ? <Skeleton className="h-10 w-20" /> : percent === null ? "—" : `${f.number(percent)}%`}
               note={
-                percent === null ? (
+                loading ? null : percent === null ? (
                   <Trans>No monthly budget is set.</Trans>
                 ) : (
                   <Trans>
@@ -355,8 +356,10 @@ function ManagerHome() {
                 ) : undefined
               }
             />
-            {/* Not compact on the phone: the amount is too wide to share a row with the title. */}
+            {/* Compact on the phone like the cards above, with the amount on its own line. */}
             <StatCard
+              compactOnPhone
+              wideValue
               icon={<TrendingUp strokeWidth={1.8} />}
               iconTone="info"
               title={<Trans>Profit in {month}</Trans>}
@@ -368,8 +371,8 @@ function ManagerHome() {
                   </Trans>
                 )
               }
-              details={
-                <Link to="/reports" className="no-underline">
+              link={
+                <Link to="/reports" className="inline-flex min-h-11 items-center no-underline">
                   <DetailsLink>
                     <Trans>Financial reports</Trans>
                     <ChevronLeft aria-hidden="true" className="size-4 ltr:rotate-180" />
@@ -398,7 +401,7 @@ function ManagerHome() {
           ) : places.length === 0 ? (
             <div className="flex flex-col items-start gap-3 border border-dashed border-border p-[18px]">
               <span className="text-muted-foreground">
-                <Trans>Add your first property to see it here.</Trans>
+                <Trans>Add your first place to see it here.</Trans>
               </span>
               <Link to="/place/new" className={cn(buttonVariants(), "no-underline")}>
                 <Trans>Add place</Trans>
@@ -535,13 +538,6 @@ function WorkerHome() {
         </Button>
       }
     >
-      {/* On the phone the worker's main action sits just above the tabs, in thumb reach. */}
-      <div className="fixed inset-x-0 bottom-[calc(68px+env(safe-area-inset-bottom))] z-20 border-t border-border bg-card px-4 py-3 desk:hidden">
-        <Button type="button" className="w-full" onClick={() => setReporting(true)}>
-          <Camera aria-hidden="true" strokeWidth={1.8} />
-          <Trans>Report damage</Trans>
-        </Button>
-      </div>
       {/* With one place the report starts on it; otherwise the worker picks the place. */}
       {reporting && (
         <ReportPopup
@@ -553,14 +549,22 @@ function WorkerHome() {
           }}
         />
       )}
-      <div className="grid items-start gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]">
+      {/* The same cards as the manager's home: icon, compact on the phone, one even row. */}
+      <div className="grid items-stretch gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]">
         <StatCard
+          compactOnPhone
+          icon={<Wrench strokeWidth={1.8} />}
+          iconTone="warn"
           title={<Trans>My open tasks</Trans>}
           value={loading(tasks, tasksError) ? <Skeleton className="h-10 w-16" /> : tasksError ? "—" : f.number(tasks?.total ?? 0)}
           note={
-            overdue === 0
-              ? <Trans>None of them is overdue</Trans>
-              : plural(overdue, { one: "One of them is overdue", other: "# of them are overdue" })
+            loading(tasks, tasksError) || tasksError
+              ? null
+              : (tasks?.total ?? 0) === 0
+                ? <Trans>No open tasks.</Trans>
+                : overdue === 0
+              ? <Trans>None of them is overdue.</Trans>
+              : plural(overdue, { one: "One of them is overdue.", other: "# of them are overdue." })
           }
           details={
             tasks && tasks.items.length > 0 ? (
@@ -595,6 +599,9 @@ function WorkerHome() {
           }
         />
         <StatCard
+          compactOnPhone
+          icon={<CalendarDays strokeWidth={1.8} />}
+          iconTone="info"
           title={<Trans>Guests arriving today</Trans>}
           value={loading(dashboard, dashboardError) ? <Skeleton className="h-10 w-16" /> : dashboardError ? "—" : f.number(checkIns)}
           note={
@@ -605,6 +612,9 @@ function WorkerHome() {
           details={today && today.checkIns.length > 0 ? <TodayDetails rows={{ checkIns: today.checkIns, checkOuts: [] }} /> : undefined}
         />
         <StatCard
+          compactOnPhone
+          icon={<Building2 strokeWidth={1.8} />}
+          iconTone="good"
           title={<Trans>My places</Trans>}
           value={loading(places, placesError) ? <Skeleton className="h-10 w-16" /> : placesError ? "—" : f.number(places?.length ?? 0)}
           note={
@@ -629,8 +639,7 @@ function WorkerHome() {
           }
         />
       </div>
-      {/* Room at the end for that action bar, so it never covers the last card. */}
-      <div aria-hidden="true" className="h-[68px] desk:hidden" />
+      <PhoneReportBar onClick={() => setReporting(true)} />
     </Page>
   )
 }

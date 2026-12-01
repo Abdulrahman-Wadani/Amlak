@@ -8,7 +8,7 @@ import { apiPage } from "@/lib/api"
 import { roleLabel } from "@/lib/nav"
 import { useFormat } from "@/lib/format"
 import { Page } from "@/components/page"
-import { FilterTabs, Initial, ListFooter, ListToolbar, Panel, ToolbarSearch, ToolbarSelect } from "@/components/panel"
+import { EmailText, FilterTabs, Initial, ListFooter, ListToolbar, Panel, ToolbarSearch, ToolbarSelect } from "@/components/panel"
 import { UserStatusChip } from "@/components/place-shared"
 import { EmptyState, LoadError, LoadingList } from "@/components/states"
 import { LIMITS } from "@/lib/limits"
@@ -161,8 +161,8 @@ function AdminUsers() {
                       <span className="font-semibold [overflow-wrap:anywhere]">
                         {user.id === me?.id ? t`${user.fullname} (you)` : user.fullname}
                       </span>
-                      <span dir="ltr" className="text-start text-[13px] text-muted-foreground [overflow-wrap:anywhere]">
-                        {user.email}
+                      <span dir="ltr" className="text-start text-[13px] text-muted-foreground">
+                        <EmailText email={user.email} />
                       </span>
                     </span>
                   </span>

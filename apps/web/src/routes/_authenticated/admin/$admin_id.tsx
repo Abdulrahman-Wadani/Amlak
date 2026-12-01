@@ -167,7 +167,7 @@ function AdminUser() {
                   rows={[
                     { label: <Trans>Role</Trans>, value: roleLabel(user.role) },
                     { label: <Trans>Status</Trans>, value: <UserStatusChip status={user.status} /> },
-                    { label: <Trans>Signed up</Trans>, value: date(user.created_at, { day: "numeric", month: "long", year: "numeric" }) },
+                    { label: <Trans>Joined</Trans>, value: date(user.created_at, { day: "numeric", month: "long", year: "numeric" }) },
                     { label: <Trans>Language</Trans>, value: LANGUAGE_NAMES[user.preferred_language] },
                     ...(user.role === "WORKER"
                       ? [

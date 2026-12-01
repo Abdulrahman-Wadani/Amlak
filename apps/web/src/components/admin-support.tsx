@@ -147,7 +147,7 @@ export function AdminSupport({ chosen }: { chosen?: string }) {
                         // On the phone the request sits under the list: bring it into view.
                         requestAnimationFrame(() => detail.current?.scrollIntoView({ block: "start", behavior: "smooth" }))
                       }}
-                      className={`am-lift box-border flex min-w-0 cursor-pointer flex-col gap-1 border bg-card p-3.5 text-start shadow-sm ${on ? "border-primary outline-1 outline-primary" : "border-border"}`}
+                      className={`am-lift box-border flex min-w-0 cursor-pointer flex-col gap-1 border bg-card p-3.5 text-start shadow-sm ${on ? "border-primary bg-primary/5 ring-1 ring-primary ring-inset" : "border-border"}`}
                     >
                       <span className="flex items-start justify-between gap-3">
                         <span dir="auto" className="min-w-0 font-semibold [overflow-wrap:anywhere]">

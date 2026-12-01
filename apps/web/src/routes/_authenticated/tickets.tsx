@@ -13,6 +13,7 @@ import { CompletePopup } from "@/components/complete-form"
 import { FilterTabs, ListFooter, ListToolbar, Panel, ToolbarSelect } from "@/components/panel"
 import { EmptyState, LoadError, LoadingList } from "@/components/states"
 import { TaskCard, TicketCard, useTicketNames } from "@/components/ticket-parts"
+import { PhoneReportBar } from "@/components/home-parts"
 
 export const Route = createFileRoute("/_authenticated/tickets")({
   // Admins cannot list tickets (GET /tickets is for Managers and Workers).
@@ -119,6 +120,9 @@ function ManagerTickets() {
       title={<Trans>Maintenance tickets</Trans>}
       phoneTitle={<Trans>Maintenance</Trans>}
       description={summary}
+      // On the phone, Add sits in the top bar as on Places, Bookings and the other lists.
+      phoneActions={false}
+      phoneEnd={{ label: t`Add ticket`, icon: "plus", onClick: () => setAdding(true) }}
       actions={
         <Button type="button" onClick={() => setAdding(true)}>
           <Plus aria-hidden="true" />
@@ -328,6 +332,7 @@ function MyTasks() {
         )}
 
       </Panel>
+      <PhoneReportBar onClick={() => setReporting(true)} />
     </Page>
   )
 }

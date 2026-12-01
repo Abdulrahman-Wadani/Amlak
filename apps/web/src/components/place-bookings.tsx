@@ -56,6 +56,7 @@ import { AddBookingPopup } from "@/components/booking-form"
 import { useAuth } from "@/lib/auth"
 import { S } from "@/lib/dom-style"
 import { dateFormat, formatAmount } from "@/lib/format"
+import { useStayText } from "@/components/booking-parts"
 
 type Issue = { path: (string | number)[]; message?: string }
 
@@ -140,6 +141,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
   const locale = i18n.locale === "ar" ? "ar" : "en"
   const monthName = dateFormat(locale, { month: "long", year: "numeric" })
   const dayName = dateFormat(locale, { month: "long", day: "numeric" })
+  const stayText = useStayText()
 
   // shortcut: the month filter runs on loaded pages (100 at a time); move from/to into the query when a place passes that
   const monthRange =
@@ -202,17 +204,8 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
     cancelMutation.mutate({ bookingId: cancelling?.id ?? "", reason: reason.trim() })
   }
 
-  const stayLabel = (booking: Booking) => {
-    const from = new Date(`${booking.check_in_date}T00:00:00`)
-    const to = new Date(`${booking.check_out_date}T00:00:00`)
-    const day = dateFormat(locale, { day: "numeric" })
-    const month = dateFormat(locale, { month: "long" })
-    const sameMonth =
-      from.getFullYear() === to.getFullYear() && from.getMonth() === to.getMonth()
-    return sameMonth
-      ? `${day.format(from)} – ${day.format(to)} ${month.format(to)}`
-      : `${day.format(from)} ${month.format(from)} – ${day.format(to)} ${month.format(to)}`
-  }
+  // The same "29 November – 4 December" as the calendar's list and the booking page.
+  const stayLabel = (booking: Booking) => stayText(booking, false)
 
   return (
     <Card
@@ -291,7 +284,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
           <Alert variant="destructive">
             <CircleAlert />
             <AlertTitle>
-              <Trans>We could not load the bookings for this property.</Trans>
+              <Trans>We could not load the bookings for this place.</Trans>
             </AlertTitle>
           </Alert>
         ) : bookingsQuery.isPending ? (
@@ -309,7 +302,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
                 {monthRange ? (
                   <Trans>No bookings in this month.</Trans>
                 ) : (
-                  <Trans>No bookings for this property yet.</Trans>
+                  <Trans>No bookings for this place yet.</Trans>
                 )}
               </EmptyTitle>
               <EmptyDescription>
@@ -373,11 +366,11 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
                           setConfirmStay({ booking, action: "check-in" })
                         }}
                       >
-                        <Trans>Check in</Trans>
+                        <Trans>Check in guest</Trans>
                       </Button>
                       <Button
                         type="button"
-                        variant="outline"
+                        variant="destructive"
                         size="sm"
                         className="am-btn"
                         disabled={busy}
@@ -399,7 +392,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
                         setConfirmStay({ booking, action: "check-out" })
                       }}
                     >
-                      <Trans>Check out</Trans>
+                      <Trans>Check out guest</Trans>
                     </Button>
                   )}
                 </div>

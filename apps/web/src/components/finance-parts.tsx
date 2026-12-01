@@ -50,7 +50,8 @@ export function Amount({
   const { number, currency: label } = useFormat()
   return (
     <span className={`whitespace-nowrap ${className}`}>
-      <span className={`font-mono tabular-nums ${bold ? "font-bold" : ""}`}>{number(value, moneyDigits(value))}</span>{" "}
+      <span className={`font-mono tabular-nums ${bold ? "font-bold" : ""}`}>{number(value, moneyDigits(value))}</span>
+      {"\u00A0"}
       {/* The currency in the text face: the Arabic symbol in mono read like code. */}
       <span className={`font-sans text-[0.8em] ${bold ? "font-semibold" : ""}`}>{label(currency)}</span>
     </span>

@@ -130,7 +130,9 @@ function PlaceDetailPage() {
 
   const where = place && (
     <>
-      <TypeLabel type={place.place_type} />, {place.city}
+      <TypeLabel type={place.place_type} />
+      {t`, `}
+      {place.city}
     </>
   )
 
@@ -365,7 +367,7 @@ function AssetsPanel({
       ) : assets.length === 0 ? (
         <p className="m-0 border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
           {isManager ? (
-            <Trans>No assets yet. Add an asset to start tracking this property.</Trans>
+            <Trans>No assets yet. Add an asset to start tracking this place.</Trans>
           ) : (
             <Trans>No assets yet.</Trans>
           )}

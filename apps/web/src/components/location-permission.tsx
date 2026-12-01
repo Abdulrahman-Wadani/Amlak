@@ -24,7 +24,7 @@ export function LocationPermission({
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
       <DialogContent
         showCloseButton={false}
-        className="box-border flex max-w-[calc(100%-2rem)] flex-col gap-4 rounded-none border border-border bg-card p-5 shadow-sm ring-0 sm:max-w-[520px] desk:p-8"
+        className="box-border flex max-w-[calc(100%-2rem)] flex-col gap-4 rounded-none border border-border bg-card p-5 shadow-lg ring-0 sm:max-w-[520px] desk:p-8"
       >
         <div className="flex flex-col items-center gap-4 px-2 py-6 text-center">
           <span aria-hidden="true" className="flex size-20 items-center justify-center rounded-full bg-secondary text-primary">

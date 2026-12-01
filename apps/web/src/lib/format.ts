@@ -59,7 +59,8 @@ export function currencyLabel(code: string) {
  * ("2,370.50 SAR"). The one money format; use it instead of formatMoney.
  */
 export function formatAmount(value: number, currency: string, lang: string) {
-  return `${formatNumber(value, lang, moneyDigits(value))} ${currencyLabel(currency)}`
+  // A no-break space: the amount and its currency never split across lines.
+  return `${formatNumber(value, lang, moneyDigits(value))}\u00A0${currencyLabel(currency)}`
 }
 
 /** A date (by default "Nov 10, 2026", in Arabic with Western digits); pass options for times. */

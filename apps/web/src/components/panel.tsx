@@ -650,3 +650,19 @@ export function Segmented<K extends string>({
     </div>
   )
 }
+
+/**
+ * An email that may wrap: it breaks after the "@" first (worker.audit@ /
+ * example.com), not in the middle of a word, and only then wherever it must.
+ */
+export function EmailText({ email }: { email: string }) {
+  const at = email.indexOf("@")
+  if (at < 0) return <bdi dir="ltr">{email}</bdi>
+  return (
+    <bdi dir="ltr" className="[overflow-wrap:break-word]">
+      {email.slice(0, at + 1)}
+      <wbr />
+      {email.slice(at + 1)}
+    </bdi>
+  )
+}

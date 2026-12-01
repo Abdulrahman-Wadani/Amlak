@@ -7,6 +7,7 @@ import type { User } from "@amlak/shared"
 import { storedUser, useAuth } from "@/lib/auth"
 import { apiAllPages, sendAnnouncement } from "@/lib/api"
 import { roleLabel } from "@/lib/nav"
+import { useFormat } from "@/lib/format"
 import { focusFirstInvalid } from "@/lib/focus"
 import { errorMessage } from "@/lib/errors"
 import { LIMITS, tooLong } from "@/lib/limits"
@@ -37,6 +38,7 @@ const MAX_IDS = 1000
  */
 function Announcements() {
   const { accessToken } = useAuth()
+  const { lang } = useFormat()
   const [audience, setAudience] = useState<Audience>("EVERYONE")
   const [titleEn, setTitleEn] = useState("")
   const [messageEn, setMessageEn] = useState("")
@@ -231,18 +233,25 @@ function Announcements() {
                   </div>
                 </Field>
               )}
-              <Field id="a-title-en" required label={<Trans>Title in English</Trans>} error={errors.titleEn}>
-                <Input id="a-title-en" maxLength={LIMITS.title} lang="en" dir="ltr" value={titleEn} onChange={(e) => setTitleEn(e.target.value)} {...invalid("titleEn", "a-title-en")} />
-              </Field>
-              <Field id="a-text-en" required label={<Trans>Text in English</Trans>} error={errors.messageEn}>
-                <Textarea id="a-text-en" maxLength={LIMITS.message} lang="en" dir="ltr" rows={3} value={messageEn} onChange={(e) => setMessageEn(e.target.value)} {...invalid("messageEn", "a-text-en")} />
-              </Field>
-              <Field id="a-title-ar" required label={<Trans>Title in Arabic</Trans>} error={errors.titleAr}>
-                <Input id="a-title-ar" maxLength={LIMITS.title} lang="ar" dir="rtl" value={titleAr} onChange={(e) => setTitleAr(e.target.value)} {...invalid("titleAr", "a-title-ar")} />
-              </Field>
-              <Field id="a-text-ar" required label={<Trans>Text in Arabic</Trans>} error={errors.messageAr}>
-                <Textarea id="a-text-ar" maxLength={LIMITS.message} lang="ar" dir="rtl" rows={3} value={messageAr} onChange={(e) => setMessageAr(e.target.value)} {...invalid("messageAr", "a-text-ar")} />
-              </Field>
+              {/* Each language's two fields together, the interface language's first. */}
+              <div className="flex flex-col gap-4">
+                <div className={`flex flex-col gap-4 ${lang === "ar" ? "order-2" : ""}`}>
+                  <Field id="a-title-en" required label={<Trans>Title in English</Trans>} error={errors.titleEn}>
+                    <Input id="a-title-en" maxLength={LIMITS.title} lang="en" dir="ltr" value={titleEn} onChange={(e) => setTitleEn(e.target.value)} {...invalid("titleEn", "a-title-en")} />
+                  </Field>
+                  <Field id="a-text-en" required label={<Trans>Text in English</Trans>} error={errors.messageEn}>
+                    <Textarea id="a-text-en" maxLength={LIMITS.message} lang="en" dir="ltr" rows={3} value={messageEn} onChange={(e) => setMessageEn(e.target.value)} {...invalid("messageEn", "a-text-en")} />
+                  </Field>
+                </div>
+                <div className="flex flex-col gap-4">
+                  <Field id="a-title-ar" required label={<Trans>Title in Arabic</Trans>} error={errors.titleAr}>
+                    <Input id="a-title-ar" maxLength={LIMITS.title} lang="ar" dir="rtl" value={titleAr} onChange={(e) => setTitleAr(e.target.value)} {...invalid("titleAr", "a-title-ar")} />
+                  </Field>
+                  <Field id="a-text-ar" required label={<Trans>Text in Arabic</Trans>} error={errors.messageAr}>
+                    <Textarea id="a-text-ar" maxLength={LIMITS.message} lang="ar" dir="rtl" rows={3} value={messageAr} onChange={(e) => setMessageAr(e.target.value)} {...invalid("messageAr", "a-text-ar")} />
+                  </Field>
+                </div>
+              </div>
               {error && (
                 <p role="alert" className="m-0 flex items-center gap-1.5 text-[13px] text-destructive">
                   <CircleAlert aria-hidden="true" className="size-3.5 shrink-0" />

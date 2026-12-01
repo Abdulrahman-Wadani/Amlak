@@ -161,7 +161,9 @@ function ExpensesPage() {
               <Trans>Financial reports</Trans>
             </Link>
           }
+          // No tabs when "All" would be the only one.
           filters={
+            !CATEGORIES.some((c) => countFor(c) > 0 || filter === c) ? undefined : (
             <FilterTabs
               label={t`Filter by category`}
               value={filter}
@@ -172,6 +174,7 @@ function ExpensesPage() {
                 ...CATEGORIES.filter((c) => countFor(c) > 0 || filter === c).map((c) => ({ key: c as Filter, label: categoryLabel(c), count: countFor(c) })),
               ]}
             />
+            )
           }
         >
           <ToolbarSelect id="expense-place" label={t`Place`} value={placeId} onChange={setPlaceId}>

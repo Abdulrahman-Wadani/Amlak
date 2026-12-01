@@ -1,7 +1,8 @@
 import { useId, useState, type ReactNode } from "react"
 import { Trans } from "@lingui/react/macro"
 import { Link } from "@tanstack/react-router"
-import { ChevronDown, ChevronRight, ChevronUp, TriangleAlert } from "lucide-react"
+import { Camera, ChevronDown, ChevronRight, ChevronUp, TriangleAlert } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 const MONO = "font-mono tabular-nums"
 
@@ -21,6 +22,8 @@ export function StatCard({
   bar,
   details,
   startOpen = false,
+  link,
+  wideValue = false,
 }: {
   title: ReactNode
   value: ReactNode
@@ -33,6 +36,10 @@ export function StatCard({
   details?: ReactNode
   /** Show the details at once (a short list worth seeing without a tap). */
   startOpen?: boolean
+  /** A link at the bottom instead of Details, when there is only one place to go. */
+  link?: ReactNode
+  /** Compact phone layout with the figure on its own line (an amount is too wide to share it). */
+  wideValue?: boolean
 }) {
   // Null until the user toggles it: until then startOpen decides, even when it
   // only turns true after the figures load.
@@ -55,8 +62,8 @@ export function StatCard({
       <div className="am-fill h-full bg-good" style={{ width: `${Math.min(100, Math.max(0, bar))}%` }} />
     </div>
   )
-  // Cards in a row share one minimum height, so closed they line up; the grid
-  // aligns them to the top, so opening Details lengthens this card only.
+  // Cards in a row stretch to the tallest one, so the row stays even when one
+  // card's details are open; Details and links are pinned to the bottom.
   return (
     <section
       className={`box-border flex min-h-(--stat-min-h) min-w-0 flex-col border border-border bg-card shadow-sm ${compactOnPhone ? "gap-1 p-[18px] desk:gap-2 desk:p-6" : "gap-2 p-6"}`}
@@ -67,10 +74,16 @@ export function StatCard({
             {iconBox}
             <div className="flex min-w-0 flex-1 flex-col leading-[1.45]">
               <span className="text-sm text-muted-foreground">{title}</span>
+              {!wideValue && <span className="text-[13px] text-muted-foreground">{note}</span>}
+            </div>
+            {!wideValue && <span className={`text-[30px] leading-none font-bold ${MONO}`}>{value}</span>}
+          </div>
+          {wideValue && (
+            <div className="flex flex-col gap-0.5 pt-2">
+              <span className={`text-[26px] leading-[1.2] font-bold ${MONO}`}>{value}</span>
               <span className="text-[13px] text-muted-foreground">{note}</span>
             </div>
-            <span className={`text-[30px] leading-none font-bold ${MONO}`}>{value}</span>
-          </div>
+          )}
           {progress}
         </div>
       )}
@@ -83,6 +96,7 @@ export function StatCard({
         <span className="text-sm text-muted-foreground">{note}</span>
         {progress}
       </div>
+      {link && <div className="mt-auto pt-1">{link}</div>}
       {details && (
         // Pinned to the bottom, so "Details" is on the same line in every card of a row.
         <div className="mt-auto flex flex-col [gap:inherit]">
@@ -177,4 +191,23 @@ export function PlaceStatusText({ status }: { status: string }) {
 /** A link at the end of a card's details ("Review tickets", "Open my tasks"). */
 export function DetailsLink({ children }: { children: ReactNode }) {
   return <span className="inline-flex items-center gap-1 pt-2 text-sm font-semibold">{children}</span>
+}
+
+/**
+ * The worker's Report damage on the phone: a bar just above the tabs, in thumb
+ * reach, on Home and My tasks alike. Put it last in the page: it also leaves
+ * room at the end so it never covers the last card.
+ */
+export function PhoneReportBar({ onClick }: { onClick: () => void }) {
+  return (
+    <>
+      <div aria-hidden="true" className="h-[68px] desk:hidden" />
+      <div className="fixed inset-x-0 bottom-[calc(68px+env(safe-area-inset-bottom))] z-20 border-t border-border bg-card px-4 py-3 desk:hidden">
+        <Button type="button" className="w-full" onClick={onClick}>
+          <Camera aria-hidden="true" strokeWidth={1.8} />
+          <Trans>Report damage</Trans>
+        </Button>
+      </div>
+    </>
+  )
 }

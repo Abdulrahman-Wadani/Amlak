@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from "react"
-import { useNavigate } from "@tanstack/react-router"
+import { useRef, useState, type FormEvent } from "react"
+import { useBlocker, useNavigate } from "@tanstack/react-router"
 import { Trans } from "@lingui/react/macro"
 import { t } from "@lingui/core/macro"
 import { CircleAlert } from "lucide-react"
@@ -49,6 +49,17 @@ export function ContentForm({ token, page }: { token: string; page?: WebContent 
   const [busy, setBusy] = useState(false)
   const [unpublishing, setUnpublishing] = useState(false)
   const published = Boolean(current?.is_published)
+  // Unsaved: the fields differ from the saved page (or a new page has text).
+  // On its own page, leaving asks first, as the add popups do; a popup has its own guard.
+  const dirty =
+    title !== (current?.title ?? "") || slug !== (current?.slug ?? "") || body !== (current?.body ?? "")
+  // Set just before the page itself moves on after a save, which must not ask.
+  const saved = useRef(false)
+  const blocker = useBlocker({
+    shouldBlockFn: () => !popup && dirty && !saved.current,
+    enableBeforeUnload: () => !popup && dirty,
+    withResolver: true,
+  })
 
   async function save(publish: boolean) {
     const next: Partial<Record<FieldKey, string>> = {}
@@ -78,7 +89,10 @@ export function ContentForm({ token, page }: { token: string; page?: WebContent 
         await createContent(token, { ...fields, language })
         toast(publish ? t`Page published.` : t`Draft saved.`)
         if (popup) popup.saved()
-        else await navigate({ to: "/content" })
+        else {
+          saved.current = true
+          await navigate({ to: "/content" })
+        }
       }
     } catch (err) {
       setError(
@@ -99,6 +113,15 @@ export function ContentForm({ token, page }: { token: string; page?: WebContent 
   const link = `${window.location.host}/p/${language}/${slug.trim() || "about"}`
 
   return (
+    <>
+    <ConfirmDialog
+      open={blocker.status === "blocked"}
+      title={<Trans>Leave without saving?</Trans>}
+      text={<Trans>Your changes to this page are not saved and will be lost.</Trans>}
+      confirm={<Trans>Leave</Trans>}
+      onConfirm={() => blocker.proceed?.()}
+      onClose={() => blocker.reset?.()}
+    />
     <TwoColumns
       main={
         <Panel pad="lg">
@@ -221,5 +244,6 @@ export function ContentForm({ token, page }: { token: string; page?: WebContent 
         )
       }
     />
+    </>
   )
 }

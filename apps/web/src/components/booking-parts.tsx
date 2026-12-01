@@ -160,6 +160,8 @@ export function MonthCalendar({
                   params={{ booking_id: booking.id }}
                   aria-label={t`${booking.guest_name}, ${stay(booking)}`}
                   title={`${booking.guest_name} · ${stay(booking)}`}
+                  // The bar follows the name's own direction, so a Latin name in Arabic is cut at its end, not its start.
+                  dir="auto"
                   className={`mt-auto box-border block h-1.5 w-full min-w-0 truncate border-0 text-xs leading-[22px] font-semibold no-underline after:absolute after:inset-0 after:content-[''] desk:h-6 desk:border desk:px-1.5 ${STAY_TONE[booking.status] ?? STAY_TONE.CONFIRMED} ${starts ? "rounded-s-[3px]" : "desk:border-s-0"} ${ends ? "rounded-e-[3px]" : "desk:border-e-0"}`}
                 >
                   <span aria-hidden="true" className="hidden desk:inline">

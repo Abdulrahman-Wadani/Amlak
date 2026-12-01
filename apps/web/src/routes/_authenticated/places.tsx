@@ -248,7 +248,8 @@ function PlacesPage() {
                     "display: flex; flex-direction: column; gap: 4px; min-width: 0"
                   )}
                 >
-                  <span style={S("font-size: 18px; font-weight: 700")}>
+                  {/* Long names wrap inside the card instead of running past it. */}
+                  <span style={S("font-size: 18px; font-weight: 700; overflow-wrap: anywhere")}>
                     {p.place_name}
                   </span>
                   <span

@@ -72,9 +72,9 @@ describe("formatRelative", () => {
 
 describe("formatAmount", () => {
   it("writes whole amounts without decimals and others with two, then the currency", () => {
-    expect(formatAmount(2400, "SAR", "en")).toBe("2,400 SAR")
-    expect(formatAmount(2370.5, "SAR", "en")).toBe("2,370.50 SAR")
-    expect(formatAmount(0, "SAR", "en")).toBe("0 SAR")
+    expect(formatAmount(2400, "SAR", "en")).toBe("2,400\u00A0SAR")
+    expect(formatAmount(2370.5, "SAR", "en")).toBe("2,370.50\u00A0SAR")
+    expect(formatAmount(0, "SAR", "en")).toBe("0\u00A0SAR")
   })
   it("never shows one decimal", () => {
     expect(moneyDigits(3429.5)).toEqual({ minimumFractionDigits: 2, maximumFractionDigits: 2 })

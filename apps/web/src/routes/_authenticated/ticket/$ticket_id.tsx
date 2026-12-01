@@ -171,7 +171,9 @@ function TicketPage() {
         text:
           ticket.status === "REJECTED"
             ? t`rejected the ticket.`
-            : assignee
+            : assignee && ticket.assignee_id === ticket.reviewed_by
+              ? t`approved the ticket and took it on.`
+              : assignee
               ? t`approved the ticket and assigned ${assignee}.`
               : t`approved the ticket.`,
       })
@@ -179,7 +181,8 @@ function TicketPage() {
     if (ticket.completed_at) {
       history.push({ at: ticket.completed_at, who: nameOf(ticket.assignee_id), text: t`completed the ticket.` })
     }
-    history.sort((a, b) => b.at.localeCompare(a.at))
+    // Newest first; events pushed later (approve after create) win a tie of the same moment.
+    history.reverse().sort((a, b) => b.at.localeCompare(a.at))
   }
 
   // While the manager's "Assignee and due date" card shows them, Details does not repeat them.
@@ -255,8 +258,9 @@ function TicketPage() {
         <Skeleton className="h-96" />
       ) : (
         <>
-          {/* What to do next first (at the start: right in Arabic), then the details; side by side when there is room. */}
-          <div className="grid items-stretch gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))] desk:gap-6 [&>div>section]:flex-1">
+          {/* What to do next first (at the start: right in Arabic), then the details; side by side when there is room.
+              On the phone the description and photos come first (order), so the reader sees what broke before the forms. */}
+          <div className="order-2 grid items-stretch gap-4 desk:order-none [grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))] desk:gap-6 [&>div>section]:flex-1">
             {isManager && pending && place && (
               <>
                 <div className="flex flex-col desk:hidden">
@@ -321,7 +325,7 @@ function TicketPage() {
           </div>
 
           {/* Then one card: what happened, with its photos, and the history, a line between each part. */}
-          <Panel holdsSections className="gap-6 [&>section+section]:border-t [&>section+section]:border-border [&>section+section]:pt-6">
+          <Panel holdsSections className="order-1 gap-6 desk:order-none [&>section+section]:border-t [&>section+section]:border-border [&>section+section]:pt-6">
             <Panel labelledBy="desc-title">
               <PanelTitle id="desc-title">
                 <Trans>Description</Trans>
