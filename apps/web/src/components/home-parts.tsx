@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from "react"
 import { Trans } from "@lingui/react/macro"
-import { ChevronDown, ChevronUp, TriangleAlert } from "lucide-react"
+import { Link } from "@tanstack/react-router"
+import { ChevronDown, ChevronRight, ChevronUp, TriangleAlert } from "lucide-react"
 
 const MONO = "font-mono tabular-nums"
 
@@ -101,16 +102,32 @@ export function StatCard({
 }
 
 /** A row inside a card's details: a bold line, a grey line, and something at the end. */
-export function DetailRow({ title, sub, end }: { title: ReactNode; sub?: ReactNode; end?: ReactNode }) {
-  return (
-    <div className="flex items-center justify-between gap-3 py-2.5 text-sm">
-      <div className="flex min-w-0 flex-col leading-[1.5]">
+/** A row in a card's breakdown. With `bookingId`, the whole row opens that booking. */
+export function DetailRow({ title, sub, end, bookingId }: { title: ReactNode; sub?: ReactNode; end?: ReactNode; bookingId?: string }) {
+  const body = (
+    <>
+      <span className="flex min-w-0 flex-col leading-[1.5]">
         <span className="font-semibold">{title}</span>
         {sub && <span className="text-[13px] text-muted-foreground">{sub}</span>}
-      </div>
-      {end}
-    </div>
+      </span>
+      <span className="flex flex-none items-center gap-2">
+        {end}
+        {bookingId && <ChevronRight aria-hidden="true" className="size-4 text-muted-foreground rtl:rotate-180" />}
+      </span>
+    </>
   )
+  if (bookingId) {
+    return (
+      <Link
+        to="/booking/$booking_id"
+        params={{ booking_id: bookingId }}
+        className="-mx-2 flex min-h-11 items-center justify-between gap-3 px-2 py-2.5 text-sm text-foreground no-underline hover:bg-secondary"
+      >
+        {body}
+      </Link>
+    )
+  }
+  return <div className="flex items-center justify-between gap-3 py-2.5 text-sm">{body}</div>
 }
 
 /** Priority as text, not a badge (design system): High and Urgent stand out. */

@@ -176,7 +176,12 @@ function BookingPage() {
             <Panel className="gap-3">
               {booking.status === "CONFIRMED" && (
                 <>
-                  {booking.ready_for_check_in ? (
+                  {booking.ready_for_check_in && booking.check_in_date < today ? (
+                    // Ready, but the arrival day has passed: the guest is late or did not come.
+                    <Notice tone="warn" title={<Trans>The guest was due on {day(booking.check_in_date)}.</Trans>}>
+                      <Trans>Check the guest in when they arrive, or cancel the booking if they are not coming.</Trans>
+                    </Notice>
+                  ) : booking.ready_for_check_in ? (
                     <Notice tone="good" icon={<Check />} title={<Trans>The place is ready for arrival.</Trans>}>
                       <Trans>No guest is staying now, and the arrival day has come.</Trans>
                     </Notice>

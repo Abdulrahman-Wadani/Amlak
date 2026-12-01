@@ -162,7 +162,9 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
   const staying = bookings?.find((b) => b.status === "CHECKED_IN")
 
   const stayHint = (booking: Booking) => {
-    if (booking.status !== "CONFIRMED" || booking.ready_for_check_in) return null
+    if (booking.status !== "CONFIRMED") return null
+    if (booking.ready_for_check_in)
+      return booking.check_in_date < today ? <span className="text-warn-900"><Trans>Not checked in yet; the guest was due earlier.</Trans></span> : null
     if (booking.check_in_date > today)
       return (
         <>

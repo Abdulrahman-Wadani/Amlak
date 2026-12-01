@@ -418,6 +418,7 @@ function TodayDetails({ rows }: { rows: { checkIns: TodayRow[]; checkOuts: Today
       {rows.checkIns.map(({ booking, place }) => (
         <DetailRow
           key={`in-${booking.id}`}
+          bookingId={booking.id}
           title={<Trans>Check-in: {booking.guest_name}</Trans>}
           sub={place.place_name}
           end={<BookingStatusChip status={booking.status} />}
@@ -426,6 +427,7 @@ function TodayDetails({ rows }: { rows: { checkIns: TodayRow[]; checkOuts: Today
       {rows.checkOuts.map(({ booking, place }) => (
         <DetailRow
           key={`out-${booking.id}`}
+          bookingId={booking.id}
           title={<Trans>Check-out: {booking.guest_name}</Trans>}
           sub={place.place_name}
           end={<BookingStatusChip status={booking.status} />}
