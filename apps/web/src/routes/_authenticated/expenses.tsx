@@ -31,7 +31,7 @@ type Filter = "ALL" | ExpenseCategory
 /** The month's expenses across the places (or one place), by category, with the month's total. */
 function ExpensesPage() {
   const { accessToken } = useAuth()
-  const { number, date, dateFormat } = useFormat()
+  const { date, dateFormat } = useFormat()
   const [places, setPlaces] = useState<Place[] | null>(null)
   const [placeId, setPlaceId] = useState("")
   const [filter, setFilter] = useState<Filter>("ALL")
@@ -147,9 +147,9 @@ function ExpensesPage() {
         </div>
         <span className="flex flex-wrap gap-x-4 text-[28px]">
           {totals.size === 0 ? (
-            <Amount value={0} currency={places?.[0]?.currency ?? ""} format={number} />
+            <Amount value={0} currency={places?.[0]?.currency ?? ""} />
           ) : (
-            [...totals].map(([currency, value]) => <Amount key={currency} value={value} currency={currency} format={number} />)
+            [...totals].map(([currency, value]) => <Amount key={currency} value={value} currency={currency} />)
           )}
         </span>
       </section>
@@ -206,7 +206,7 @@ function ExpensesPage() {
                       {t`${names[expense.place_id] ?? ""}, ${date(expense.expense_date, { day: "numeric", month: "long" })}`}
                     </span>
                   </div>
-                  <Amount value={expense.amount} currency={expense.currency} format={number} className="text-[17px]" />
+                  <Amount value={expense.amount} currency={expense.currency} className="text-[17px]" />
                 </div>
                 <div className="mt-auto flex items-center justify-between gap-2">
                   <CategoryChip category={expense.category} />

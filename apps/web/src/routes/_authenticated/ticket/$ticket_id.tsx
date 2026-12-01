@@ -22,6 +22,7 @@ import { canCompleteTicket } from "@/lib/tickets"
 import { ApiError, errorMessage } from "@/lib/errors"
 import { LIMITS, tooLarge, tooLong } from "@/lib/limits"
 import { useFormat } from "@/lib/format"
+import { Amount } from "@/components/finance-parts"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -198,10 +199,10 @@ function TicketPage() {
           : []),
         ...(approved && due ? [{ label: <Trans>Due</Trans>, value: due }] : []),
         ...(approved && ticket.estimated_cost != null && place
-          ? [{ label: <Trans>Estimated cost</Trans>, value: <Amount value={ticket.estimated_cost} currency={place.currency} /> }]
+          ? [{ label: <Trans>Estimated cost</Trans>, value: <Amount value={ticket.estimated_cost} currency={place.currency} bold={false} /> }]
           : []),
         ...(ticket.status === "COMPLETED" && ticket.actual_cost != null && place
-          ? [{ label: <Trans>Actual cost</Trans>, value: <Amount value={ticket.actual_cost} currency={place.currency} /> }]
+          ? [{ label: <Trans>Actual cost</Trans>, value: <Amount value={ticket.actual_cost} currency={place.currency} bold={false} /> }]
           : []),
         { label: <Trans>Place</Trans>, value: placeLink ?? "—" },
         ...(pending || ticket.status === "REJECTED"
@@ -379,10 +380,6 @@ function TicketPage() {
   )
 }
 
-function Amount({ value, currency }: { value: number; currency: string }) {
-  const { money } = useFormat()
-  return <span className="font-mono tabular-nums">{money(value, currency)}</span>
-}
 
 function DetailsPanel({ rows }: { rows: { label: React.ReactNode; value: React.ReactNode }[] }) {
   return (

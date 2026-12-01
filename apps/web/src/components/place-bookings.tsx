@@ -55,7 +55,7 @@ import { LIMITS, tooLong } from "@/lib/limits"
 import { AddBookingPopup } from "@/components/booking-form"
 import { useAuth } from "@/lib/auth"
 import { S } from "@/lib/dom-style"
-import { dateFormat, numberFormat } from "@/lib/format"
+import { dateFormat, formatAmount } from "@/lib/format"
 
 type Issue = { path: (string | number)[]; message?: string }
 
@@ -140,7 +140,6 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
   const locale = i18n.locale === "ar" ? "ar" : "en"
   const monthName = dateFormat(locale, { month: "long", year: "numeric" })
   const dayName = dateFormat(locale, { month: "long", day: "numeric" })
-  const money = numberFormat(locale)
 
   // shortcut: the month filter runs on loaded pages (100 at a time); move from/to into the query when a place passes that
   const monthRange =
@@ -355,7 +354,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
 
                 <div style={S("display: flex; align-items: center; gap: 10px; flex-wrap: wrap")}>
                   <span style={S("font-size: 14px; font-weight: 700")}>
-                    {money.format(booking.total_price)} {booking.currency}
+                    {formatAmount(booking.total_price, booking.currency, locale)}
                   </span>
                   <BookingStatusChip status={booking.status} />
                   {booking.status === "CONFIRMED" && (
@@ -471,7 +470,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
                 <Meta label={<Trans>Stay</Trans>} value={stayLabel(cancelling)} />
                 <Meta
                   label={<Trans>Total price</Trans>}
-                  value={`${money.format(cancelling.total_price)} ${cancelling.currency}`}
+                  value={formatAmount(cancelling.total_price, cancelling.currency, locale)}
                 />
               </div>
             )}
@@ -562,7 +561,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
                 <Meta label={<Trans>Stay</Trans>} value={stayLabel(confirmStay.booking)} />
                 <Meta
                   label={<Trans>Total price</Trans>}
-                  value={`${money.format(confirmStay.booking.total_price)} ${confirmStay.booking.currency}`}
+                  value={formatAmount(confirmStay.booking.total_price, confirmStay.booking.currency, locale)}
                 />
               </div>
             )}

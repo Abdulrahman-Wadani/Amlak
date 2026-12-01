@@ -16,7 +16,7 @@ import {
 } from "@/lib/api"
 import { groupBookings } from "@/lib/bookings"
 import { addDays, todayIn } from "@/lib/dates"
-import { useFormat } from "@/lib/format"
+import { moneyDigits, useFormat } from "@/lib/format"
 import { placeCounts } from "@/lib/places"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -177,8 +177,10 @@ function ManagerHome() {
   const pendingCount = pending?.total ?? sum(rows, (r) => r.open_tickets?.PENDING_REVIEW)
   const checkIns = sum(rows, (r) => r.today?.check_ins)
   const checkOuts = sum(rows, (r) => r.today?.check_outs)
-  const budgets = rows.filter((r) => r.maintenance_budget && r.maintenance_budget.budget > 0)
-  const currency = budgets[0]?.maintenance_budget?.currency ?? places?.[0]?.currency ?? "SAR"
+  const withBudget = rows.filter((r) => r.maintenance_budget && r.maintenance_budget.budget > 0)
+  const currency = withBudget[0]?.maintenance_budget?.currency ?? places?.[0]?.currency ?? "SAR"
+  // Only budgets in that currency are added up: riyals and dollars never go in one total.
+  const budgets = withBudget.filter((r) => r.maintenance_budget?.currency === currency)
   const budgetTotal = sum(budgets, (r) => r.maintenance_budget?.budget)
   const budgetSpent = sum(budgets, (r) => r.maintenance_budget?.spent)
   const percent = budgetTotal > 0 ? Math.round((budgetSpent / budgetTotal) * 100) : null
@@ -295,7 +297,7 @@ function ManagerHome() {
                   <Trans>No monthly budget is set.</Trans>
                 ) : (
                   <Trans>
-                    {f.number(budgetSpent)} of {f.money(budgetTotal, currency, { maximumFractionDigits: 0 })}
+                    {f.number(budgetSpent, moneyDigits(budgetSpent))} of {f.amount(budgetTotal, currency)}
                   </Trans>
                 )
               }
@@ -310,17 +312,13 @@ function ManagerHome() {
                         sub={
                           <Trans>
                             of a{" "}
-                            {f.money(row.maintenance_budget?.budget ?? 0, row.maintenance_budget?.currency ?? currency, {
-                              maximumFractionDigits: 0,
-                            })}{" "}
+                            {f.amount(row.maintenance_budget?.budget ?? 0, row.maintenance_budget?.currency ?? currency)}{" "}
                             budget
                           </Trans>
                         }
                         end={
                           <span className="font-mono font-semibold tabular-nums">
-                            {f.money(row.maintenance_budget?.spent ?? 0, row.maintenance_budget?.currency ?? currency, {
-                              maximumFractionDigits: 0,
-                            })}
+                            {f.amount(row.maintenance_budget?.spent ?? 0, row.maintenance_budget?.currency ?? currency)}
                           </span>
                         }
                       />

@@ -10,6 +10,7 @@ import { todayIn } from "@/lib/dates"
 import { errorMessage } from "@/lib/errors"
 import { LIMITS, tooLong } from "@/lib/limits"
 import { useFormat } from "@/lib/format"
+import { Amount } from "@/components/finance-parts"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
@@ -161,10 +162,7 @@ function BookingPage() {
                   {
                     label: <Trans>Total price</Trans>,
                     value: (
-                      <span className="whitespace-nowrap">
-                        <span className="font-mono tabular-nums">{number(booking.total_price, { maximumFractionDigits: 2 })}</span>{" "}
-                        <span className="text-xs">{booking.currency}</span>
-                      </span>
+                      <Amount value={booking.total_price} currency={booking.currency} bold={false} />
                     ),
                   },
                   ...(booking.notes ? [{ label: <Trans>Notes</Trans>, value: <span dir="auto">{booking.notes}</span> }] : []),

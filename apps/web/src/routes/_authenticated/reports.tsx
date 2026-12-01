@@ -5,7 +5,7 @@ import { t } from "@lingui/core/macro"
 import type { Place } from "@amlak/shared"
 import { storedUser, useAuth } from "@/lib/auth"
 import { getFinancialReport, getPlaces, type FinancialReport } from "@/lib/api"
-import { useFormat } from "@/lib/format"
+import { moneyDigits, useFormat } from "@/lib/format"
 import { buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "cn"
@@ -166,16 +166,16 @@ function ReportsPage() {
         <>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] items-stretch gap-4">
             <Stat label={<Trans>Income</Trans>}>
-              <Amount value={income} currency={currency} format={number} className="text-[32px]" />
+              <Amount value={income} currency={currency} className="text-[32px]" />
             </Stat>
             <Stat label={<Trans>Expenses</Trans>}>
-              <Amount value={expenses} currency={currency} format={number} className="text-[32px]" />
+              <Amount value={expenses} currency={currency} className="text-[32px]" />
             </Stat>
             <Stat
               label={<Trans>Net profit</Trans>}
               note={margin !== null ? <Trans>Margin {number(margin)}%</Trans> : undefined}
             >
-              <Amount value={profit} currency={currency} format={number} className="text-[32px]" />
+              <Amount value={profit} currency={currency} className="text-[32px]" />
             </Stat>
           </div>
           {others.length > 0 && (
@@ -195,13 +195,13 @@ function ReportsPage() {
                   <th scope="col" className="px-2.5 py-3 text-start font-semibold [overflow-wrap:anywhere] desk:px-4">
                     <Trans>Month</Trans>
                   </th>
-                  <th scope="col" className="px-2.5 py-3 text-start font-semibold [overflow-wrap:anywhere] desk:px-4">
+                  <th scope="col" className="px-1.5 py-3 text-end font-semibold [overflow-wrap:anywhere] desk:px-4">
                     <Trans>Income</Trans>
                   </th>
-                  <th scope="col" className="px-2.5 py-3 text-start font-semibold [overflow-wrap:anywhere] desk:px-4">
+                  <th scope="col" className="px-1.5 py-3 text-end font-semibold [overflow-wrap:anywhere] desk:px-4">
                     <Trans>Expenses</Trans>
                   </th>
-                  <th scope="col" className="px-2.5 py-3 text-start font-semibold [overflow-wrap:anywhere] desk:px-4">
+                  <th scope="col" className="px-1.5 py-3 text-end font-semibold [overflow-wrap:anywhere] desk:px-4">
                     <Trans>Profit</Trans>
                   </th>
                 </tr>
@@ -210,11 +210,13 @@ function ReportsPage() {
                 {rows.map((row) => (
                   <tr key={row.from} className="border-b border-border last:border-b-0">
                     <th scope="row" className="px-2.5 py-3.5 text-start font-normal [overflow-wrap:anywhere] desk:px-4">
-                      {dateFormat({ month: "long" }).format(row.month)}
+                      {/* Short month names on the phone, so the four columns fit at 360px. */}
+                      <span className="desk:hidden">{dateFormat({ month: "short" }).format(row.month)}</span>
+                      <span className="hidden desk:inline">{dateFormat({ month: "long" }).format(row.month)}</span>
                     </th>
-                    <td className="px-2.5 py-3.5 font-mono tabular-nums [overflow-wrap:anywhere] desk:px-4">{number(row.income, { maximumFractionDigits: 2 })}</td>
-                    <td className="px-2.5 py-3.5 font-mono tabular-nums [overflow-wrap:anywhere] desk:px-4">{number(row.expenses, { maximumFractionDigits: 2 })}</td>
-                    <td className="px-2.5 py-3.5 font-mono font-bold tabular-nums [overflow-wrap:anywhere] desk:px-4">{number(row.profit, { maximumFractionDigits: 2 })}</td>
+                    <td className="px-1.5 py-3.5 text-end font-mono text-[13px] whitespace-nowrap tabular-nums desk:px-4 desk:text-[15px]">{number(row.income, moneyDigits(row.income))}</td>
+                    <td className="px-1.5 py-3.5 text-end font-mono text-[13px] whitespace-nowrap tabular-nums desk:px-4 desk:text-[15px]">{number(row.expenses, moneyDigits(row.expenses))}</td>
+                    <td className="px-1.5 py-3.5 text-end font-mono text-[13px] font-bold whitespace-nowrap tabular-nums desk:px-4 desk:text-[15px]">{number(row.profit, moneyDigits(row.profit))}</td>
                   </tr>
                 ))}
               </tbody>
@@ -249,8 +251,9 @@ function Chart({
   format: (value: number, options?: Intl.NumberFormatOptions) => string
 }) {
   const top = Math.max(1, ...rows.map((r) => Math.max(r.income, r.expenses)))
-  const magnitude = 10 ** Math.floor(Math.log10(top))
-  const step = [1, 2, 2.5, 5, 10].map((m) => (m * magnitude) / 4).find((s) => s * 4 >= top) ?? magnitude
+  // A round step (1, 2, 2.5 or 5 times a power of ten), so the lines read 1K, 2K, 3K, not 1.3K, 2.5K, 3.8K.
+  const magnitude = 10 ** Math.floor(Math.log10(top / 4))
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * magnitude).find((s) => s * 4 >= top) ?? magnitude * 10
   const max = step * 4
   const ticks = [4, 3, 2, 1, 0].map((n) => n * step)
   const short = (value: number) => format(value, { notation: "compact", maximumFractionDigits: 1 })

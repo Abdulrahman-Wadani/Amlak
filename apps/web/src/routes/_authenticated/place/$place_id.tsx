@@ -16,7 +16,7 @@ import {
   type DashboardPlace,
 } from "@/lib/api"
 import { apiError, errorMessage } from "@/lib/errors"
-import { useFormat } from "@/lib/format"
+import { moneyDigits, useFormat } from "@/lib/format"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "cn"
@@ -280,7 +280,7 @@ function BudgetPanel({
   budget: NonNullable<DashboardPlace["maintenance_budget"]>
   timeZone: string
 }) {
-  const { money, number, date } = useFormat()
+  const { amount, currency, number, date } = useFormat()
   const month = date(new Date(), { month: "long", timeZone })
   const share = budget.budget > 0 ? Math.min(100, (budget.spent / budget.budget) * 100) : 100
   const over = budget.spent > budget.budget
@@ -291,11 +291,11 @@ function BudgetPanel({
       </PanelTitle>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <span className="text-[32px] leading-[1.2] font-bold whitespace-nowrap">
-          <span className="font-mono tabular-nums">{number(budget.spent, { maximumFractionDigits: 2 })}</span>{" "}
-          <span className="text-[0.8em]">{budget.currency}</span>
+          <span className="font-mono tabular-nums">{number(budget.spent, moneyDigits(budget.spent))}</span>{" "}
+          <span className="text-[0.8em]">{currency(budget.currency)}</span>
         </span>
         <span className="text-sm text-muted-foreground">
-          <Trans>of {money(budget.budget, budget.currency, { maximumFractionDigits: 0 })}</Trans>
+          <Trans>of {amount(budget.budget, budget.currency)}</Trans>
         </span>
       </div>
       <div aria-hidden="true" className="h-2 overflow-hidden bg-secondary">

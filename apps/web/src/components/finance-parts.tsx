@@ -1,5 +1,6 @@
 import { t } from "@lingui/core/macro"
 import type { ExpenseCategory } from "@amlak/shared"
+import { moneyDigits, useFormat } from "@/lib/format"
 
 export const CATEGORIES: ExpenseCategory[] = ["MAINTENANCE", "UTILITIES", "TAXES", "CLEANING", "SUPPLIES", "OTHER"]
 
@@ -31,22 +32,26 @@ export function CategoryChip({ category }: { category: ExpenseCategory }) {
   )
 }
 
-/** An amount with the currency code small after it ("4,650 SAR"), in the mono digits of the design. */
+/**
+ * An amount with the currency small after it ("4,650 SAR", "2,370.50 SAR"),
+ * in the mono digits of the design. `bold` is for figures; detail rows pass false.
+ */
 export function Amount({
   value,
   currency,
-  format,
   className = "",
+  bold = true,
 }: {
   value: number
   currency: string
-  format: (value: number, options?: Intl.NumberFormatOptions) => string
   className?: string
+  bold?: boolean
 }) {
+  const { number, currency: label } = useFormat()
   return (
     <span className={`whitespace-nowrap ${className}`}>
-      <span className="font-mono font-bold tabular-nums">{format(value, { maximumFractionDigits: 2 })}</span>{" "}
-      <span className="text-[0.8em] font-semibold">{currency}</span>
+      <span className={`font-mono tabular-nums ${bold ? "font-bold" : ""}`}>{number(value, moneyDigits(value))}</span>{" "}
+      <span className={`text-[0.8em] ${bold ? "font-semibold" : ""}`}>{label(currency)}</span>
     </span>
   )
 }
