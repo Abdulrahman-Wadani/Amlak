@@ -2,22 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react"
 import { Trans } from "@lingui/react/macro"
-import {
-  Bell,
-  Building2,
-  CalendarClock,
-  CalendarDays,
-  Check,
-  ExternalLink,
-  LayoutDashboard,
-  MessageSquare,
-  Receipt,
-  ShieldCheck,
-  Users,
-  Wrench,
-  X,
-  type LucideIcon,
-} from "lucide-react"
+import { Bell, CalendarClock, Check, ExternalLink, ReceiptText, Wrench, X, type LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import { cn } from "cn"
 import { useAuth } from "@/lib/auth"
@@ -28,127 +13,63 @@ export const Route = createFileRoute("/")({
   component: Landing,
 })
 
-type Tone = "crit" | "warn" | "info" | "good"
+// A visible keyboard focus on every call to action: blue on light ground, white on the navy.
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-primary"
+const FOCUS_ON_DARK = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-white"
 
-const TONE: Record<Tone, string> = {
-  crit: "bg-crit-50 text-crit-900",
-  warn: "bg-warn-50 text-warn-700",
-  info: "bg-info-50 text-info-700",
-  good: "bg-good-50 text-good-700",
-}
+// One width and one side gutter for the header, the hero, every section and the footer, so all their edges line up.
+const CONTAINER = "mx-auto box-border w-full max-w-6xl px-4 desk:px-8"
 
-const PROBLEMS = [
-  {
-    icon: MessageSquare,
-    tone: "crit",
-    title: msg`Reports get lost in calls and chats`,
-    text: msg`A broken tap or a leaking pipe is sent by phone or message, then forgotten.`,
-  },
-  {
-    icon: Users,
-    tone: "warn",
-    title: msg`Nobody knows who fixes what`,
-    text: msg`Without a clear assignment, workers repeat work or wait for someone to act.`,
-  },
-  {
-    icon: CalendarDays,
-    tone: "crit",
-    title: msg`Bookings overlap`,
-    text: msg`Stays written on paper or in separate chats end up on the same dates.`,
-  },
-  {
-    icon: Receipt,
-    tone: "warn",
-    title: msg`Money is spread across notebooks`,
-    text: msg`Expenses and income for each place are hard to total, so the profit is a guess.`,
-  },
-] as const
-
+// What changes for an owner, before and after: the page's one comparison.
 const SWAPS = [
   {
     label: msg`Maintenance`,
-    before: msg`Reports scattered across calls and chats`,
-    after: msg`One ticket with photos, an assigned worker and a clear status`,
+    before: msg`A broken tap is reported by phone or chat, then forgotten.`,
+    after: msg`One ticket with photos, an assigned worker, a due date and a clear status.`,
   },
   {
     label: msg`Bookings`,
-    before: msg`A paper calendar and double bookings`,
-    after: msg`One calendar that blocks overlapping stays`,
+    before: msg`Stays on paper or in chats end up on the same dates.`,
+    after: msg`One calendar that refuses overlapping stays and repairs on booked days.`,
   },
   {
     label: msg`Money`,
-    before: msg`Income and expenses in separate notebooks`,
-    after: msg`Income, expenses and profit for each place and currency`,
+    before: msg`Income and expenses in separate notebooks, so the profit is a guess.`,
+    after: msg`Income, expenses and profit for each place, in Saudi riyals.`,
   },
 ] as const
 
-const FEATURES = [
-  {
-    icon: Building2,
-    tone: "info",
-    title: msg`Places and assets`,
-    text: msg`Add your properties and the assets inside them. Owners and assigned workers get the access they need.`,
-  },
-  {
-    icon: LayoutDashboard,
-    tone: "good",
-    title: msg`A dashboard for every place`,
-    text: msg`Assets by status, open and overdue tickets, today's check-ins and check-outs, and the maintenance budget.`,
-  },
+// Three product moments next to the calendar; the rest of the app is behind them.
+const MOMENTS: { icon: LucideIcon; title: ReturnType<typeof msg>; text: ReturnType<typeof msg> }[] = [
   {
     icon: Wrench,
-    tone: "warn",
-    title: msg`Maintenance tickets`,
-    text: msg`Report issues with photos. Approve, reject or reassign them, then close them with after-photos.`,
+    title: msg`Maintenance tickets with photos`,
+    text: msg`Workers report damage from their phone. You approve, assign a due date and close it with after-photos and the cost.`,
   },
   {
     icon: CalendarClock,
-    tone: "info",
     title: msg`Preventive maintenance`,
-    text: msg`Schedule periodic work for each asset. Tickets are created for you when the work is due.`,
+    text: msg`Set how often each asset is serviced; the ticket opens by itself before it is due.`,
   },
   {
-    icon: CalendarDays,
-    tone: "good",
-    title: msg`Bookings without conflicts`,
-    text: msg`Manage stays on a calendar that blocks double bookings, and check guests in and out.`,
-  },
-  {
-    icon: Receipt,
-    tone: "warn",
+    icon: ReceiptText,
     title: msg`Expenses and reports`,
-    text: msg`Log expenses with receipt photos, and see income, expenses and profit per place and currency.`,
+    text: msg`Log expenses with receipt photos and see each month's income, expenses and profit.`,
   },
-  {
-    icon: Bell,
-    tone: "crit",
-    title: msg`Reminders and notifications`,
-    text: msg`Automatic reminders and overdue alerts by email and in the app, written in each person's language.`,
-  },
-  {
-    icon: ShieldCheck,
-    tone: "info",
-    title: msg`Roles and accounts`,
-    text: msg`Owners, workers and the admin each see what they need. Workers join through an invitation from their manager.`,
-  },
-] as const
+]
 
 const STEPS = [
   {
-    title: msg`Create your account`,
+    title: msg`Create a manager account`,
     text: msg`Sign up with your email and enter the code we send you.`,
   },
   {
     title: msg`Add your places`,
-    text: msg`Add each property and the assets inside it, then set who works on them.`,
+    text: msg`Add each place and the assets inside it.`,
   },
   {
-    title: msg`Invite your team`,
-    text: msg`Invite workers by email and set up the periodic maintenance schedules.`,
-  },
-  {
-    title: msg`Follow everything`,
-    text: msg`Track tickets, bookings and expenses from your dashboard, on phone or desktop.`,
+    title: msg`Invite your workers`,
+    text: msg`They get an email and join your places; workers do not sign up on their own.`,
   },
 ] as const
 
@@ -158,10 +79,9 @@ function Landing() {
       <SiteHeader />
       <main className="flex flex-1 flex-col">
         <Hero />
+        <Why />
         <Features />
-        <Problem />
-        <Solution />
-        <HowToUse />
+        <HowItWorks />
       </main>
       <SiteFooter />
     </div>
@@ -190,10 +110,9 @@ function Brand({ onDark = false }: { onDark?: boolean }) {
 function SectionLinks({ className }: { className: string }) {
   const { i18n } = useLingui()
   const links = [
-    { href: "#features", label: i18n._(msg`Amlak features`) },
-    { href: "#problem", label: i18n._(msg`The problem`) },
-    { href: "#solution", label: i18n._(msg`The solution`) },
-    { href: "#how", label: i18n._(msg`How to use`) },
+    { href: "#why", label: i18n._(msg`Why Amlak`) },
+    { href: "#features", label: i18n._(msg`Features`) },
+    { href: "#how", label: i18n._(msg`How it works`) },
   ]
   return (
     <nav aria-label={i18n._(msg`Main`)} className={className}>
@@ -210,28 +129,55 @@ function SectionLinks({ className }: { className: string }) {
   )
 }
 
+/** Signed in: one way back into the app. Signed out: create an account, or sign in. */
+function Calls({ onDark = false }: { onDark?: boolean }) {
+  const { user } = useAuth()
+  const size = "lg"
+  const focus = onDark ? FOCUS_ON_DARK : FOCUS
+  const outline = onDark ? "border-white/45 bg-transparent text-white hover:bg-white/10" : ""
+  if (user) {
+    return (
+      <Link to="/home" className={cn(buttonVariants({ size }), focus)}>
+        <Trans>Go to your home</Trans>
+      </Link>
+    )
+  }
+  return (
+    <>
+      <Link to="/signup" className={cn(buttonVariants({ size }), focus)}>
+        <Trans>Create a manager account</Trans>
+      </Link>
+      <Link to="/signin" className={cn(buttonVariants({ variant: "outline", size }), outline, focus)}>
+        <Trans>Sign in</Trans>
+      </Link>
+    </>
+  )
+}
+
 function SiteHeader() {
   const { user } = useAuth()
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-card">
-      <div className="mx-auto flex h-[64px] max-w-6xl items-center justify-between gap-3 px-4 desk:h-[72px] desk:px-8">
-        <Link to="/" className="flex min-h-11 items-center text-foreground no-underline">
+      <div className={cn(CONTAINER, "flex h-[64px] items-center justify-between gap-3 desk:h-[72px]")}>
+        <Link to="/" className={cn("flex min-h-11 items-center text-foreground no-underline", FOCUS)}>
           <Brand />
         </Link>
         <SectionLinks className="hidden items-center gap-1 desk:flex" />
-        <div className="flex items-center gap-2">
+        {/* On the phone the header keeps one short action (Sign in or Home), so it never runs past the screen;
+            Create a manager account is right below in the hero. */}
+        <div className="flex min-w-0 items-center gap-2">
           <LanguageButton />
           {user ? (
-            <Link to="/home" className={buttonVariants({ size: "sm" })}>
+            <Link to="/home" className={cn(buttonVariants({ size: "sm" }), FOCUS)}>
               <Trans>Home</Trans>
             </Link>
           ) : (
             <>
-              <Link to="/signin" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "hidden desk:inline-flex")}>
+              <Link to="/signin" className={cn(buttonVariants({ variant: "outline", size: "sm" }), FOCUS)}>
                 <Trans>Sign in</Trans>
               </Link>
-              <Link to="/signup" className={buttonVariants({ size: "sm" })}>
-                <Trans>Create account</Trans>
+              <Link to="/signup" className={cn(buttonVariants({ size: "sm" }), "hidden desk:inline-flex", FOCUS)}>
+                <Trans>Create a manager account</Trans>
               </Link>
             </>
           )}
@@ -241,190 +187,91 @@ function SiteHeader() {
   )
 }
 
-const BUILDINGS = [
-  { x: -20, y: 600, w: 130, h: 300, fill: "#243041" },
-  { x: 110, y: 480, w: 90, h: 420, fill: "#375674" },
-  { x: 200, y: 650, w: 150, h: 250, fill: "#243041" },
-  { x: 350, y: 540, w: 110, h: 360, fill: "#4d7296" },
-  { x: 460, y: 690, w: 160, h: 210, fill: "#c69a35" },
-  { x: 560, y: 570, w: 80, h: 330, fill: "#243041" },
-]
-
-function SkylineArt() {
+/**
+ * A real screen of the app, framed like the app's cards: square, bordered, a
+ * hard shadow. With `phone`, small screens get the phone screen instead, which
+ * stays readable where the desktop one would shrink to a thumbnail.
+ */
+function Screen({
+  name,
+  phone,
+  width,
+  height,
+  alt,
+  eager = false,
+}: {
+  name: string
+  phone?: string
+  width: number
+  height: number
+  alt: string
+  eager?: boolean
+}) {
+  const { i18n } = useLingui()
+  const lang = i18n.locale === "ar" ? "ar" : "en"
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="-20 470 660 430"
-      preserveAspectRatio="xMidYMax meet"
-      className="pointer-events-none size-full"
-    >
-      {BUILDINGS.map((b, i) => {
-        const cols = Math.floor((b.w - 18) / 34)
-        const rows = Math.floor((b.h - 24) / 44)
-        return (
-          <g key={b.x} className="am-bar" style={{ animationDelay: `${i * 150}ms` }}>
-            <rect x={b.x + 8} y={b.y + 8} width={b.w} height={b.h} fill="rgba(0,0,0,.25)" />
-            <rect x={b.x} y={b.y} width={b.w} height={b.h} fill={b.fill} />
-            {Array.from({ length: rows }, (_, r) =>
-              Array.from({ length: cols }, (_, c) => (
-                <rect
-                  key={`${r}-${c}`}
-                  x={b.x + 18 + c * 34}
-                  y={b.y + 24 + r * 44}
-                  width={14}
-                  height={18}
-                  fill="rgba(255,255,255,.16)"
-                />
-              ))
-            )}
-          </g>
-        )
-      })}
-    </svg>
+    <picture className="block w-full max-w-full">
+      {phone && <source media="(max-width: 69.99rem)" srcSet={`/landing/${phone}-${lang}.webp`} width={390} height={560} />}
+      <img
+        src={`/landing/${name}-${lang}.webp`}
+        width={width}
+        height={height}
+        alt={alt}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        className={cn(
+          "mx-auto block h-auto w-full max-w-full border border-border bg-card shadow-[4px_4px_0_rgba(27,36,48,0.18)]",
+          phone && "max-desk:max-w-[390px]",
+        )}
+      />
+    </picture>
   )
 }
 
 function Hero() {
+  const { i18n } = useLingui()
   return (
-    <section className="overflow-hidden bg-foreground text-white">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pt-16 pb-12 desk:px-8 desk:pt-28 desk:pb-16">
-        <p className="m-0 w-fit border border-white/30 px-3 py-1 text-sm font-semibold text-info-200">
-          <Trans>Property and maintenance management</Trans>
-        </p>
-        <h1 className="m-0 max-w-[22em] text-[30px] leading-[1.4] font-bold desk:text-[52px] desk:leading-[1.3]">
-          <Trans>All your places, their maintenance and bookings in one place.</Trans>
-        </h1>
-        <p className="m-0 max-w-[34em] text-lg text-info-200">
-          <Trans>For managers and workers, on phone and desktop.</Trans>
-        </p>
-        <div className="mt-2 flex flex-wrap gap-3">
-          <Link to="/signup" className={buttonVariants({ size: "lg" })}>
-            <Trans>Create account</Trans>
-          </Link>
-          <Link
-            to="/signin"
-            className={cn(
-              buttonVariants({ variant: "outline", size: "lg" }),
-              "border-white/45 bg-transparent text-white hover:bg-white/10"
-            )}
-          >
-            <Trans>Sign in</Trans>
-          </Link>
+    <section className="bg-foreground text-white">
+      <div className={cn(CONTAINER, "grid items-center gap-10 pt-12 pb-14 desk:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] desk:pt-20 desk:pb-20")}>
+        <div className="flex min-w-0 flex-col gap-5">
+          <h1 className="m-0 text-[30px] leading-[1.35] font-bold [text-wrap:balance] desk:text-[46px] desk:leading-[1.25]">
+            <Trans>Your places, their maintenance and their bookings, in one app.</Trans>
+          </h1>
+          <p className="m-0 max-w-[34em] text-lg text-info-200">
+            <Trans>For property managers in Saudi Arabia and the workers who keep their places running, in Arabic and English.</Trans>
+          </p>
+          <div className="mt-1 flex flex-wrap gap-3">
+            <Calls onDark />
+          </div>
         </div>
-      </div>
-      <div className="h-[220px] desk:h-[300px]">
-        <SkylineArt />
+        <Screen
+          name="dashboard"
+          phone="phone"
+          width={1280}
+          height={620}
+          eager
+          alt={i18n._(msg`The Amlak home screen: tickets waiting for review, today's bookings, maintenance spending and the month's profit.`)}
+        />
       </div>
     </section>
   )
 }
 
-function Section({
-  id,
-  eyebrow,
-  title,
-  children,
-  band = false,
-}: {
-  id: string
-  eyebrow: string
-  title: ReactNode
-  children: ReactNode
-  band?: boolean
-}) {
+function Section({ id, title, children, band = false }: { id: string; title: ReactNode; children: ReactNode; band?: boolean }) {
   return (
-    <section
-      id={id}
-      className={cn("scroll-mt-20 px-4 py-16 desk:px-8 desk:py-24", band && "border-y border-border bg-card")}
-    >
-      <div className="mx-auto flex max-w-6xl flex-col gap-10">
-        <header className="flex max-w-[44em] flex-col gap-3">
-          <p className="m-0 text-sm font-semibold text-primary">{eyebrow}</p>
-          <h2 className="m-0 text-[26px] leading-[1.35] font-bold desk:text-[34px]">{title}</h2>
-        </header>
+    <section id={id} className={cn("scroll-mt-20 py-16 desk:py-20", band && "border-y border-border bg-card")}>
+      <div className={cn(CONTAINER, "flex flex-col gap-8 desk:gap-10")}>
+        <h2 className="m-0 max-w-[30em] text-[26px] leading-[1.35] font-bold [text-wrap:balance] desk:text-[34px]">{title}</h2>
         {children}
       </div>
     </section>
   )
 }
 
-function InfoCard({
-  icon: Icon,
-  tone,
-  title,
-  text,
-}: {
-  icon: LucideIcon
-  tone: Tone
-  title: string
-  text: string
-}) {
-  return (
-    <article className="am-lift flex flex-col gap-3 border border-border bg-card p-6 shadow-sm">
-      <span className={cn("inline-flex size-11 flex-none items-center justify-center [&_svg]:size-5", TONE[tone])}>
-        <Icon aria-hidden="true" />
-      </span>
-      <h3 className="m-0 text-lg leading-[1.4] font-bold">{title}</h3>
-      <p className="m-0 text-muted-foreground">{text}</p>
-    </article>
-  )
-}
-
-function Features() {
+function Why() {
   const { i18n } = useLingui()
   return (
-    <Section
-      id="features"
-      eyebrow={i18n._(msg`Amlak features`)}
-      title={<Trans>Everything you need to run your properties, in one app.</Trans>}
-    >
-      <div className="grid gap-4 sm:grid-cols-2 desk:grid-cols-4">
-        {FEATURES.map((feature) => (
-          <InfoCard
-            key={feature.title.id}
-            icon={feature.icon}
-            tone={feature.tone}
-            title={i18n._(feature.title)}
-            text={i18n._(feature.text)}
-          />
-        ))}
-      </div>
-    </Section>
-  )
-}
-
-function Problem() {
-  const { i18n } = useLingui()
-  return (
-    <Section
-      id="problem"
-      eyebrow={i18n._(msg`The problem`)}
-      title={<Trans>Managing properties the old way wastes time and money.</Trans>}
-      band
-    >
-      <div className="grid gap-4 desk:grid-cols-2">
-        {PROBLEMS.map((problem) => (
-          <InfoCard
-            key={problem.title.id}
-            icon={problem.icon}
-            tone={problem.tone}
-            title={i18n._(problem.title)}
-            text={i18n._(problem.text)}
-          />
-        ))}
-      </div>
-    </Section>
-  )
-}
-
-function Solution() {
-  const { i18n } = useLingui()
-  return (
-    <Section
-      id="solution"
-      eyebrow={i18n._(msg`The solution`)}
-      title={<Trans>One platform that brings places, maintenance and money together.</Trans>}
-    >
+    <Section id="why" title={<Trans>From scattered calls and notebooks to one clear record.</Trans>}>
       <div className="flex flex-col gap-4">
         <div className="hidden gap-6 px-6 text-sm font-semibold text-muted-foreground desk:grid desk:grid-cols-[180px_1fr_1fr]">
           <span />
@@ -456,23 +303,65 @@ function Solution() {
   )
 }
 
-function HowToUse() {
+function Features() {
   const { i18n } = useLingui()
   return (
-    <Section
-      id="how"
-      eyebrow={i18n._(msg`How to use`)}
-      title={<Trans>Four steps from signing up to running your properties.</Trans>}
-      band
-    >
-      <ol className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 desk:grid-cols-4">
-        {STEPS.map((step, index) => (
-          <li key={step.title.id} className="flex flex-col gap-3 border border-border bg-background p-6 shadow-sm">
-            <span className="font-mono text-3xl font-semibold text-primary tabular-nums">
-              {String(index + 1).padStart(2, "0")}
+    <Section id="features" title={<Trans>What you run from Amlak.</Trans>} band>
+      {/* The booking calendar as it is in the app, then three short moments. */}
+      <div className="grid items-center gap-6 desk:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] desk:gap-10">
+        <Screen
+          name="calendar"
+          width={1182}
+          height={736}
+          alt={i18n._(msg`The Amlak booking calendar for one villa: each stay as a bar with the guest's name, and repair days marked.`)}
+        />
+        <div className="flex flex-col gap-3">
+          <h3 className="m-0 text-xl leading-[1.4] font-bold">
+            <Trans>Bookings that never overlap</Trans>
+          </h3>
+          <p className="m-0 text-muted-foreground">
+            <Trans>
+              See the month for each place, with guests, check-ins and check-outs. Amlak refuses a stay that overlaps another, and a repair on a booked day.
+            </Trans>
+          </p>
+        </div>
+      </div>
+      <div className="grid gap-4 desk:grid-cols-3">
+        {MOMENTS.map((moment) => (
+          <article key={moment.title.id} className="flex flex-col gap-3 border border-border bg-background p-6">
+            <span className="inline-flex size-11 flex-none items-center justify-center bg-info-50 text-primary [&_svg]:size-5">
+              <moment.icon aria-hidden="true" />
             </span>
-            <h3 className="m-0 text-lg leading-[1.4] font-bold">{i18n._(step.title)}</h3>
-            <p className="m-0 text-muted-foreground">{i18n._(step.text)}</p>
+            <h3 className="m-0 text-lg leading-[1.4] font-bold">{i18n._(moment.title)}</h3>
+            <p className="m-0 text-muted-foreground">{i18n._(moment.text)}</p>
+          </article>
+        ))}
+      </div>
+      <p className="m-0 flex items-start gap-2.5 text-muted-foreground">
+        <Bell aria-hidden="true" className="mt-1 size-4 flex-none text-primary" />
+        <span>
+          <Trans>Reminders and overdue alerts arrive by email and in the app, in each person's own language.</Trans>
+        </span>
+      </p>
+    </Section>
+  )
+}
+
+function HowItWorks() {
+  const { i18n } = useLingui()
+  return (
+    <Section id="how" title={<Trans>How it works</Trans>}>
+      {/* A real sequence, so the steps are numbered. */}
+      <ol className="m-0 grid list-none gap-4 p-0 desk:grid-cols-3">
+        {STEPS.map((step, index) => (
+          <li key={step.title.id} className="flex gap-4 border border-border bg-card p-5 shadow-sm">
+            <span aria-hidden="true" className="font-mono text-2xl leading-none font-semibold text-info-700 tabular-nums">
+              {index + 1}
+            </span>
+            <div className="flex flex-col gap-1">
+              <h3 className="m-0 text-lg leading-[1.4] font-bold">{i18n._(step.title)}</h3>
+              <p className="m-0 text-muted-foreground">{i18n._(step.text)}</p>
+            </div>
           </li>
         ))}
       </ol>
@@ -480,72 +369,51 @@ function HowToUse() {
   )
 }
 
-const CONTACT_EMAIL = ""
-
-const TEAM_ACCOUNTS = [
+const TEAM = [
   { name: "Abdulrahman Wadani", href: "https://github.com/Abdulrahman-Wadani" },
-  { name: "Abdulwahab al matrudi", href: "https://github.com/wahabxvii" },
+  { name: "Abdulwahab Al Matrudi", href: "https://github.com/wahabxvii" },
   { name: "Azzam Al Duyuli", href: "https://github.com/CyberSpace0" },
 ]
 
 function SiteFooter() {
   return (
-    <footer className="bg-foreground px-4 py-14 text-white desk:px-8 desk:py-16">
-      <div className="mx-auto flex max-w-6xl flex-col gap-12">
-        <Brand onDark />
-
+    <footer className="bg-foreground py-14 text-white desk:py-16">
+      <div className={cn(CONTAINER, "flex flex-col gap-10")}>
         <div className="flex flex-col gap-6 desk:flex-row desk:items-center desk:justify-between">
           <div className="flex max-w-[34em] flex-col gap-2">
-            <h2 className="m-0 text-[26px] leading-[1.35] font-bold desk:text-[32px]">
-              <Trans>Start managing your properties today.</Trans>
+            <h2 className="m-0 text-[26px] leading-[1.35] font-bold [text-wrap:balance] desk:text-[32px]">
+              <Trans>Start with your first place today.</Trans>
             </h2>
             <p className="m-0 text-info-200">
-              <Trans>Create an account in a minute, then add your first place.</Trans>
+              <Trans>Managers create an account in a minute. Workers join when their manager invites them.</Trans>
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link to="/signup" className={buttonVariants({ size: "lg" })}>
-              <Trans>Create account</Trans>
-            </Link>
-            <Link
-              to="/signin"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "border-white/45 bg-transparent text-white hover:bg-white/10"
-              )}
-            >
-              <Trans>Sign in</Trans>
-            </Link>
+            <Calls onDark />
           </div>
         </div>
 
-        <div className="flex flex-col gap-5 border-t border-white/15 pt-10">
-          {CONTACT_EMAIL && (
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <h2 className="m-0 text-sm font-semibold text-info-200">
-                <Trans>Contact</Trans>
-              </h2>
-              <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr" className="font-semibold text-white break-all">
-                {CONTACT_EMAIL}
-              </a>
-            </div>
-          )}
-          <div className="flex flex-col gap-3 desk:flex-row desk:items-center desk:gap-8">
-            <h2 className="m-0 text-sm font-semibold text-info-200">
-              <Trans>Team accounts</Trans>
-            </h2>
-            <ul className="m-0 flex list-none flex-wrap items-center gap-x-8 gap-y-3 p-0">
-              {TEAM_ACCOUNTS.map((account) => (
-                <li key={account.href} className="flex items-center gap-2.5">
-                  <span className="font-bold">{account.name}</span>
+        <div className="flex flex-col gap-4 border-t border-white/15 pt-8 desk:flex-row desk:items-center desk:justify-between">
+          <Brand onDark />
+          {/* Who built it, as a quiet line: the page is about the product. */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-info-200">
+            <p className="m-0">
+              <Trans>Built by</Trans>
+            </p>
+            <ul className="m-0 flex list-none flex-wrap items-center gap-x-5 p-0">
+              {TEAM.map((person) => (
+                <li key={person.href}>
                   <a
-                    href={account.href}
+                    href={person.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1.5 text-sm text-info-200 underline underline-offset-4"
+                    className={cn("inline-flex min-h-11 items-center gap-1.5 text-white underline underline-offset-4", FOCUS_ON_DARK)}
                   >
-                    <Trans>GitHub</Trans>
+                    {person.name}
                     <ExternalLink aria-hidden="true" className="size-3.5" />
+                    <span className="sr-only">
+                      <Trans>(GitHub, opens in a new tab)</Trans>
+                    </span>
                   </a>
                 </li>
               ))}

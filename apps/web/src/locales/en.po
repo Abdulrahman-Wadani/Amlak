@@ -42,6 +42,10 @@ msgstr ": "
 msgid "“My reports” shows the reports you sent and their status, with photos and no costs."
 msgstr "“My reports” shows the reports you sent and their status, with photos and no costs."
 
+#: src/routes/index.tsx:415
+msgid "(GitHub, opens in a new tab)"
+msgstr "(GitHub, opens in a new tab)"
+
 #: src/components/panel.tsx:495
 msgid "(optional)"
 msgstr "(optional)"
@@ -226,30 +230,22 @@ msgstr "8 characters or more"
 #. Brand glyph: negative-space letter inside the white tile; Arabic uses the letter أ
 #: src/components/app-shell.tsx:60
 #: src/components/auth-layout.tsx:81
-#: src/routes/index.tsx:187
+#: src/routes/index.tsx:101
 #: src/routes/p/$lang/$slug.tsx:59
 msgid "A"
 msgstr "A"
 
-#: src/routes/index.tsx:50
-msgid "A broken tap or a leaking pipe is sent by phone or message, then forgotten."
-msgstr "A broken tap or a leaking pipe is sent by phone or message, then forgotten."
+#: src/routes/index.tsx:27
+msgid "A broken tap is reported by phone or chat, then forgotten."
+msgstr "A broken tap is reported by phone or chat, then forgotten."
 
 #: src/components/expense-form.tsx:176
 msgid "A clear photo of the amount and date."
 msgstr "A clear photo of the amount and date."
 
-#: src/routes/index.tsx:100
-msgid "A dashboard for every place"
-msgstr "A dashboard for every place"
-
 #: src/components/repair-day.tsx:44
 msgid "A guest is staying on this day"
 msgstr "A guest is staying on this day"
-
-#: src/routes/index.tsx:80
-msgid "A paper calendar and double bookings"
-msgstr "A paper calendar and double bookings"
 
 #: src/components/booking-form.tsx:141
 msgid "A repair is due at this place on {day}. Choose other dates."
@@ -355,9 +351,9 @@ msgstr "Add at least one photo of the finished work."
 msgid "Add booking"
 msgstr "Add booking"
 
-#: src/routes/index.tsx:148
-msgid "Add each property and the assets inside it, then set who works on them."
-msgstr "Add each property and the assets inside it, then set who works on them."
+#: src/routes/index.tsx:68
+msgid "Add each place and the assets inside it."
+msgstr "Add each place and the assets inside it."
 
 #: src/routes/_authenticated/expenses.tsx:110
 #: src/routes/_authenticated/expenses.tsx:114
@@ -401,13 +397,9 @@ msgstr "Add your first place with the Add place button."
 msgid "Add your first property to see it here."
 msgstr "Add your first property to see it here."
 
-#: src/routes/index.tsx:147
+#: src/routes/index.tsx:67
 msgid "Add your places"
 msgstr "Add your places"
-
-#: src/routes/index.tsx:95
-msgid "Add your properties and the assets inside them. Owners and assigned workers get the access they need."
-msgstr "Add your properties and the assets inside them. Owners and assigned workers get the access they need."
 
 #: src/components/content-form.tsx:130
 #: src/components/place-form.tsx:224
@@ -463,7 +455,6 @@ msgstr "All your active workers are already assigned to this place."
 
 #: src/components/auth-layout.tsx:31
 #: src/components/auth-layout.tsx:64
-#: src/routes/index.tsx:249
 msgid "All your places, their maintenance and bookings in one place."
 msgstr "All your places, their maintenance and bookings in one place."
 
@@ -485,7 +476,7 @@ msgstr "Already have an account? <0>Sign in</0>"
 #: src/components/app-shell.tsx:83
 #: src/components/auth-layout.tsx:84
 #: src/lib/i18n.tsx:40
-#: src/routes/index.tsx:190
+#: src/routes/index.tsx:104
 #: src/routes/p/$lang/$slug.tsx:62
 msgid "Amlak"
 msgstr "Amlak"
@@ -494,11 +485,6 @@ msgstr "Amlak"
 #: src/routes/p/$lang/$slug.tsx:123
 msgid "Amlak {0}"
 msgstr "Amlak {0}"
-
-#: src/routes/index.tsx:199
-#: src/routes/index.tsx:329
-msgid "Amlak features"
-msgstr "Amlak features"
 
 #: src/components/expense-form.tsx:138
 #: src/lib/errors.ts:138
@@ -587,10 +573,6 @@ msgstr "Asset sections"
 msgid "Assets"
 msgstr "Assets"
 
-#: src/routes/index.tsx:101
-msgid "Assets by status, open and overdue tickets, today's check-ins and check-outs, and the maintenance budget."
-msgstr "Assets by status, open and overdue tickets, today's check-ins and check-outs, and the maintenance budget."
-
 #: src/routes/_authenticated/place/$place_id.tsx:512
 msgid "Assign"
 msgstr "Assign"
@@ -636,10 +618,6 @@ msgstr "Assignee and due date"
 msgid "Assigning…"
 msgstr "Assigning…"
 
-#: src/routes/index.tsx:131
-msgid "Automatic reminders and overdue alerts by email and in the app, written in each person's language."
-msgstr "Automatic reminders and overdue alerts by email and in the app, written in each person's language."
-
 #: src/components/page.tsx:153
 #: src/components/page.tsx:157
 #: src/components/place-bookings.tsx:519
@@ -680,21 +658,21 @@ msgstr "Booking cancelled."
 #: src/routes/_authenticated/booking/$booking_id.tsx:131
 #: src/routes/_authenticated/bookings.tsx:84
 #: src/routes/_authenticated/place/$place_id.tsx:266
-#: src/routes/index.tsx:79
+#: src/routes/index.tsx:31
 msgid "Bookings"
 msgstr "Bookings"
 
-#: src/routes/index.tsx:61
-msgid "Bookings overlap"
-msgstr "Bookings overlap"
+#: src/routes/index.tsx:320
+msgid "Bookings that never overlap"
+msgstr "Bookings that never overlap"
 
 #: src/routes/_authenticated/home.tsx:282
 msgid "Bookings today"
 msgstr "Bookings today"
 
-#: src/routes/index.tsx:118
-msgid "Bookings without conflicts"
-msgstr "Bookings without conflicts"
+#: src/routes/index.tsx:401
+msgid "Built by"
+msgstr "Built by"
 
 #: src/components/asset-form.tsx:140
 #: src/components/form-popup.tsx:99
@@ -987,10 +965,6 @@ msgstr "Conflicts with {0}’s booking ({1})."
 msgid "Conflicts with another booking"
 msgstr "Conflicts with another booking"
 
-#: src/routes/index.tsx:488
-msgid "Contact"
-msgstr "Contact"
-
 #: src/routes/signin.tsx:80
 msgid "Contact your manager or support to reactivate it."
 msgstr "Contact your manager or support to reactivate it."
@@ -1086,24 +1060,16 @@ msgstr "Could not load your account"
 msgid "Could not load your requests"
 msgstr "Could not load your requests"
 
+#: src/routes/index.tsx:63
+#: src/routes/index.tsx:148
+#: src/routes/index.tsx:180
 #: src/routes/signup.tsx:130
 msgid "Create a manager account"
 msgstr "Create a manager account"
 
-#: src/routes/index.tsx:233
-#: src/routes/index.tsx:256
-#: src/routes/index.tsx:448
 #: src/routes/signup.tsx:179
 msgid "Create account"
 msgstr "Create account"
-
-#: src/routes/index.tsx:443
-msgid "Create an account in a minute, then add your first place."
-msgstr "Create an account in a minute, then add your first place."
-
-#: src/routes/index.tsx:143
-msgid "Create your account"
-msgstr "Create your account"
 
 #: src/routes/_authenticated/ticket/$ticket_id.tsx:163
 msgid "created the ticket."
@@ -1491,10 +1457,6 @@ msgstr "Estimated cost"
 msgid "Everyone"
 msgstr "Everyone"
 
-#: src/routes/index.tsx:330
-msgid "Everything you need to run your properties, in one app."
-msgstr "Everything you need to run your properties, in one app."
-
 #: src/components/place-bookings.tsx:485
 msgid "Example: the guest changed their plans"
 msgstr "Example: the guest changed their plans"
@@ -1517,11 +1479,7 @@ msgstr "Expense deleted."
 msgid "Expenses"
 msgstr "Expenses"
 
-#: src/routes/index.tsx:68
-msgid "Expenses and income for each place are hard to total, so the profit is a guess."
-msgstr "Expenses and income for each place are hard to total, so the profit is a guess."
-
-#: src/routes/index.tsx:124
+#: src/routes/index.tsx:56
 msgid "Expenses and reports"
 msgstr "Expenses and reports"
 
@@ -1536,6 +1494,10 @@ msgstr "Failed to load notifications."
 #: src/routes/_authenticated/notifications.tsx:194
 msgid "Failed to update notification."
 msgstr "Failed to update notification."
+
+#: src/routes/index.tsx:114
+msgid "Features"
+msgstr "Features"
 
 #: src/components/place-bookings.tsx:256
 msgid "Filter bookings by month"
@@ -1580,18 +1542,17 @@ msgstr "Finding your location…"
 msgid "First due date"
 msgstr "First due date"
 
-#: src/routes/index.tsx:155
-msgid "Follow everything"
-msgstr "Follow everything"
-
 #: src/routes/reset-password.tsx:68
 msgid "For account <0>{email}</0>"
 msgstr "For account <0>{email}</0>"
 
 #: src/components/auth-layout.tsx:67
-#: src/routes/index.tsx:252
 msgid "For managers and workers, on phone and desktop."
 msgstr "For managers and workers, on phone and desktop."
+
+#: src/routes/index.tsx:241
+msgid "For property managers in Saudi Arabia and the workers who keep their places running, in Arabic and English."
+msgstr "For property managers in Saudi Arabia and the workers who keep their places running, in Arabic and English."
 
 #: src/routes/forgot-password.tsx:88
 msgid "Forgot password"
@@ -1601,13 +1562,13 @@ msgstr "Forgot password"
 msgid "Forgot password?"
 msgstr "Forgot password?"
 
-#: src/routes/index.tsx:416
-msgid "Four steps from signing up to running your properties."
-msgstr "Four steps from signing up to running your properties."
-
 #: src/routes/_authenticated/reports.tsx:152
 msgid "From"
 msgstr "From"
+
+#: src/routes/index.tsx:274
+msgid "From scattered calls and notebooks to one clear record."
+msgstr "From scattered calls and notebooks to one clear record."
 
 #: src/components/worker-form.tsx:133
 #: src/lib/errors.ts:75
@@ -1621,9 +1582,9 @@ msgstr "Full name"
 msgid "Getting the address…"
 msgstr "Getting the address…"
 
-#: src/routes/index.tsx:513
-msgid "GitHub"
-msgstr "GitHub"
+#: src/routes/index.tsx:141
+msgid "Go to your home"
+msgstr "Go to your home"
 
 #: src/components/asset-manage.tsx:14
 #: src/components/place-shared.tsx:99
@@ -1699,13 +1660,14 @@ msgstr "High"
 #: src/lib/nav.tsx:166
 #: src/routes/_authenticated/home.tsx:218
 #: src/routes/_authenticated/home.tsx:477
+#: src/routes/index.tsx:172
 msgid "Home"
 msgstr "Home"
 
-#: src/routes/index.tsx:202
-#: src/routes/index.tsx:415
-msgid "How to use"
-msgstr "How to use"
+#: src/routes/index.tsx:115
+#: src/routes/index.tsx:353
+msgid "How it works"
+msgstr "How it works"
 
 #: src/routes/forgot-password.tsx:75
 msgid "If the email is registered with us, a message will arrive within minutes."
@@ -1749,13 +1711,13 @@ msgstr "Income"
 msgid "Income and expenses"
 msgstr "Income and expenses"
 
-#: src/routes/index.tsx:85
-msgid "Income and expenses in separate notebooks"
-msgstr "Income and expenses in separate notebooks"
+#: src/routes/index.tsx:37
+msgid "Income and expenses in separate notebooks, so the profit is a guess."
+msgstr "Income and expenses in separate notebooks, so the profit is a guess."
 
-#: src/routes/index.tsx:86
-msgid "Income, expenses and profit for each place and currency"
-msgstr "Income, expenses and profit for each place and currency"
+#: src/routes/index.tsx:38
+msgid "Income, expenses and profit for each place, in Saudi riyals."
+msgstr "Income, expenses and profit for each place, in Saudi riyals."
 
 #: src/routes/_authenticated/profile.tsx:243
 #: src/routes/_authenticated/profile.tsx:246
@@ -1768,17 +1730,13 @@ msgstr "Interface and message language"
 msgid "Invite worker"
 msgstr "Invite worker"
 
-#: src/routes/index.tsx:152
-msgid "Invite workers by email and set up the periodic maintenance schedules."
-msgstr "Invite workers by email and set up the periodic maintenance schedules."
-
 #: src/routes/_authenticated/workers.tsx:139
 msgid "Invite your first worker with the Invite worker button."
 msgstr "Invite your first worker with the Invite worker button."
 
-#: src/routes/index.tsx:151
-msgid "Invite your team"
-msgstr "Invite your team"
+#: src/routes/index.tsx:71
+msgid "Invite your workers"
+msgstr "Invite your workers"
 
 #: src/components/place-shared.tsx:202
 #: src/routes/_authenticated/admin/index.tsx:28
@@ -1850,9 +1808,9 @@ msgstr "Loading…"
 msgid "Location on the map"
 msgstr "Location on the map"
 
-#: src/routes/index.tsx:125
-msgid "Log expenses with receipt photos, and see income, expenses and profit per place and currency."
-msgstr "Log expenses with receipt photos, and see income, expenses and profit per place and currency."
+#: src/routes/index.tsx:57
+msgid "Log expenses with receipt photos and see each month's income, expenses and profit."
+msgstr "Log expenses with receipt photos and see each month's income, expenses and profit."
 
 #: src/lib/errors.ts:89
 msgid "Longitude"
@@ -1868,7 +1826,7 @@ msgstr "Low"
 msgid "Lowercase English letter"
 msgstr "Lowercase English letter"
 
-#: src/routes/index.tsx:205
+#: src/routes/index.tsx:118
 msgid "Main"
 msgstr "Main"
 
@@ -1880,7 +1838,7 @@ msgstr "Main menu"
 #: src/components/finance-parts.tsx:10
 #: src/lib/nav.tsx:168
 #: src/routes/_authenticated/tickets.tsx:117
-#: src/routes/index.tsx:74
+#: src/routes/index.tsx:26
 msgid "Maintenance"
 msgstr "Maintenance"
 
@@ -1905,7 +1863,6 @@ msgstr "Maintenance ticket"
 #: src/routes/_authenticated/ticket/$ticket_id.tsx:138
 #: src/routes/_authenticated/ticket/$ticket_id.tsx:223
 #: src/routes/_authenticated/tickets.tsx:117
-#: src/routes/index.tsx:106
 msgid "Maintenance tickets"
 msgstr "Maintenance tickets"
 
@@ -1913,13 +1870,13 @@ msgstr "Maintenance tickets"
 msgid "Maintenance tickets for this asset"
 msgstr "Maintenance tickets for this asset"
 
+#: src/routes/index.tsx:46
+msgid "Maintenance tickets with photos"
+msgstr "Maintenance tickets with photos"
+
 #: src/components/account-links.tsx:22
 msgid "Manage"
 msgstr "Manage"
-
-#: src/routes/index.tsx:119
-msgid "Manage stays on a calendar that blocks double bookings, and check guests in and out."
-msgstr "Manage stays on a calendar that blocks double bookings, and check guests in and out."
 
 #: src/lib/nav.tsx:215
 msgid "Manager"
@@ -1929,9 +1886,9 @@ msgstr "Manager"
 msgid "Managers"
 msgstr "Managers"
 
-#: src/routes/index.tsx:353
-msgid "Managing properties the old way wastes time and money."
-msgstr "Managing properties the old way wastes time and money."
+#: src/routes/index.tsx:388
+msgid "Managers create an account in a minute. Workers join when their manager invites them."
+msgstr "Managers create an account in a minute. Workers join when their manager invites them."
 
 #: src/components/location-picker.tsx:187
 msgid "Map to pick the location"
@@ -1966,13 +1923,9 @@ msgstr "Medium"
 msgid "Mobile number"
 msgstr "Mobile number"
 
-#: src/routes/index.tsx:84
+#: src/routes/index.tsx:36
 msgid "Money"
 msgstr "Money"
-
-#: src/routes/index.tsx:67
-msgid "Money is spread across notebooks"
-msgstr "Money is spread across notebooks"
 
 #: src/routes/_authenticated/reports.tsx:196
 msgid "Month"
@@ -2172,10 +2125,6 @@ msgstr "No workers have this status."
 msgid "No workers yet"
 msgstr "No workers yet"
 
-#: src/routes/index.tsx:55
-msgid "Nobody knows who fixes what"
-msgstr "Nobody knows who fixes what"
-
 #: src/routes/_authenticated/home.tsx:504
 msgid "None of them is overdue"
 msgstr "None of them is overdue"
@@ -2233,17 +2182,13 @@ msgstr "of a {0} budget"
 msgid "On this device."
 msgstr "On this device."
 
-#: src/routes/index.tsx:81
-msgid "One calendar that blocks overlapping stays"
-msgstr "One calendar that blocks overlapping stays"
+#: src/routes/index.tsx:33
+msgid "One calendar that refuses overlapping stays and repairs on booked days."
+msgstr "One calendar that refuses overlapping stays and repairs on booked days."
 
-#: src/routes/index.tsx:377
-msgid "One platform that brings places, maintenance and money together."
-msgstr "One platform that brings places, maintenance and money together."
-
-#: src/routes/index.tsx:76
-msgid "One ticket with photos, an assigned worker and a clear status"
-msgstr "One ticket with photos, an assigned worker and a clear status"
+#: src/routes/index.tsx:28
+msgid "One ticket with photos, an assigned worker, a due date and a clear status."
+msgstr "One ticket with photos, an assigned worker, a due date and a clear status."
 
 #: src/routes/_authenticated/admin/$admin_id.tsx:163
 msgid "Only an account with a verified email can be reactivated."
@@ -2296,10 +2241,6 @@ msgstr "Out of service"
 #: src/components/place-shared.tsx:280
 msgid "Overdue"
 msgstr "Overdue"
-
-#: src/routes/index.tsx:137
-msgid "Owners, workers and the admin each see what they need. Workers join through an invitation from their manager."
-msgstr "Owners, workers and the admin each see what they need. Workers join through an invitation from their manager."
 
 #: src/components/pager.tsx:35
 msgid "Page {page} of {totalPages}"
@@ -2468,10 +2409,6 @@ msgstr "Place type"
 msgid "Places"
 msgstr "Places"
 
-#: src/routes/index.tsx:94
-msgid "Places and assets"
-msgstr "Places and assets"
-
 #: src/routes/_authenticated/places.tsx:136
 msgid "Places assigned to you."
 msgstr "Places assigned to you."
@@ -2490,7 +2427,7 @@ msgstr "Places your manager assigns you to show here."
 msgid "Preventive"
 msgstr "Preventive"
 
-#: src/routes/index.tsx:112
+#: src/routes/index.tsx:51
 msgid "Preventive maintenance"
 msgstr "Preventive maintenance"
 
@@ -2515,11 +2452,6 @@ msgstr "Priority"
 #: src/routes/_authenticated/reports.tsx:205
 msgid "Profit"
 msgstr "Profit"
-
-#: src/routes/index.tsx:246
-#: src/routes/index.tsx:481
-msgid "Property and maintenance management"
-msgstr "Property and maintenance management"
 
 #: src/routes/_authenticated/content/index.tsx:70
 msgid "Public pages that visitors read."
@@ -2622,9 +2554,9 @@ msgstr "Reload the page."
 msgid "Reminder before due date"
 msgstr "Reminder before due date"
 
-#: src/routes/index.tsx:130
-msgid "Reminders and notifications"
-msgstr "Reminders and notifications"
+#: src/routes/index.tsx:343
+msgid "Reminders and overdue alerts arrive by email and in the app, in each person's own language."
+msgstr "Reminders and overdue alerts arrive by email and in the app, in each person's own language."
 
 #. placeholder {0}: asset.name
 #: src/components/asset-manage.tsx:89
@@ -2676,10 +2608,6 @@ msgstr "Report damage"
 msgid "Report damage in this place"
 msgstr "Report damage in this place"
 
-#: src/routes/index.tsx:107
-msgid "Report issues with photos. Approve, reject or reassign them, then close them with after-photos."
-msgstr "Report issues with photos. Approve, reject or reassign them, then close them with after-photos."
-
 #: src/routes/_authenticated/ticket/$ticket_id.tsx:211
 msgid "Reported by"
 msgstr "Reported by"
@@ -2687,14 +2615,6 @@ msgstr "Reported by"
 #: src/routes/_authenticated/reports.tsx:114
 msgid "Reports"
 msgstr "Reports"
-
-#: src/routes/index.tsx:49
-msgid "Reports get lost in calls and chats"
-msgstr "Reports get lost in calls and chats"
-
-#: src/routes/index.tsx:75
-msgid "Reports scattered across calls and chats"
-msgstr "Reports scattered across calls and chats"
 
 #: src/routes/reset-password.tsx:83
 msgid "Request a new link"
@@ -2747,10 +2667,6 @@ msgstr "Review tickets"
 #: src/routes/_authenticated/profile.tsx:181
 msgid "Role"
 msgstr "Role"
-
-#: src/routes/index.tsx:136
-msgid "Roles and accounts"
-msgstr "Roles and accounts"
 
 #: src/components/place-form.tsx:42
 #: src/components/place-shared.tsx:228
@@ -2815,10 +2731,6 @@ msgstr "Save place"
 msgid "Saving…"
 msgstr "Saving…"
 
-#: src/routes/index.tsx:113
-msgid "Schedule periodic work for each asset. Tickets are created for you when the work is due."
-msgstr "Schedule periodic work for each asset. Tickets are created for you when the work is due."
-
 #: src/components/panel.tsx:290
 msgid "Scroll to see the rest"
 msgstr "Scroll to see the rest"
@@ -2843,6 +2755,10 @@ msgstr "Security"
 #: src/routes/_authenticated/home.tsx:341
 msgid "See all"
 msgstr "See all"
+
+#: src/routes/index.tsx:323
+msgid "See the month for each place, with guests, check-ins and check-outs. Amlak refuses a stay that overlaps another, and a repair on a booked day."
+msgstr "See the month for each place, with guests, check-ins and check-outs. Amlak refuses a stay that overlaps another, and a repair on a booked day."
 
 #: src/components/location-picker.tsx:212
 msgid "Selected address"
@@ -2893,14 +2809,17 @@ msgstr "Sending…"
 msgid "Set a new password"
 msgstr "Set a new password"
 
+#: src/routes/index.tsx:52
+msgid "Set how often each asset is serviced; the ticket opens by itself before it is due."
+msgstr "Set how often each asset is serviced; the ticket opens by itself before it is due."
+
 #: src/components/password-field.tsx:47
 msgid "Show password"
 msgstr "Show password"
 
 #. Page title
-#: src/routes/index.tsx:230
-#: src/routes/index.tsx:265
-#: src/routes/index.tsx:457
+#: src/routes/index.tsx:151
+#: src/routes/index.tsx:177
 #: src/routes/p/$lang/$slug.tsx:66
 #: src/routes/signin.tsx:147
 #: src/routes/signin.tsx:245
@@ -2916,7 +2835,7 @@ msgstr "Sign in to continue."
 msgid "Sign out"
 msgstr "Sign out"
 
-#: src/routes/index.tsx:144
+#: src/routes/index.tsx:64
 msgid "Sign up with your email and enter the code we send you."
 msgstr "Sign up with your email and enter the code we send you."
 
@@ -2955,9 +2874,9 @@ msgstr "Someone else acted on it a moment ago. We reloaded it so you see the lat
 msgid "Something went wrong. Try again."
 msgstr "Something went wrong. Try again."
 
-#: src/routes/index.tsx:440
-msgid "Start managing your properties today."
-msgstr "Start managing your properties today."
+#: src/routes/index.tsx:385
+msgid "Start with your first place today."
+msgstr "Start with your first place today."
 
 #: src/components/asset-form.tsx:90
 #: src/components/content-form.tsx:175
@@ -2985,9 +2904,9 @@ msgstr "Stay updated with your latest activity and announcements."
 msgid "Staying"
 msgstr "Staying"
 
-#: src/routes/index.tsx:62
-msgid "Stays written on paper or in separate chats end up on the same dates."
-msgstr "Stays written on paper or in separate chats end up on the same dates."
+#: src/routes/index.tsx:32
+msgid "Stays on paper or in chats end up on the same dates."
+msgstr "Stays on paper or in chats end up on the same dates."
 
 #: src/components/user-support.tsx:143
 #: src/lib/errors.ts:110
@@ -3030,10 +2949,6 @@ msgstr "Tasks your manager approves for you will appear here."
 msgid "Taxes"
 msgstr "Taxes"
 
-#: src/routes/index.tsx:501
-msgid "Team accounts"
-msgstr "Team accounts"
-
 #: src/routes/_authenticated/announcements.tsx:121
 msgid "Text in Arabic"
 msgstr "Text in Arabic"
@@ -3045,6 +2960,14 @@ msgstr "Text in English"
 #: src/lib/errors.ts:185
 msgid "That place name is already taken."
 msgstr "That place name is already taken."
+
+#: src/routes/index.tsx:316
+msgid "The Amlak booking calendar for one villa: each stay as a bar with the guest's name, and repair days marked."
+msgstr "The Amlak booking calendar for one villa: each stay as a bar with the guest's name, and repair days marked."
+
+#: src/routes/index.tsx:253
+msgid "The Amlak home screen: tickets waiting for review, today's bookings, maintenance spending and the month's profit."
+msgstr "The Amlak home screen: tickets waiting for review, today's bookings, maintenance spending and the month's profit."
 
 #: src/components/repair-day.tsx:60
 msgid "The assignee gets a notice with the guest’s phone number to contact them."
@@ -3148,20 +3071,10 @@ msgstr "The place disappears from lists and its history stays in reports. This c
 msgid "The place is ready for arrival."
 msgstr "The place is ready for arrival."
 
-#: src/routes/index.tsx:200
-#: src/routes/index.tsx:352
-msgid "The problem"
-msgstr "The problem"
-
 #: src/components/asset-form.tsx:43
 #: src/components/asset-manage.tsx:33
 msgid "The purchase date cannot be in the future."
 msgstr "The purchase date cannot be in the future."
-
-#: src/routes/index.tsx:201
-#: src/routes/index.tsx:376
-msgid "The solution"
-msgstr "The solution"
 
 #: src/routes/_authenticated/ticket/$ticket_id.tsx:230
 msgid "The ticket status changed."
@@ -3194,6 +3107,10 @@ msgstr "Their assignments end and their past tickets stay in the records. This c
 #: src/routes/_authenticated/admin/$admin_id.tsx:194
 msgid "They are signed out at once and cannot sign in until you reactivate the account."
 msgstr "They are signed out at once and cannot sign in until you reactivate the account."
+
+#: src/routes/index.tsx:72
+msgid "They get an email and join your places; workers do not sign up on their own."
+msgstr "They get an email and join your places; workers do not sign up on their own."
 
 #: src/routes/signin.tsx:78
 msgid "This account is deactivated."
@@ -3375,10 +3292,6 @@ msgstr "Too many attempts. Wait a little and try again."
 #: src/routes/_authenticated/booking/$booking_id.tsx:162
 msgid "Total price"
 msgstr "Total price"
-
-#: src/routes/index.tsx:156
-msgid "Track tickets, bookings and expenses from your dashboard, on phone or desktop."
-msgstr "Track tickets, bookings and expenses from your dashboard, on phone or desktop."
 
 #: src/components/states.tsx:101
 msgid "Try again"
@@ -3625,6 +3538,10 @@ msgstr "What happened?"
 msgid "What the repair cost"
 msgstr "What the repair cost"
 
+#: src/routes/index.tsx:309
+msgid "What you run from Amlak."
+msgstr "What you run from Amlak."
+
 #: src/routes/_authenticated/tickets.tsx:159
 msgid "When a worker reports damage, the ticket will appear here."
 msgstr "When a worker reports damage, the ticket will appear here."
@@ -3641,15 +3558,15 @@ msgstr "When to create the ticket"
 msgid "Who did what to this ticket and when, newest first."
 msgstr "Who did what to this ticket and when, newest first."
 
-#: src/routes/index.tsx:386
+#: src/routes/index.tsx:113
+msgid "Why Amlak"
+msgstr "Why Amlak"
+
+#: src/routes/index.tsx:282
 msgid "With Amlak"
 msgstr "With Amlak"
 
-#: src/routes/index.tsx:56
-msgid "Without a clear assignment, workers repeat work or wait for someone to act."
-msgstr "Without a clear assignment, workers repeat work or wait for someone to act."
-
-#: src/routes/index.tsx:383
+#: src/routes/index.tsx:279
 msgid "Without Amlak"
 msgstr "Without Amlak"
 
@@ -3678,6 +3595,10 @@ msgstr "Worker's language"
 #: src/routes/_authenticated/workers.tsx:85
 msgid "Workers"
 msgstr "Workers"
+
+#: src/routes/index.tsx:47
+msgid "Workers report damage from their phone. You approve, assign a due date and close it with after-photos and the cost."
+msgstr "Workers report damage from their phone. You approve, assign a due date and close it with after-photos and the cost."
 
 #: src/routes/signin.tsx:261
 msgid "Workers sign in from the invitation their manager sends."
@@ -3807,6 +3728,10 @@ msgstr "Your photo"
 #: src/routes/_authenticated/home.tsx:338
 msgid "Your places"
 msgstr "Your places"
+
+#: src/routes/index.tsx:238
+msgid "Your places, their maintenance and their bookings, in one app."
+msgstr "Your places, their maintenance and their bookings, in one app."
 
 #: src/components/user-support.tsx:45
 msgid "Your request goes to the Amlak team and the reply appears here."
