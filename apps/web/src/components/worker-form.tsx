@@ -14,6 +14,8 @@ import { Input } from "@/components/ui/input"
 import { WorkerStatusChip } from "@/components/place-shared"
 import { ConfirmDialog } from "@/components/states"
 import { Field, FieldNeed, FormButtons, Panel, PanelTitle, Segmented, TwoColumns } from "@/components/panel"
+import { toast } from "@/components/toast"
+import { focusFirstInvalid } from "@/lib/focus"
 
 const PREFIX = "+966"
 
@@ -74,7 +76,7 @@ export function WorkerForm({
     else if (!isE164(number)) next.phone = t`Enter a valid mobile number, e.g. 501234567.`
     setErrors(next)
     setSaved(false)
-    if (Object.values(next).some(Boolean)) return
+    if (Object.values(next).some(Boolean)) return focusFirstInvalid(event.currentTarget)
 
     setBusy("save")
     setFormError("")
@@ -85,6 +87,7 @@ export function WorkerForm({
         setSaved(true)
       } else {
         await createWorker(token, { fullname: name.trim(), email: email.trim(), phone: number, preferred_language: language })
+        toast(t`Invitation sent to ${email.trim()}.`)
         if (popup) popup.saved()
         else await navigate({ to: "/workers" })
       }

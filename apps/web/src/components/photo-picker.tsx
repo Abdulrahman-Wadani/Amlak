@@ -22,8 +22,9 @@ export function rememberAsked() {
 }
 
 /**
- * "Take a photo" and the photos taken: a dashed button that opens the
- * camera (after the design's camera permission step, the first time) and
+ * "Take a photo" and the photos chosen: a dashed button that opens the
+ * phone's camera-or-gallery chooser (after the design's camera permission
+ * step, the first time) and
  * square previews with a delete button each.
  */
 export function PhotoPicker({
@@ -58,6 +59,7 @@ export function PhotoPicker({
       <button
         type="button"
         aria-describedby={hint || error ? `${id}-note` : undefined}
+        aria-invalid={error ? true : undefined}
         disabled={photos.length >= max}
         onClick={open}
         className="flex h-24 w-full cursor-pointer flex-col items-center justify-center gap-1.5 border-[1.5px] border-dashed border-primary bg-primary/6 text-[15px] font-semibold text-primary disabled:cursor-not-allowed disabled:opacity-50"
@@ -69,7 +71,8 @@ export function PhotoPicker({
         ref={input}
         type="file"
         accept="image/*"
-        capture="environment"
+        // No capture attribute: the phone then offers the camera and the
+        // gallery, so a photo already on the phone (e.g. from WhatsApp) works.
         multiple
         className="hidden"
         onChange={(event) => {

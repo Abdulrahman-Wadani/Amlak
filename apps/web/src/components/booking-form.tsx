@@ -30,6 +30,8 @@ import {
 import { Notice } from "@/components/states"
 import { useStayText } from "@/components/booking-parts"
 import { isE164, toE164 } from "@/components/worker-form"
+import { toast } from "@/components/toast"
+import { focusFirstInvalid } from "@/lib/focus"
 
 type FieldKey =
   | "place"
@@ -114,7 +116,7 @@ export function BookingForm({ placeId: startPlace }: { placeId?: string }) {
     next.notes = tooLong(notes, LIMITS.longText)
     setErrors(next)
     setConflict(null)
-    if (Object.values(next).some(Boolean)) return
+    if (Object.values(next).some(Boolean)) return focusFirstInvalid(event.currentTarget)
 
     setSaving(true)
     setFormError("")
@@ -129,6 +131,7 @@ export function BookingForm({ placeId: startPlace }: { placeId?: string }) {
         total_price: total,
         notes: notes.trim() || undefined,
       })
+      toast(t`Booking added for ${name.trim()}.`)
       popup?.saved()
     } catch (err) {
       const other =

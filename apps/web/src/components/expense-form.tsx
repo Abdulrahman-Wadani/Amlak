@@ -15,6 +15,8 @@ import { Field, FieldNeed, FieldRow, FormButtons, NativeSelect, Panel, PhoneActi
 import { LocationPermission } from "@/components/location-permission"
 import { askedBefore, rememberAsked } from "@/components/photo-picker"
 import { CATEGORIES, categoryLabel } from "@/components/finance-parts"
+import { toast } from "@/components/toast"
+import { focusFirstInvalid } from "@/lib/focus"
 
 type FieldKey = "place" | "amount" | "date" | "description"
 
@@ -67,7 +69,7 @@ export function ExpenseForm({ token, expense }: { token: string; expense?: Expen
     if (!day) next.date = t`Choose the date.`
     next.description = tooLong(description, LIMITS.longText)
     setErrors(next)
-    if (Object.values(next).some(Boolean)) return
+    if (Object.values(next).some(Boolean)) return focusFirstInvalid(event.currentTarget)
     setSaving(true)
     setFormError("")
     try {
@@ -80,6 +82,7 @@ export function ExpenseForm({ token, expense }: { token: string; expense?: Expen
       }
       if (expense) await updateExpense(token, expense.id, { ...fields, description: description.trim() })
       else await createExpense(token, placeId, fields)
+      toast(expense ? t`Expense saved.` : t`Expense added.`)
       if (popup) popup.saved()
       else await navigate({ to: "/expenses" })
     } catch (err) {
