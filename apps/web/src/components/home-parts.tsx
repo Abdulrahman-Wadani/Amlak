@@ -1,14 +1,14 @@
-import { useId, useState, type ReactNode } from "react"
+import type { ReactNode } from "react"
 import { Trans } from "@lingui/react/macro"
 import { Link } from "@tanstack/react-router"
-import { Camera, ChevronDown, ChevronRight, ChevronUp, TriangleAlert } from "lucide-react"
+import { Camera, ChevronLeft, ChevronRight, ChevronUp, TriangleAlert } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const MONO = "font-mono tabular-nums"
 
 /**
- * A home card: one number and one line, with "Details" opening the breakdown
- * in place (the design's progressive disclosure). With `icon` and
+ * A home card: one number and one line, with a link to the page that holds
+ * the rest (it never opens in place). With `icon` and
  * `compactOnPhone`, the phone shows the icon, title and line in a row with
  * the number at the end, as on the manager's phone home.
  */
@@ -20,7 +20,6 @@ export function StatCard({
   iconTone,
   compactOnPhone = false,
   bar,
-  details,
   link,
   wideValue = false,
 }: {
@@ -32,15 +31,11 @@ export function StatCard({
   compactOnPhone?: boolean
   /** A 0-100 progress bar under the note. */
   bar?: number | null
-  details?: ReactNode
   /** A link at the bottom instead of Details, when there is only one place to go. */
   link?: ReactNode
   /** Compact phone layout with the figure on its own line (an amount is too wide to share it). */
   wideValue?: boolean
 }) {
-  // Closed until the user opens it.
-  const [open, setOpen] = useState(false)
-  const id = useId()
   const tone =
     iconTone === "warn"
       ? "bg-warn-50 text-warn"
@@ -57,8 +52,7 @@ export function StatCard({
       <div className="am-fill h-full bg-good" style={{ width: `${Math.min(100, Math.max(0, bar))}%` }} />
     </div>
   )
-  // Cards in a row share one minimum height, so closed they line up; the grid
-  // aligns them to the top, so opening Details lengthens this card only.
+  // Cards in a row share one minimum height and stretch to the tallest, so the row is even.
   return (
     <section
       className={`box-border flex min-h-(--stat-min-h) min-w-0 flex-col border border-border bg-card shadow-sm ${compactOnPhone ? "gap-1 p-[18px] desk:gap-2 desk:p-6" : "gap-2 p-6"}`}
@@ -92,32 +86,11 @@ export function StatCard({
         {progress}
       </div>
       {link && <div className="mt-auto pt-1">{link}</div>}
-      {details && (
-        // Pinned to the bottom, so "Details" is on the same line in every card of a row.
-        <div className="mt-auto flex flex-col [gap:inherit]">
-          <button
-            type="button"
-            className="am-disclose -ms-3 inline-flex h-11 cursor-pointer items-center gap-1.5 self-start border-0 bg-transparent px-3 text-sm font-semibold text-primary"
-            aria-expanded={open}
-            aria-controls={id}
-            onClick={() => setOpen(!open)}
-          >
-            <span>{open ? <Trans>Hide details</Trans> : <Trans>Details</Trans>}</span>
-            <ChevronDown aria-hidden="true" className={`size-4 ${open ? "rotate-180" : ""}`} strokeWidth={1.8} />
-          </button>
-          {open && (
-            <div id={id} className="am-reveal flex flex-col border-t border-border pt-2">
-              {details}
-            </div>
-          )}
-        </div>
-      )}
     </section>
   )
 }
 
-/** A row inside a card's details: a bold line, a grey line, and something at the end. */
-/** A row in a card's breakdown. With `bookingId`, the whole row opens that booking. */
+/** A row in a list. With `bookingId`, the whole row opens that booking. */
 export function DetailRow({ title, sub, end, bookingId }: { title: ReactNode; sub?: ReactNode; end?: ReactNode; bookingId?: string }) {
   const body = (
     <>
@@ -204,5 +177,20 @@ export function PhoneReportBar({ onClick }: { onClick: () => void }) {
         </Button>
       </div>
     </>
+  )
+}
+
+/**
+ * A card's way on: one link to the full page (Review tickets, Booking calendar,
+ * Financial reports). Cards do not open in place; the page holds the list.
+ */
+export function CardLink({ to, children }: { to: "/tickets" | "/bookings" | "/expenses" | "/reports" | "/places"; children: ReactNode }) {
+  return (
+    <Link to={to} className="inline-flex min-h-11 items-center no-underline">
+      <DetailsLink>
+        {children}
+        <ChevronLeft aria-hidden="true" className="size-4 ltr:rotate-180" />
+      </DetailsLink>
+    </Link>
   )
 }
