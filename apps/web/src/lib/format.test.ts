@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { formatDate, formatMoney, formatNumber, formatRelative, intlLocale } from "@/lib/format"
+import { formatAmount, formatDate, formatMoney, formatNumber, formatRelative, intlLocale, moneyDigits } from "@/lib/format"
 
 const ARABIC_INDIC = /[\u0660-\u0669\u06F0-\u06F9]/
 
@@ -67,5 +67,20 @@ describe("formatRelative", () => {
   })
   it("uses Western digits in Arabic", () => {
     expect(formatRelative(new Date(2026, 10, 18, 12, 0), "ar", now)).toMatch(/3/)
+  })
+})
+
+describe("formatAmount", () => {
+  it("writes whole amounts without decimals and others with two, then the currency", () => {
+    expect(formatAmount(2400, "SAR", "en")).toBe("2,400 SAR")
+    expect(formatAmount(2370.5, "SAR", "en")).toBe("2,370.50 SAR")
+    expect(formatAmount(0, "SAR", "en")).toBe("0 SAR")
+  })
+  it("never shows one decimal", () => {
+    expect(moneyDigits(3429.5)).toEqual({ minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    expect(moneyDigits(-120)).toEqual({ minimumFractionDigits: 0, maximumFractionDigits: 0 })
+  })
+  it("keeps Western digits in Arabic", () => {
+    expect(formatAmount(1150.25, "SAR", "ar")).not.toMatch(ARABIC_INDIC)
   })
 })
