@@ -22,6 +22,7 @@ import { canCompleteTicket } from "@/lib/tickets"
 import { ApiError, errorMessage } from "@/lib/errors"
 import { LIMITS, tooLarge, tooLong } from "@/lib/limits"
 import { useFormat } from "@/lib/format"
+import { useDesk } from "@/lib/use-desk"
 import { Amount } from "@/components/finance-parts"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -54,6 +55,7 @@ function TicketPage() {
   const { accessToken, user } = useAuth()
   const isManager = user?.role === "MANAGER"
   const { date, dateFormat, number } = useFormat()
+  const desk = useDesk()
 
   const [ticket, setTicket] = useState<Ticket | null>(null)
   const [asset, setAsset] = useState<Asset | null>(null)
@@ -121,7 +123,9 @@ function TicketPage() {
   const due = ticket?.due_date ? date(ticket.due_date, { day: "numeric", month: "long" }) : null
   const damage = ticket?.attachments?.filter((a) => a.attachment_type === "DAMAGE").map((a) => a.file_url) ?? []
   const after = ticket?.attachments?.filter((a) => a.attachment_type === "AFTER_REPAIR").map((a) => a.file_url) ?? []
-  const when = (value: string) => dateFormat({ dateStyle: "medium", timeStyle: "short" }).format(new Date(value))
+  // Month in words, as everywhere else ("1 December 2026 at 2:29 PM"); "medium" gave 01/12/2026 in Arabic.
+  const when = (value: string) =>
+    dateFormat({ day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(value))
   const placeLink = place && (
     <Link
       to="/place/$place_id"
@@ -166,7 +170,8 @@ function TicketPage() {
     if (ticket.reviewed_at && ticket.status !== "PENDING_REVIEW") {
       const assignee = nameOf(ticket.assignee_id)
       history.push({
-        at: ticket.reviewed_at,
+        // The API can stamp the review a few ms before the creation it follows: never before it.
+        at: ticket.reviewed_at < ticket.created_at ? ticket.created_at : ticket.reviewed_at,
         who: nameOf(ticket.reviewed_by),
         text:
           ticket.status === "REJECTED"
@@ -219,6 +224,153 @@ function TicketPage() {
       ]
     : []
 
+  // Built once, shown in a different order on the phone and the desktop (see below).
+  const actionCards = ticket && (
+    <>
+    {/* What to do next (at the start: right in Arabic), then the details; side by side when there is room. */}
+    <div className="grid items-stretch gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))] desk:gap-6 [&>div>section]:flex-1">
+      {isManager && pending && place && (
+        <>
+          <div className="flex flex-col desk:hidden">
+            <ReviewPanel
+              ticket={ticket}
+              place={place}
+              people={assignable}
+              remaining={health?.maintenance_budget?.remaining}
+              reporter={nameOf(ticket.reporter_id)}
+              onDone={load}
+              onConflict={onConflict}
+              phone
+            />
+          </div>
+          <div className="hidden flex-col desk:flex">
+            <ReviewPanel
+              ticket={ticket}
+              place={place}
+              people={assignable}
+              remaining={health?.maintenance_budget?.remaining}
+              reporter={nameOf(ticket.reporter_id)}
+              onDone={load}
+              onConflict={onConflict}
+            />
+          </div>
+        </>
+      )}
+      {isManager && approved && place && (
+        <ReassignPanel ticket={ticket} place={place} people={assignable} onDone={load} onConflict={onConflict} />
+      )}
+      {canCompleteTicket(ticket, user?.id) && (
+        // Built like the cards beside it: a title, what to know, the button at the bottom.
+        <Panel labelledBy="complete-title" className="gap-4">
+          <PanelTitle id="complete-title">
+            <Trans>Your task</Trans>
+          </PanelTitle>
+          {due && (
+            <span className={ticket.is_overdue ? "text-sm font-semibold text-destructive" : "text-sm text-muted-foreground"}>
+              {ticket.is_overdue ? <Trans>Was due {due}</Trans> : <Trans>Due {due}</Trans>}
+            </span>
+          )}
+          <p className="m-0 text-sm leading-[1.7] text-muted-foreground">
+            <Trans>When the repair is done, add photos of the finished work and what it cost.</Trans>
+          </p>
+          <Button type="button" className="mt-auto w-full" onClick={() => setCompleting(true)}>
+            <Check aria-hidden="true" />
+            <Trans>Complete task</Trans>
+          </Button>
+        </Panel>
+      )}
+      {completing && (
+        <CompletePopup
+          ticketId={ticket.id}
+          onClose={() => setCompleting(false)}
+          onSaved={() => {
+            setCompleting(false)
+            void load()
+          }}
+        />
+      )}
+      <DetailsPanel rows={detailRows} />
+    </div>
+    </>
+  )
+  const whatHappened = ticket && (
+    <>
+    {/* Then one card: what happened, with its photos, and the history, a line between each part. */}
+    <Panel holdsSections className="gap-6 [&>section+section]:border-t [&>section+section]:border-border [&>section+section]:pt-6">
+      <Panel labelledBy="desc-title">
+        <PanelTitle id="desc-title">
+          <Trans>Description</Trans>
+        </PanelTitle>
+        <p className="m-0 bg-secondary p-4 text-[15px] leading-[1.8] whitespace-pre-line">
+          <bdi>{ticket.description}</bdi>
+        </p>
+        {damage.length > 0 && (
+          <div className="flex flex-col gap-2">
+            <span className="text-sm font-semibold">
+              <Trans>Damage photos ({damageCount})</Trans>
+            </span>
+            <PhotoTiles urls={damage} label={(n) => t`Damage photo ${n}`} />
+          </div>
+        )}
+      </Panel>
+      {ticket.status === "REJECTED" && ticket.rejection_reason && (
+        <Panel labelledBy="reason-title">
+          <PanelTitle id="reason-title">
+            <Trans>Reason for rejection</Trans>
+          </PanelTitle>
+          <p className="m-0 bg-secondary p-4 text-[15px] leading-[1.8]">
+            <bdi>{ticket.rejection_reason}</bdi>
+          </p>
+        </Panel>
+      )}
+      {ticket.status === "COMPLETED" && (
+        <Panel labelledBy="after-title">
+          <PanelTitle id="after-title">
+            <Trans>After the repair</Trans>
+          </PanelTitle>
+          {ticket.completion_notes && (
+            <p className="m-0 bg-secondary p-4 text-[15px] leading-[1.8]">
+              <bdi>{ticket.completion_notes}</bdi>
+            </p>
+          )}
+          {after.length > 0 && (
+            <div className="flex flex-col gap-2">
+              <span className="text-sm font-semibold">
+                <Trans>Photos after the repair ({afterCount})</Trans>
+              </span>
+              <PhotoTiles urls={after} label={(n) => t`Photo after repair ${n}`} />
+            </div>
+          )}
+        </Panel>
+      )}
+      <Panel labelledBy="history-title">
+        <div className="flex flex-col gap-0.5">
+          <PanelTitle id="history-title">
+            <Trans>Ticket history</Trans>
+          </PanelTitle>
+          <span className="text-[13px] text-muted-foreground">
+            <Trans>Who did what to this ticket and when, newest first.</Trans>
+          </span>
+        </div>
+        <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
+          {history.map((event) => (
+            <li key={`${event.at}-${String(event.text)}`} className="flex gap-3">
+              <span aria-hidden="true" className="mt-2.5 size-2 flex-none rounded-full bg-primary" />
+              <span className="flex flex-col leading-[1.6]">
+                <span>
+                  {event.who && <strong className="font-semibold">{event.who} </strong>}
+                  {event.text}
+                </span>
+                <span className="text-[13px] text-muted-foreground">{when(event.at)}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Panel>
+    </Panel>
+    </>
+  )
+
   return (
     <Page
       // The description has its own panel below, so the title names what broke and where.
@@ -258,145 +410,19 @@ function TicketPage() {
         <Skeleton className="h-96" />
       ) : (
         <>
-          {/* What to do next first (at the start: right in Arabic), then the details; side by side when there is room.
-              On the phone the description and photos come first (order), so the reader sees what broke before the forms. */}
-          <div className="order-2 grid items-stretch gap-4 desk:order-none [grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))] desk:gap-6 [&>div>section]:flex-1">
-            {isManager && pending && place && (
-              <>
-                <div className="flex flex-col desk:hidden">
-                  <ReviewPanel
-                    ticket={ticket}
-                    place={place}
-                    people={assignable}
-                    remaining={health?.maintenance_budget?.remaining}
-                    reporter={nameOf(ticket.reporter_id)}
-                    onDone={load}
-                    onConflict={onConflict}
-                    phone
-                  />
-                </div>
-                <div className="hidden flex-col desk:flex">
-                  <ReviewPanel
-                    ticket={ticket}
-                    place={place}
-                    people={assignable}
-                    remaining={health?.maintenance_budget?.remaining}
-                    reporter={nameOf(ticket.reporter_id)}
-                    onDone={load}
-                    onConflict={onConflict}
-                  />
-                </div>
-              </>
-            )}
-            {isManager && approved && place && (
-              <ReassignPanel ticket={ticket} place={place} people={assignable} onDone={load} onConflict={onConflict} />
-            )}
-            {canCompleteTicket(ticket, user?.id) && (
-              // Built like the cards beside it: a title, what to know, the button at the bottom.
-              <Panel labelledBy="complete-title" className="gap-4">
-                <PanelTitle id="complete-title">
-                  <Trans>Your task</Trans>
-                </PanelTitle>
-                {due && (
-                  <span className={ticket.is_overdue ? "text-sm font-semibold text-destructive" : "text-sm text-muted-foreground"}>
-                    {ticket.is_overdue ? <Trans>Was due {due}</Trans> : <Trans>Due {due}</Trans>}
-                  </span>
-                )}
-                <p className="m-0 text-sm leading-[1.7] text-muted-foreground">
-                  <Trans>When the repair is done, add photos of the finished work and what it cost.</Trans>
-                </p>
-                <Button type="button" className="mt-auto w-full" onClick={() => setCompleting(true)}>
-                  <Check aria-hidden="true" />
-                  <Trans>Complete task</Trans>
-                </Button>
-              </Panel>
-            )}
-            {completing && (
-              <CompletePopup
-                ticketId={ticket.id}
-                onClose={() => setCompleting(false)}
-                onSaved={() => {
-                  setCompleting(false)
-                  void load()
-                }}
-              />
-            )}
-            <DetailsPanel rows={detailRows} />
-          </div>
-
-          {/* Then one card: what happened, with its photos, and the history, a line between each part. */}
-          <Panel holdsSections className="order-1 gap-6 desk:order-none [&>section+section]:border-t [&>section+section]:border-border [&>section+section]:pt-6">
-            <Panel labelledBy="desc-title">
-              <PanelTitle id="desc-title">
-                <Trans>Description</Trans>
-              </PanelTitle>
-              <p className="m-0 bg-secondary p-4 text-[15px] leading-[1.8] whitespace-pre-line">
-                <bdi>{ticket.description}</bdi>
-              </p>
-              {damage.length > 0 && (
-                <div className="flex flex-col gap-2">
-                  <span className="text-sm font-semibold">
-                    <Trans>Damage photos ({damageCount})</Trans>
-                  </span>
-                  <PhotoTiles urls={damage} label={(n) => t`Damage photo ${n}`} />
-                </div>
-              )}
-            </Panel>
-            {ticket.status === "REJECTED" && ticket.rejection_reason && (
-              <Panel labelledBy="reason-title">
-                <PanelTitle id="reason-title">
-                  <Trans>Reason for rejection</Trans>
-                </PanelTitle>
-                <p className="m-0 bg-secondary p-4 text-[15px] leading-[1.8]">
-                  <bdi>{ticket.rejection_reason}</bdi>
-                </p>
-              </Panel>
-            )}
-            {ticket.status === "COMPLETED" && (
-              <Panel labelledBy="after-title">
-                <PanelTitle id="after-title">
-                  <Trans>After the repair</Trans>
-                </PanelTitle>
-                {ticket.completion_notes && (
-                  <p className="m-0 bg-secondary p-4 text-[15px] leading-[1.8]">
-                    <bdi>{ticket.completion_notes}</bdi>
-                  </p>
-                )}
-                {after.length > 0 && (
-                  <div className="flex flex-col gap-2">
-                    <span className="text-sm font-semibold">
-                      <Trans>Photos after the repair ({afterCount})</Trans>
-                    </span>
-                    <PhotoTiles urls={after} label={(n) => t`Photo after repair ${n}`} />
-                  </div>
-                )}
-              </Panel>
-            )}
-            <Panel labelledBy="history-title">
-              <div className="flex flex-col gap-0.5">
-                <PanelTitle id="history-title">
-                  <Trans>Ticket history</Trans>
-                </PanelTitle>
-                <span className="text-[13px] text-muted-foreground">
-                  <Trans>Who did what to this ticket and when, newest first.</Trans>
-                </span>
-              </div>
-              <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
-                {history.map((event) => (
-                  <li key={`${event.at}-${String(event.text)}`} className="flex gap-3">
-                    <span aria-hidden="true" className="mt-2.5 size-2 flex-none rounded-full bg-primary" />
-                    <span className="flex flex-col leading-[1.6]">
-                      <span>
-                        {event.who && <strong className="font-semibold">{event.who} </strong>}
-                        {event.text}
-                      </span>
-                      <span className="text-[13px] text-muted-foreground">{when(event.at)}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </Panel>
-          </Panel>
+          {/* On the phone what broke (description and photos) comes first, then the forms; on the desktop the
+              actions come first. The order changes in the page itself, so keyboard and screen readers follow it. */}
+          {desk ? (
+            <>
+              {actionCards}
+              {whatHappened}
+            </>
+          ) : (
+            <>
+              {whatHappened}
+              {actionCards}
+            </>
+          )}
         </>
       )}
     </Page>

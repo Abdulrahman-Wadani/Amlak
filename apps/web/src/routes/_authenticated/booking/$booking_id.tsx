@@ -237,7 +237,7 @@ function BookingPage() {
         />
       )}
       <Dialog open={cancelling} onOpenChange={(open) => !open && !busy && setCancelling(false)}>
-        <DialogContent showCloseButton={false} className="box-border flex flex-col gap-3 rounded-[4px] bg-card p-6 ring-0 sm:max-w-[440px]">
+        <DialogContent showCloseButton={false} className="box-border flex flex-col gap-3 rounded-none border border-border bg-card p-6 shadow-lg ring-0 sm:max-w-[440px]">
           <DialogTitle className="m-0 text-xl leading-[1.4] font-bold">
             <Trans>Cancel this booking?</Trans>
           </DialogTitle>

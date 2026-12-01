@@ -14,11 +14,12 @@ msgstr " · "
 #: src/components/admin-support.tsx:161
 #: src/components/admin-support.tsx:175
 #: src/lib/errors.ts:181
-#: src/routes/_authenticated/announcements.tsx:225
+#: src/routes/_authenticated/announcements.tsx:246
 #: src/routes/_authenticated/home.tsx:432
-#: src/routes/_authenticated/home.tsx:609
-#: src/routes/_authenticated/home.tsx:622
+#: src/routes/_authenticated/home.tsx:612
+#: src/routes/_authenticated/home.tsx:627
 #: src/routes/_authenticated/place/$place_id.tsx:134
+#: src/routes/_authenticated/places.tsx:265
 msgid ", "
 msgstr "، "
 
@@ -44,14 +45,19 @@ msgid "(required)"
 msgstr "(إجباري)"
 
 #. placeholder {0}: recipients.length
-#: src/routes/_authenticated/announcements.tsx:171
+#: src/routes/_authenticated/announcements.tsx:192
 msgid "{0, plural, =0 {No active users.} one {One active user.} other {# active users.}}"
 msgstr "{0, plural, =0 {لا يوجد مستخدمون نشطون.} one {مستخدم نشط واحد.} other {# مستخدمين نشطين.}}"
 
 #. placeholder {0}: recipients.length
-#: src/routes/_authenticated/announcements.tsx:269
+#: src/routes/_authenticated/announcements.tsx:276
 msgid "{0, plural, =0 {Send to no one?} one {Send to one user?} other {Send to # users?}}"
 msgstr "{0, plural, =0 {لا يوجد من يُرسَل إليه؟} one {إرسال إلى مستخدم واحد؟} other {إرسال إلى # مستخدمين؟}}"
+
+#. placeholder {0}: booking.guest_count
+#: src/components/place-bookings.tsx:342
+msgid "{0, plural, one {# guest} other {# guests}}"
+msgstr "{0, plural, zero {# ضيف} one {ضيف واحد} two {ضيفان} few {# ضيوف} many {# ضيفًا} other {# ضيف}}"
 
 #. placeholder {0}: places.length
 #: src/routes/_authenticated/places.tsx:135
@@ -70,7 +76,7 @@ msgstr "{0} (أنت)"
 
 #. placeholder {0}: asset.name
 #. placeholder {1}: place?.place_name ?? ""
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:228
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:380
 msgid "{0} at {1}"
 msgstr "{0} في {1}"
 
@@ -151,7 +157,7 @@ msgstr "{from} إلى {to} من {all} تذاكر"
 msgid "{from} to {to} of {all} users"
 msgstr "{from} إلى {to} من {all} مستخدمين"
 
-#: src/routes/_authenticated/places.tsx:300
+#: src/routes/_authenticated/places.tsx:305
 msgid "{from} to {to} of {total} places"
 msgstr "{from} إلى {to} من {total} عقارات"
 
@@ -195,7 +201,7 @@ msgstr "{pending, plural, =0 {لا توجد تذاكر تنتظر مراجعتك
 msgid "{pendingCount, plural, =0 {no tickets wait for your decision} one {one ticket waits for your decision} other {# tickets wait for your decision}}"
 msgstr "{pendingCount, plural, =0 {لا تذاكر تنتظر قرارك} one {تذكرة واحدة تنتظر قرارك} two {تذكرتان تنتظران قرارك} few {# تذاكر تنتظر قرارك} many {# تذكرة تنتظر قرارك} other {# تذكرة تنتظر قرارك}}"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:160
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:164
 msgid "{photos, plural, one {created the ticket and attached one photo.} other {created the ticket and attached # photos.}}"
 msgstr "{photos, plural, one {أنشأ التذكرة وأرفق صورة واحدة.} two {أنشأ التذكرة وأرفق صورتين.} few {أنشأ التذكرة وأرفق # صور.} many {أنشأ التذكرة وأرفق # صورة.} other {أنشأ التذكرة وأرفق # صورة.}}"
 
@@ -224,11 +230,11 @@ msgstr "{unreadCount, plural, one {إشعار واحد غير مقروء.} other
 msgid "<0>{0}</0> stays until {leaves}. Choose a day from {leaves} on."
 msgstr "<0>{0}</0> مقيم حتى {leaves}. اختر يوماً من {leaves} فما بعد."
 
-#: src/routes/_authenticated/reports.tsx:133
+#: src/routes/_authenticated/reports.tsx:135
 msgid "3 months"
 msgstr "3 أشهر"
 
-#: src/routes/_authenticated/reports.tsx:134
+#: src/routes/_authenticated/reports.tsx:136
 msgid "6 months"
 msgstr "6 أشهر"
 
@@ -316,7 +322,7 @@ msgid "Active"
 msgstr "نشط"
 
 #: src/lib/errors.ts:126
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:210
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:215
 msgid "Actual cost"
 msgstr "التكلفة الفعلية"
 
@@ -423,7 +429,7 @@ msgstr "العنوان"
 msgid "Admin"
 msgstr "أدمن"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:358
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:329
 msgid "After the repair"
 msgstr "بعد الإصلاح"
 
@@ -452,7 +458,7 @@ msgid "All places"
 msgstr "كل العقارات"
 
 #. placeholder {0}: number(places?.length ?? 0)
-#: src/routes/_authenticated/reports.tsx:146
+#: src/routes/_authenticated/reports.tsx:148
 msgid "All places ({0})"
 msgstr "كل العقارات ({0})"
 
@@ -500,13 +506,13 @@ msgstr "أملاك {0}"
 msgid "Amount"
 msgstr "المبلغ"
 
-#: src/routes/_authenticated/notifications.tsx:289
+#: src/routes/_authenticated/notifications.tsx:292
 msgid "Announcement"
 msgstr "إعلان"
 
 #: src/lib/nav.tsx:154
 #: src/lib/nav.tsx:190
-#: src/routes/_authenticated/announcements.tsx:139
+#: src/routes/_authenticated/announcements.tsx:160
 msgid "Announcements"
 msgstr "الإعلانات"
 
@@ -515,7 +521,7 @@ msgid "another field"
 msgstr "حقل آخر"
 
 #: src/components/place-bookings.tsx:177
-#: src/components/place-bookings.tsx:567
+#: src/components/place-bookings.tsx:565
 #: src/routes/_authenticated/booking/$booking_id.tsx:191
 msgid "Another guest has not checked out yet."
 msgstr "ضيف آخر لم يُغادر بعد."
@@ -529,7 +535,7 @@ msgstr "يقيم ضيف آخر في العقار. سجّل خروجه أولًا
 msgid "Apartment"
 msgstr "شقة"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:504
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:530
 msgid "Approve ticket"
 msgstr "قبول التذكرة"
 
@@ -538,19 +544,19 @@ msgstr "قبول التذكرة"
 msgid "Approved"
 msgstr "تمت الموافقة"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:177
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:182
 msgid "approved the ticket and assigned {assignee}."
 msgstr "اعتمد التذكرة وكلّف {assignee}."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:175
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:180
 msgid "approved the ticket and took it on."
 msgstr "وافق على التذكرة وتولّاها بنفسه."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:178
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:183
 msgid "approved the ticket."
 msgstr "اعتمد التذكرة."
 
-#: src/routes/_authenticated/announcements.tsx:140
+#: src/routes/_authenticated/announcements.tsx:161
 msgid "Arrives as an in-app notification."
 msgstr "تصل كإشعار داخل التطبيق."
 
@@ -566,7 +572,7 @@ msgstr "اطلب من مديرك إرسال دعوة جديدة."
 #: src/components/report-form.tsx:206
 #: src/routes/_authenticated/place/asset/$asset_id.tsx:65
 #: src/routes/_authenticated/place/asset/edit/$asset_id.tsx:43
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:214
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:219
 msgid "Asset"
 msgstr "الأصل"
 
@@ -604,7 +610,7 @@ msgid "Assign an active worker"
 msgstr "تعيين عامل نشط"
 
 #: src/components/report-form.tsx:287
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:534
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:560
 msgid "Assign to"
 msgstr "تكليف"
 
@@ -616,7 +622,7 @@ msgstr "الأماكن المسندة"
 msgid "Assigned places: {places}"
 msgstr "العقارات المسندة: {places}"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:203
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:208
 msgid "Assigned to"
 msgstr "المكلّف"
 
@@ -632,7 +638,7 @@ msgstr "العمّال المعيّنون"
 msgid "Assignee"
 msgstr "المكلّف"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:658
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:684
 msgid "Assignee and due date"
 msgstr "المكلّف وتاريخ الاستحقاق"
 
@@ -642,8 +648,8 @@ msgstr "جارٍ التعيين…"
 
 #: src/components/page.tsx:153
 #: src/components/page.tsx:157
-#: src/components/place-bookings.tsx:513
-#: src/components/place-bookings.tsx:588
+#: src/components/place-bookings.tsx:511
+#: src/components/place-bookings.tsx:586
 #: src/routes/_authenticated/booking/$booking_id.tsx:249
 msgid "Back"
 msgstr "رجوع"
@@ -666,7 +672,7 @@ msgstr "الحجز"
 msgid "Booking added for {0}."
 msgstr "أُضيف حجز {0}."
 
-#: src/routes/_authenticated/notifications.tsx:305
+#: src/routes/_authenticated/notifications.tsx:308
 msgid "Booking cancelled"
 msgstr "إلغاء حجز"
 
@@ -695,22 +701,22 @@ msgstr "حجوزات اليوم"
 #: src/components/place-form.tsx:323
 #: src/components/states.tsx:188
 #: src/routes/_authenticated/profile.tsx:160
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:603
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:629
 msgid "Cancel"
 msgstr "إلغاء"
 
-#: src/components/place-bookings.tsx:379
+#: src/components/place-bookings.tsx:377
 #: src/routes/_authenticated/booking/$booking_id.tsx:200
 #: src/routes/_authenticated/booking/$booking_id.tsx:252
 msgid "Cancel booking"
 msgstr "إلغاء الحجز"
 
-#: src/components/place-bookings.tsx:445
+#: src/components/place-bookings.tsx:443
 #: src/routes/_authenticated/booking/$booking_id.tsx:242
 msgid "Cancel this booking?"
 msgstr "إلغاء هذا الحجز؟"
 
-#: src/components/place-bookings.tsx:473
+#: src/components/place-bookings.tsx:471
 msgid "Cancellation reason"
 msgstr "سبب الإلغاء"
 
@@ -718,7 +724,7 @@ msgstr "سبب الإلغاء"
 msgid "Cancelled"
 msgstr "ملغى"
 
-#: src/components/place-bookings.tsx:516
+#: src/components/place-bookings.tsx:514
 msgid "Cancelling…"
 msgstr "جارٍ الإلغاء…"
 
@@ -748,12 +754,12 @@ msgstr "غيّر البحث أو التصفية."
 msgid "Changes published."
 msgstr "نُشرت التعديلات."
 
-#: src/components/place-bookings.tsx:369
+#: src/components/place-bookings.tsx:367
 #: src/routes/_authenticated/booking/$booking_id.tsx:113
 msgid "Check in guest"
 msgstr "تسجيل دخول الضيف"
 
-#: src/components/place-bookings.tsx:395
+#: src/components/place-bookings.tsx:393
 #: src/routes/_authenticated/booking/$booking_id.tsx:124
 msgid "Check out guest"
 msgstr "تسجيل خروج الضيف"
@@ -766,11 +772,11 @@ msgstr "سجّل دخول الضيف عند وصوله، أو ألغِ الحج�
 msgid "Check these fields: {names}."
 msgstr "راجع هذه الحقول: {names}."
 
-#: src/components/place-bookings.tsx:541
+#: src/components/place-bookings.tsx:539
 msgid "Check this guest in?"
 msgstr "تسجيل وصول الضيف؟"
 
-#: src/components/place-bookings.tsx:539
+#: src/components/place-bookings.tsx:537
 msgid "Check this guest out?"
 msgstr "تسجيل مغادرة الضيف؟"
 
@@ -795,7 +801,7 @@ msgstr "الوصول"
 msgid "Check-in date"
 msgstr "تاريخ الوصول"
 
-#: src/components/place-bookings.tsx:569
+#: src/components/place-bookings.tsx:567
 msgid "Check-in has not opened for this stay yet."
 msgstr "لم يحِن موعد الوصول بعد."
 
@@ -884,7 +890,7 @@ msgid "Choose the date."
 msgstr "اختر التاريخ."
 
 #: src/components/report-form.tsx:134
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:459
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:485
 msgid "Choose the due date."
 msgstr "اختر تاريخ الاستحقاق."
 
@@ -912,7 +918,7 @@ msgstr "اختر نوع العقار."
 msgid "Choose the place."
 msgstr "اختر العقار."
 
-#: src/routes/_authenticated/announcements.tsx:165
+#: src/routes/_authenticated/announcements.tsx:186
 msgid "Chosen users"
 msgstr "مستخدمون محددون"
 
@@ -941,7 +947,7 @@ msgstr "إغلاق"
 
 #: src/components/complete-form.tsx:108
 #: src/components/ticket-parts.tsx:111
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:310
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:278
 msgid "Complete task"
 msgstr "إكمال المهمة"
 
@@ -951,19 +957,19 @@ msgstr "إكمال المهمة"
 msgid "Completed"
 msgstr "مكتملة"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:182
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:187
 msgid "completed the ticket."
 msgstr "أكمل التذكرة."
 
-#: src/components/place-bookings.tsx:516
+#: src/components/place-bookings.tsx:514
 msgid "Confirm cancel"
 msgstr "تأكيد الإلغاء"
 
-#: src/components/place-bookings.tsx:606
+#: src/components/place-bookings.tsx:604
 msgid "Confirm check-in"
 msgstr "تأكيد الوصول"
 
-#: src/components/place-bookings.tsx:604
+#: src/components/place-bookings.tsx:602
 msgid "Confirm check-out"
 msgstr "تأكيد المغادرة"
 
@@ -1000,15 +1006,15 @@ msgstr "تواصل مع مديرك أو مع الدعم لإعادة تفعيل�
 msgid "Content"
 msgstr "المحتوى"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:198
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:203
 msgid "Corrective"
 msgstr "تصحيحية"
 
-#: src/components/place-bookings.tsx:497
+#: src/components/place-bookings.tsx:495
 msgid "Could not cancel the booking. Please try again."
 msgstr "تعذّر إلغاء الحجز. حاول مرة أخرى."
 
-#: src/components/place-bookings.tsx:572
+#: src/components/place-bookings.tsx:570
 msgid "Could not change the booking. Please try again."
 msgstr "تعذّر تغيير حالة الحجز. حاول مرة أخرى."
 
@@ -1036,7 +1042,7 @@ msgstr "تعذّر تحميل طلبات الدعم"
 msgid "Could not load the pages"
 msgstr "تعذّر تحميل الصفحات"
 
-#: src/routes/_authenticated/reports.tsx:167
+#: src/routes/_authenticated/reports.tsx:169
 msgid "Could not load the report"
 msgstr "تعذّر تحميل التقرير"
 
@@ -1056,7 +1062,7 @@ msgstr "تعذّر تحميل هذه الصفحة"
 msgid "Could not load this place"
 msgstr "تعذّر تحميل هذا العقار"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:141
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:145
 msgid "Could not load this ticket"
 msgstr "تعذّر تحميل هذه التذكرة"
 
@@ -1094,7 +1100,7 @@ msgstr "أنشئ حساب مدير"
 msgid "Create account"
 msgstr "إنشاء الحساب"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:164
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:168
 msgid "created the ticket."
 msgstr "أنشأ التذكرة."
 
@@ -1102,15 +1108,15 @@ msgstr "أنشأ التذكرة."
 msgid "Creating account…"
 msgstr "جارٍ إنشاء الحساب…"
 
-#: src/routes/_authenticated/reports.tsx:135
+#: src/routes/_authenticated/reports.tsx:137
 msgid "Custom"
 msgstr "مخصصة"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:341
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:312
 msgid "Damage photo {n}"
 msgstr "صورة العطل {n}"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:339
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:310
 msgid "Damage photos ({damageCount})"
 msgstr "صور العطل ({damageCount})"
 
@@ -1240,7 +1246,7 @@ msgstr "جارٍ الحذف…"
 #: src/components/expense-form.tsx:155
 #: src/components/place-form.tsx:201
 #: src/lib/errors.ts:112
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:331
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:302
 msgid "Description"
 msgstr "الوصف"
 
@@ -1248,7 +1254,7 @@ msgstr "الوصف"
 #: src/components/user-support.tsx:146
 #: src/routes/_authenticated/admin/$admin_id.tsx:131
 #: src/routes/_authenticated/place/asset/$asset_id.tsx:102
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:411
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:437
 msgid "Details"
 msgstr "التفاصيل"
 
@@ -1282,19 +1288,19 @@ msgstr "مسودة"
 msgid "Draft saved."
 msgstr "حُفظت المسودة."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:205
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:210
 msgid "Due"
 msgstr "الاستحقاق"
 
 #: src/components/ticket-parts.tsx:89
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:302
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:270
 msgid "Due {due}"
 msgstr "يستحق {due}"
 
 #: src/components/report-form.tsx:296
 #: src/lib/errors.ts:119
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:543
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:674
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:569
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:700
 msgid "Due date"
 msgstr "تاريخ الاستحقاق"
 
@@ -1394,7 +1400,7 @@ msgstr "أدخل رقمًا صحيحًا من 1 إلى 365."
 
 #: src/components/place-form.tsx:137
 #: src/components/report-form.tsx:135
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:457
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:483
 msgid "Enter an amount of 0 or more, or leave it empty."
 msgstr "أدخل مبلغًا يساوي 0 أو أكثر، أو اتركه فارغًا."
 
@@ -1467,16 +1473,16 @@ msgstr "أدخل كلمة المرور"
 
 #: src/components/report-form.tsx:313
 #: src/lib/errors.ts:124
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:207
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:522
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:212
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:548
 msgid "Estimated cost"
 msgstr "التكلفة التقديرية"
 
-#: src/routes/_authenticated/announcements.tsx:162
+#: src/routes/_authenticated/announcements.tsx:183
 msgid "Everyone"
 msgstr "الجميع"
 
-#: src/components/place-bookings.tsx:479
+#: src/components/place-bookings.tsx:477
 msgid "Example: the guest changed their plans"
 msgstr "مثال: غيّر الضيف خطته"
 
@@ -1499,10 +1505,10 @@ msgstr "حُفظ المصروف."
 #: src/components/account-links.tsx:30
 #: src/routes/_authenticated/expense/edit/$expense_id.tsx:33
 #: src/routes/_authenticated/expenses.tsx:107
-#: src/routes/_authenticated/reports.tsx:120
-#: src/routes/_authenticated/reports.tsx:176
-#: src/routes/_authenticated/reports.tsx:207
-#: src/routes/_authenticated/reports.tsx:280
+#: src/routes/_authenticated/reports.tsx:122
+#: src/routes/_authenticated/reports.tsx:178
+#: src/routes/_authenticated/reports.tsx:209
+#: src/routes/_authenticated/reports.tsx:282
 msgid "Expenses"
 msgstr "المصروفات"
 
@@ -1510,11 +1516,11 @@ msgstr "المصروفات"
 msgid "Expenses you add for this month will appear here."
 msgstr "تظهر هنا المصروفات التي تضيفها لهذا الشهر."
 
-#: src/routes/_authenticated/notifications.tsx:181
+#: src/routes/_authenticated/notifications.tsx:184
 msgid "Failed to load notifications."
 msgstr "فشل تحميل الإشعارات."
 
-#: src/routes/_authenticated/notifications.tsx:183
+#: src/routes/_authenticated/notifications.tsx:186
 msgid "Failed to update notification."
 msgstr "فشل تحديث الإشعار."
 
@@ -1550,7 +1556,7 @@ msgstr "المالية"
 #: src/components/account-links.tsx:33
 #: src/routes/_authenticated/expenses.tsx:161
 #: src/routes/_authenticated/home.tsx:377
-#: src/routes/_authenticated/reports.tsx:114
+#: src/routes/_authenticated/reports.tsx:115
 msgid "Financial reports"
 msgstr "التقارير المالية"
 
@@ -1578,7 +1584,7 @@ msgstr "نسيت كلمة المرور"
 msgid "Forgot password?"
 msgstr "نسيت كلمة المرور؟"
 
-#: src/routes/_authenticated/reports.tsx:157
+#: src/routes/_authenticated/reports.tsx:159
 msgid "From"
 msgstr "من تاريخ"
 
@@ -1611,8 +1617,8 @@ msgstr "مساء الخير، {name}"
 msgid "Good morning, {name}"
 msgstr "صباح الخير، {name}"
 
-#: src/components/place-bookings.tsx:462
-#: src/components/place-bookings.tsx:553
+#: src/components/place-bookings.tsx:460
+#: src/components/place-bookings.tsx:551
 msgid "Guest"
 msgstr "الضيف"
 
@@ -1636,10 +1642,6 @@ msgstr "اسم الضيف"
 #: src/components/booking-form.tsx:286
 msgid "Guest phone"
 msgstr "هاتف الضيف"
-
-#: src/components/place-bookings.tsx:343
-msgid "guests"
-msgstr "ضيوف"
 
 #: src/lib/errors.ts:134
 #: src/routes/_authenticated/booking/$booking_id.tsx:159
@@ -1679,11 +1681,11 @@ msgstr "الرئيسية"
 msgid "If the email is registered with us, a message will arrive within minutes."
 msgstr "إذا كان البريد مسجّلًا عندنا ستصلك رسالة خلال دقائق."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:567
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:593
 msgid "If you reject, we will ask for a reason and send it to {reporter}."
 msgstr "عند الرفض سنطلب منك سبب الرفض ونرسله لـ{reporter}."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:569
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:595
 msgid "If you reject, we will ask for a reason and send it to the reporter."
 msgstr "عند الرفض سنطلب منك سبب الرفض ونرسله لمن أبلغ."
 
@@ -1692,8 +1694,8 @@ msgstr "عند الرفض سنطلب منك سبب الرفض ونرسله لم�
 #: src/components/expense-form.tsx:141
 #: src/components/place-form.tsx:282
 #: src/components/report-form.tsx:313
-#: src/routes/_authenticated/reports.tsx:116
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:528
+#: src/routes/_authenticated/reports.tsx:117
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:554
 msgid "In Saudi riyals."
 msgstr "بالريال السعودي."
 
@@ -1704,9 +1706,9 @@ msgstr "بالريال السعودي."
 msgid "Inactive"
 msgstr "غير نشط"
 
-#: src/routes/_authenticated/reports.tsx:173
-#: src/routes/_authenticated/reports.tsx:204
-#: src/routes/_authenticated/reports.tsx:276
+#: src/routes/_authenticated/reports.tsx:175
+#: src/routes/_authenticated/reports.tsx:206
+#: src/routes/_authenticated/reports.tsx:278
 msgid "Income"
 msgstr "الإيرادات"
 
@@ -1716,7 +1718,7 @@ msgstr "الإيرادات"
 msgid "Income {0}, expenses {1}"
 msgstr "الإيرادات {0}، والمصروفات {1}"
 
-#: src/routes/_authenticated/reports.tsx:271
+#: src/routes/_authenticated/reports.tsx:273
 msgid "Income and expenses"
 msgstr "الإيرادات والمصروفات"
 
@@ -1746,7 +1748,7 @@ msgstr "ادعُ أول عامل بزر دعوة عامل."
 msgid "Invited"
 msgstr "مدعو"
 
-#: src/routes/_authenticated/announcements.tsx:270
+#: src/routes/_authenticated/announcements.tsx:277
 msgid "It arrives at once as a notification, in each person's language, and cannot be taken back."
 msgstr "يصل فورًا كإشعار بلغة كل شخص، ولا يمكن التراجع عنه."
 
@@ -1767,7 +1769,7 @@ msgstr "تاريخ الانضمام"
 msgid "Joined: {0}"
 msgstr "انضم: {0}"
 
-#: src/components/place-bookings.tsx:485
+#: src/components/place-bookings.tsx:483
 msgid "Kept in the booking record."
 msgstr "يُحفظ في سجل الحجز."
 
@@ -1805,7 +1807,7 @@ msgid "Leaves {0}."
 msgstr "يغادر {0}."
 
 #. placeholder {0}: amount(remaining, place.currency)
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:526
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:552
 msgid "Left in this place’s budget this month: {0}"
 msgstr "المتبقي من ميزانية العقار لهذا الشهر: {0}"
 
@@ -1814,7 +1816,7 @@ msgstr "المتبقي من ميزانية العقار لهذا الشهر: {0}
 msgid "Link"
 msgstr "الرابط"
 
-#: src/components/place-bookings.tsx:411
+#: src/components/place-bookings.tsx:409
 msgid "Load more"
 msgstr "تحميل المزيد"
 
@@ -1856,11 +1858,11 @@ msgstr "القائمة الرئيسية"
 msgid "Maintenance"
 msgstr "الصيانة"
 
-#: src/routes/_authenticated/notifications.tsx:301
+#: src/routes/_authenticated/notifications.tsx:304
 msgid "Maintenance overdue"
 msgstr "صيانة متأخرة"
 
-#: src/routes/_authenticated/notifications.tsx:299
+#: src/routes/_authenticated/notifications.tsx:302
 msgid "Maintenance reminder"
 msgstr "تذكير بالصيانة"
 
@@ -1872,15 +1874,15 @@ msgstr "أُضيف جدول الصيانة."
 msgid "Maintenance spending in {month}"
 msgstr "صرف الصيانة في {month}"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:138
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:234
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:240
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:142
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:386
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:392
 msgid "Maintenance ticket"
 msgstr "تذكرة صيانة"
 
 #: src/routes/_authenticated/place/$place_id.tsx:261
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:139
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:246
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:143
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:398
 #: src/routes/_authenticated/tickets.tsx:120
 msgid "Maintenance tickets"
 msgstr "تذاكر الصيانة"
@@ -1897,7 +1899,7 @@ msgstr "الإدارة"
 msgid "Manager"
 msgstr "مدير"
 
-#: src/routes/_authenticated/announcements.tsx:163
+#: src/routes/_authenticated/announcements.tsx:184
 msgid "Managers"
 msgstr "المدراء"
 
@@ -1906,18 +1908,18 @@ msgid "Map to pick the location"
 msgstr "خريطة لاختيار الموقع"
 
 #. placeholder {0}: number(margin)
-#: src/routes/_authenticated/reports.tsx:181
+#: src/routes/_authenticated/reports.tsx:183
 msgid "Margin {0}%"
 msgstr "هامش {0}%"
 
-#: src/routes/_authenticated/notifications.tsx:425
+#: src/routes/_authenticated/notifications.tsx:428
 msgid "Mark as read"
 msgstr "تحديد كمقروء"
 
 #: src/components/asset-schedules.tsx:98
 #: src/components/asset-schedules.tsx:101
 #: src/components/report-form.tsx:117
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:99
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:101
 msgid "Me"
 msgstr "أنا"
 
@@ -1934,7 +1936,7 @@ msgstr "متوسطة"
 msgid "Mobile number"
 msgstr "رقم الجوال"
 
-#: src/routes/_authenticated/reports.tsx:201
+#: src/routes/_authenticated/reports.tsx:203
 msgid "Month"
 msgstr "الشهر"
 
@@ -1958,7 +1960,7 @@ msgstr "المزيد"
 msgid "My open tasks"
 msgstr "مهامي المفتوحة"
 
-#: src/routes/_authenticated/home.tsx:618
+#: src/routes/_authenticated/home.tsx:621
 #: src/routes/_authenticated/place/$place_id.tsx:151
 #: src/routes/_authenticated/places.tsx:141
 msgid "My places"
@@ -1973,8 +1975,8 @@ msgid "My requests"
 msgstr "طلباتي"
 
 #: src/lib/nav.tsx:161
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:139
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:247
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:143
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:399
 #: src/routes/_authenticated/tickets.tsx:262
 msgid "My tasks"
 msgstr "مهامي"
@@ -1984,11 +1986,11 @@ msgstr "مهامي"
 msgid "Needs maintenance"
 msgstr "يحتاج صيانة"
 
-#: src/routes/_authenticated/reports.tsx:180
+#: src/routes/_authenticated/reports.tsx:182
 msgid "Net profit"
 msgstr "صافي الربح"
 
-#: src/routes/_authenticated/announcements.tsx:149
+#: src/routes/_authenticated/announcements.tsx:170
 msgid "New announcement"
 msgstr "إعلان جديد"
 
@@ -2013,7 +2015,7 @@ msgstr "طلب دعم جديد"
 
 #: src/components/pager.tsx:46
 #: src/components/panel.tsx:469
-#: src/routes/_authenticated/notifications.tsx:261
+#: src/routes/_authenticated/notifications.tsx:264
 msgid "Next"
 msgstr "التالي"
 
@@ -2066,7 +2068,7 @@ msgstr "لا توجد مصروفات هذا الشهر"
 msgid "No guest is staying now, and the arrival day has come."
 msgstr "لا يوجد ضيف مقيم حاليًا، وقد حلّ يوم الوصول."
 
-#: src/routes/_authenticated/home.tsx:610
+#: src/routes/_authenticated/home.tsx:613
 msgid "No guests arrive today."
 msgstr "لا يصل ضيوف اليوم."
 
@@ -2074,7 +2076,7 @@ msgstr "لا يصل ضيوف اليوم."
 msgid "No monthly budget is set."
 msgstr "لم تُحدَّد ميزانية شهرية."
 
-#: src/routes/_authenticated/notifications.tsx:199
+#: src/routes/_authenticated/notifications.tsx:202
 msgid "No notifications"
 msgstr "لا توجد إشعارات"
 
@@ -2108,7 +2110,7 @@ msgid "No resolved requests yet"
 msgstr "لا توجد طلبات محلولة بعد"
 
 #: src/components/report-form.tsx:219
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:214
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:219
 msgid "No specific asset"
 msgstr "بدون أصل محدد"
 
@@ -2215,7 +2217,7 @@ msgstr "مفتوحة"
 msgid "Open maintenance tickets are in the way. Complete, reject or reassign them first."
 msgstr "توجد تذاكر صيانة مفتوحة تمنع ذلك. أكملها أو ارفضها أو أعد إسنادها أولًا."
 
-#: src/routes/_authenticated/home.tsx:633
+#: src/routes/_authenticated/home.tsx:638
 msgid "Open my places"
 msgstr "فتح عقاراتي"
 
@@ -2298,7 +2300,7 @@ msgstr "بانتظار المراجعة"
 msgid "Pending verification"
 msgstr "بانتظار التحقق"
 
-#: src/routes/_authenticated/reports.tsx:129
+#: src/routes/_authenticated/reports.tsx:131
 msgid "Period"
 msgstr "الفترة"
 
@@ -2338,7 +2340,7 @@ msgstr "صورة {0}"
 msgid "Photo after repair"
 msgstr "تصوير بعد الإصلاح"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:370
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:341
 msgid "Photo after repair {n}"
 msgstr "صورة بعد الإصلاح {n}"
 
@@ -2355,7 +2357,7 @@ msgstr "الصور"
 msgid "Photos after repair"
 msgstr "صور بعد الإصلاح"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:368
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:339
 msgid "Photos after the repair ({afterCount})"
 msgstr "صور بعد الإصلاح ({afterCount})"
 
@@ -2374,7 +2376,7 @@ msgstr "اختر تاريخ وصول من {0} أو بعده. يمكن أن يب�
 #: src/routes/_authenticated/place/asset/$asset_id.tsx:69
 #: src/routes/_authenticated/place/asset/$asset_id.tsx:112
 #: src/routes/_authenticated/place/edit/$place_id.tsx:37
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:212
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:217
 #: src/routes/_authenticated/tickets.tsx:161
 msgid "Place"
 msgstr "العقار"
@@ -2407,7 +2409,7 @@ msgstr "نوع العقار"
 #: src/routes/_authenticated/place/asset/$asset_id.tsx:72
 #: src/routes/_authenticated/place/new.tsx:16
 #: src/routes/_authenticated/places.tsx:141
-#: src/routes/_authenticated/reports.tsx:145
+#: src/routes/_authenticated/reports.tsx:147
 msgid "Places"
 msgstr "العقارات"
 
@@ -2416,7 +2418,7 @@ msgid "Places assigned to you."
 msgstr "العقارات المسندة إليك."
 
 #. placeholder {0}: others.map((x) => amount(x.profit, x.currency)).join(", ")
-#: src/routes/_authenticated/reports.tsx:188
+#: src/routes/_authenticated/reports.tsx:190
 msgid "Places in other currencies are not added to these totals: {0} profit."
 msgstr "العقارات بعملات أخرى غير مضافة إلى هذه المجاميع: ربح {0}."
 
@@ -2425,13 +2427,13 @@ msgstr "العقارات بعملات أخرى غير مضافة إلى هذه �
 msgid "Places your manager assigns you to show here."
 msgstr "تظهر هنا العقارات التي يسندك إليها مديرك."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:198
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:203
 msgid "Preventive"
 msgstr "وقائية"
 
 #: src/components/pager.tsx:32
 #: src/components/panel.tsx:466
-#: src/routes/_authenticated/notifications.tsx:237
+#: src/routes/_authenticated/notifications.tsx:240
 msgid "Previous"
 msgstr "السابق"
 
@@ -2443,11 +2445,11 @@ msgstr "الشهر السابق"
 #: src/components/report-form.tsx:269
 #: src/components/report-form.tsx:272
 #: src/lib/errors.ts:114
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:193
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:198
 msgid "Priority"
 msgstr "الأولوية"
 
-#: src/routes/_authenticated/reports.tsx:210
+#: src/routes/_authenticated/reports.tsx:212
 msgid "Profit"
 msgstr "الربح"
 
@@ -2499,7 +2501,7 @@ msgid "Reactivating…"
 msgstr "جارٍ إعادة التفعيل…"
 
 #: src/routes/_authenticated/notifications.tsx:168
-#: src/routes/_authenticated/notifications.tsx:437
+#: src/routes/_authenticated/notifications.tsx:440
 msgid "Read"
 msgstr "مقروء"
 
@@ -2511,8 +2513,8 @@ msgstr "السبب"
 msgid "Reason for cancelling"
 msgstr "سبب الإلغاء"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:348
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:589
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:319
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:615
 msgid "Reason for rejection"
 msgstr "سبب الرفض"
 
@@ -2525,17 +2527,18 @@ msgstr "الإيصال"
 msgid "Receipt photo"
 msgstr "صورة الإيصال"
 
-#: src/routes/_authenticated/notifications.tsx:172
+#: src/routes/_authenticated/notifications.tsx:171
+#: src/routes/_authenticated/notifications.tsx:174
 msgid "Refresh"
 msgstr "تحديث"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:509
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:535
 msgid "Reject"
 msgstr "رفض"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:509
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:584
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:606
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:535
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:610
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:632
 msgid "Reject ticket"
 msgstr "رفض التذكرة"
 
@@ -2544,7 +2547,7 @@ msgstr "رفض التذكرة"
 msgid "Rejected"
 msgstr "مرفوضة"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:173
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:178
 msgid "rejected the ticket."
 msgstr "رفض التذكرة."
 
@@ -2562,7 +2565,7 @@ msgid "Remove “{0}”?"
 msgstr "إزالة «{0}»؟"
 
 #. placeholder {0}: u.fullname
-#: src/routes/_authenticated/announcements.tsx:187
+#: src/routes/_authenticated/announcements.tsx:208
 msgid "Remove {0}"
 msgstr "إزالة {0}"
 
@@ -2580,7 +2583,7 @@ msgid "Repair (no bookings that day)"
 msgstr "صيانة (لا حجز في يومها)"
 
 #. placeholder {0}: place.place_name
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:232
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:384
 msgid "Repair at {0}"
 msgstr "إصلاح في {0}"
 
@@ -2621,17 +2624,17 @@ msgstr "بلاغ عطل في هذا العقار"
 msgid "Report sent to your manager."
 msgstr "أُرسل البلاغ إلى مديرك."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:217
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:222
 msgid "Reported by"
 msgstr "مُبلّغ التذكرة"
 
 #. placeholder {0}: date(ticket.created_at, { day: "numeric", month: "long" })
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:242
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:243
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:394
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:395
 msgid "Reported on {0}"
 msgstr "أُبلغ عنه في {0}"
 
-#: src/routes/_authenticated/reports.tsx:115
+#: src/routes/_authenticated/reports.tsx:116
 msgid "Reports"
 msgstr "التقارير"
 
@@ -2673,7 +2676,7 @@ msgstr "تم حلها"
 msgid "Rest house"
 msgstr "استراحة"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:516
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:542
 msgid "Review"
 msgstr "المراجعة"
 
@@ -2701,7 +2704,7 @@ msgid "Saudi mobile starting with 5"
 msgstr "جوال سعودي يبدأ بـ 5"
 
 #: src/components/form.tsx:141
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:685
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:711
 msgid "Save"
 msgstr "حفظ"
 
@@ -2745,12 +2748,12 @@ msgstr "حفظ العقار"
 #: src/components/booking-form.tsx:163
 #: src/components/complete-form.tsx:98
 #: src/components/expense-form.tsx:97
-#: src/components/place-bookings.tsx:602
+#: src/components/place-bookings.tsx:600
 #: src/components/place-form.tsx:327
 #: src/components/worker-form.tsx:233
 #: src/routes/_authenticated/admin/$admin_id.tsx:154
 #: src/routes/_authenticated/profile.tsx:235
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:685
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:711
 #: src/routes/reset-password.tsx:109
 msgid "Saving…"
 msgstr "جارٍ الحفظ…"
@@ -2765,7 +2768,7 @@ msgid "Search"
 msgstr "بحث"
 
 #: src/routes/_authenticated/admin/index.tsx:121
-#: src/routes/_authenticated/announcements.tsx:203
+#: src/routes/_authenticated/announcements.tsx:224
 msgid "Search by name or email"
 msgstr "ابحث بالاسم أو البريد"
 
@@ -2785,8 +2788,8 @@ msgstr "العنوان المختار"
 msgid "Send a problem or a question to the Amlak team."
 msgstr "أرسل مشكلة أو سؤالًا لفريق أملاك."
 
-#: src/routes/_authenticated/announcements.tsx:263
-#: src/routes/_authenticated/announcements.tsx:271
+#: src/routes/_authenticated/announcements.tsx:270
+#: src/routes/_authenticated/announcements.tsx:278
 msgid "Send announcement"
 msgstr "إرسال إعلان"
 
@@ -2810,8 +2813,8 @@ msgstr "إرسال البلاغ"
 msgid "Send request"
 msgstr "إرسال الطلب"
 
-#: src/routes/_authenticated/announcements.tsx:154
-#: src/routes/_authenticated/announcements.tsx:158
+#: src/routes/_authenticated/announcements.tsx:175
+#: src/routes/_authenticated/announcements.tsx:179
 msgid "Send to"
 msgstr "يصل إلى"
 
@@ -2822,7 +2825,7 @@ msgstr "إرسال الرد يغلق الطلب أيضًا."
 #: src/components/admin-support.tsx:211
 #: src/components/report-form.tsx:163
 #: src/components/user-support.tsx:158
-#: src/routes/_authenticated/announcements.tsx:263
+#: src/routes/_authenticated/announcements.tsx:270
 #: src/routes/forgot-password.tsx:115
 msgid "Sending…"
 msgstr "جارٍ الإرسال…"
@@ -2874,7 +2877,7 @@ msgstr "محتوى الموقع"
 msgid "Some fields are not valid."
 msgstr "بعض الحقول غير صحيحة."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:254
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:406
 msgid "Someone else acted on it a moment ago. We reloaded it so you see the latest status."
 msgstr "تصرّف فيها شخص آخر قبل قليل. أعدنا تحميلها لترى آخر حالة."
 
@@ -2891,12 +2894,12 @@ msgstr "حدث خطأ ما. حاول مرة أخرى."
 #: src/routes/_authenticated/place/$place_id.tsx:547
 #: src/routes/_authenticated/place/asset/$asset_id.tsx:109
 #: src/routes/_authenticated/profile.tsx:195
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:192
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:197
 msgid "Status"
 msgstr "الحالة"
 
-#: src/components/place-bookings.tsx:463
-#: src/components/place-bookings.tsx:554
+#: src/components/place-bookings.tsx:461
+#: src/components/place-bookings.tsx:552
 msgid "Stay"
 msgstr "الإقامة"
 
@@ -2926,7 +2929,7 @@ msgstr "الدعم"
 msgid "Support requests"
 msgstr "طلبات الدعم"
 
-#: src/routes/_authenticated/notifications.tsx:303
+#: src/routes/_authenticated/notifications.tsx:306
 msgid "Support ticket resolved"
 msgstr "حُلّت تذكرة الدعم"
 
@@ -2946,11 +2949,11 @@ msgstr "تظهر هنا المهام التي يعتمدها مديرك لك."
 msgid "Taxes"
 msgstr "ضرائب"
 
-#: src/routes/_authenticated/announcements.tsx:250
+#: src/routes/_authenticated/announcements.tsx:152
 msgid "Text in Arabic"
 msgstr "النص بالعربية"
 
-#: src/routes/_authenticated/announcements.tsx:242
+#: src/routes/_authenticated/announcements.tsx:142
 msgid "Text in English"
 msgstr "النص بالإنجليزية"
 
@@ -3070,7 +3073,7 @@ msgstr "العقار جاهز للوصول."
 msgid "The purchase date cannot be in the future."
 msgstr "تاريخ الشراء لا يمكن أن يكون في المستقبل."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:253
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:405
 msgid "The ticket status changed."
 msgstr "تغيّرت حالة التذكرة."
 
@@ -3126,11 +3129,11 @@ msgstr "لا توجد صيانة دورية مجدولة لهذا الأصل."
 msgid "This asset has open maintenance tickets. Complete or reject them first."
 msgstr "على هذا الأصل تذاكر صيانة مفتوحة. أكملها أو ارفضها أولًا."
 
-#: src/components/place-bookings.tsx:496
+#: src/components/place-bookings.tsx:494
 msgid "This booking can no longer be cancelled."
 msgstr "لم يعد بإمكانك إلغاء هذا الحجز."
 
-#: src/components/place-bookings.tsx:571
+#: src/components/place-bookings.tsx:569
 msgid "This booking can no longer be moved to another state."
 msgstr "لم يعد بإمكانه تغيير حالته."
 
@@ -3162,7 +3165,7 @@ msgstr "هذه معاينة الصورة قبل الحفظ."
 msgid "This link is already used in this language."
 msgstr "هذا الرابط مستخدم في هذه اللغة."
 
-#: src/routes/_authenticated/reports.tsx:132
+#: src/routes/_authenticated/reports.tsx:134
 msgid "This month"
 msgstr "هذا الشهر"
 
@@ -3198,35 +3201,35 @@ msgstr "انتهت هذه الإقامة، فتُحفظ على أن الضيف �
 msgid "Ticket added."
 msgstr "رُفعت التذكرة."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:471
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:497
 msgid "Ticket approved and sent to {name}."
 msgstr "تم اعتماد التذكرة وإرسالها لـ{name}."
 
-#: src/routes/_authenticated/notifications.tsx:293
+#: src/routes/_authenticated/notifications.tsx:296
 msgid "Ticket assigned"
 msgstr "تم إسناد تذكرة"
 
-#: src/routes/_authenticated/notifications.tsx:297
+#: src/routes/_authenticated/notifications.tsx:300
 msgid "Ticket completed"
 msgstr "اكتملت التذكرة"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:378
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:349
 msgid "Ticket history"
 msgstr "سجل التذكرة"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:646
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:672
 msgid "Ticket reassigned to {name}."
 msgstr "أُعيد تكليف التذكرة إلى {name}."
 
-#: src/routes/_authenticated/notifications.tsx:295
+#: src/routes/_authenticated/notifications.tsx:298
 msgid "Ticket rejected"
 msgstr "رُفضت التذكرة"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:492
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:518
 msgid "Ticket rejected."
 msgstr "رُفضت التذكرة."
 
-#: src/routes/_authenticated/notifications.tsx:291
+#: src/routes/_authenticated/notifications.tsx:294
 msgid "Ticket submitted"
 msgstr "تذكرة جديدة"
 
@@ -3252,15 +3255,15 @@ msgstr "تظهر هنا التذاكر بهذه الحالة."
 msgid "Title"
 msgstr "العنوان"
 
-#: src/routes/_authenticated/announcements.tsx:247
+#: src/routes/_authenticated/announcements.tsx:149
 msgid "Title in Arabic"
 msgstr "العنوان بالعربية"
 
-#: src/routes/_authenticated/announcements.tsx:239
+#: src/routes/_authenticated/announcements.tsx:139
 msgid "Title in English"
 msgstr "العنوان بالإنجليزية"
 
-#: src/routes/_authenticated/reports.tsx:160
+#: src/routes/_authenticated/reports.tsx:162
 msgid "To"
 msgstr "إلى تاريخ"
 
@@ -3281,8 +3284,8 @@ msgid "Too many attempts. Wait a little and try again."
 msgstr "محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى."
 
 #: src/components/booking-form.tsx:338
-#: src/components/place-bookings.tsx:465
-#: src/components/place-bookings.tsx:556
+#: src/components/place-bookings.tsx:463
+#: src/components/place-bookings.tsx:554
 #: src/lib/errors.ts:136
 #: src/routes/_authenticated/booking/$booking_id.tsx:163
 msgid "Total price"
@@ -3296,7 +3299,7 @@ msgstr "إعادة المحاولة"
 #: src/lib/errors.ts:95
 #: src/routes/_authenticated/place/$place_id.tsx:548
 #: src/routes/_authenticated/place/asset/$asset_id.tsx:110
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:197
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:202
 msgid "Type"
 msgstr "النوع"
 
@@ -3336,7 +3339,7 @@ msgid "Unpublish this page?"
 msgstr "إلغاء نشر هذه الصفحة؟"
 
 #: src/routes/_authenticated/notifications.tsx:164
-#: src/routes/_authenticated/notifications.tsx:373
+#: src/routes/_authenticated/notifications.tsx:376
 msgid "Unread"
 msgstr "غير مقروء"
 
@@ -3344,7 +3347,7 @@ msgstr "غير مقروء"
 msgid "Until the worker finishes setting up the account"
 msgstr "حتى يُكمل العامل إعداد حسابه"
 
-#: src/routes/_authenticated/notifications.tsx:423
+#: src/routes/_authenticated/notifications.tsx:426
 msgid "Updating..."
 msgstr "جارٍ التحديث..."
 
@@ -3382,7 +3385,7 @@ msgstr "لم يتم العثور على المستخدم"
 #: src/lib/nav.tsx:188
 #: src/routes/_authenticated/admin/$admin_id.tsx:117
 #: src/routes/_authenticated/admin/index.tsx:97
-#: src/routes/_authenticated/announcements.tsx:176
+#: src/routes/_authenticated/announcements.tsx:197
 msgid "Users"
 msgstr "المستخدمون"
 
@@ -3433,7 +3436,7 @@ msgid "Wait a little, then try again."
 msgstr "انتظر قليلًا ثم حاول مرة أخرى."
 
 #: src/components/ticket-parts.tsx:88
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:302
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:270
 msgid "Was due {due}"
 msgstr "كان يستحق {due}"
 
@@ -3510,11 +3513,11 @@ msgstr "سنرسل رمز تحقق إلى بريدك بعد التسجيل."
 msgid "We will send an invitation to the worker's email."
 msgstr "سنرسل دعوة إلى بريد العامل."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:593
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:619
 msgid "We will send the reason to {reporter} with a notification."
 msgstr "سنرسل السبب إلى {reporter} مع إشعار."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:595
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:621
 msgid "We will send the reason to the reporter with a notification."
 msgstr "سنرسل السبب إلى من أبلغ مع إشعار."
 
@@ -3542,7 +3545,7 @@ msgstr "تكلفة الإصلاح"
 msgid "When a worker reports damage, the ticket will appear here."
 msgstr "عندما يبلّغ عامل عن عطل ستظهر التذكرة هنا."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:306
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:274
 msgid "When the repair is done, add photos of the finished work and what it cost."
 msgstr "عند انتهاء الإصلاح، أضف صور العمل بعد الإصلاح وتكلفته."
 
@@ -3550,12 +3553,12 @@ msgstr "عند انتهاء الإصلاح، أضف صور العمل بعد ا�
 msgid "When to create the ticket"
 msgstr "موعد إنشاء التذكرة"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:381
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:352
 msgid "Who did what to this ticket and when, newest first."
 msgstr "من فعل ماذا في هذه التذكرة ومتى، الأحدث أولًا."
 
 #: src/lib/nav.tsx:213
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:664
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:690
 #: src/routes/_authenticated/worker/$worker_id.tsx:37
 msgid "Worker"
 msgstr "عامل"
@@ -3572,7 +3575,7 @@ msgstr "لغة العامل"
 #: src/components/account-links.tsx:27
 #: src/lib/nav.tsx:171
 #: src/routes/_authenticated/admin/$admin_id.tsx:186
-#: src/routes/_authenticated/announcements.tsx:164
+#: src/routes/_authenticated/announcements.tsx:185
 #: src/routes/_authenticated/home.tsx:442
 #: src/routes/_authenticated/place/$place_id.tsx:248
 #: src/routes/_authenticated/places.tsx:36
@@ -3602,7 +3605,7 @@ msgid "Write the details."
 msgstr "اكتب التفاصيل."
 
 #: src/routes/_authenticated/booking/$booking_id.tsx:83
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:482
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:508
 msgid "Write the reason."
 msgstr "اكتب السبب."
 
@@ -3642,7 +3645,7 @@ msgstr "البريد أو كلمة المرور غير صحيحة."
 msgid "Years"
 msgstr "سنوات"
 
-#: src/routes/_authenticated/home.tsx:623
+#: src/routes/_authenticated/home.tsx:628
 msgid "You are not assigned to a place yet."
 msgstr "لم تُسنَد إلى أي عقار بعد."
 
@@ -3662,7 +3665,7 @@ msgstr "لا يمكنك الدخول حتى يُعاد تفعيل حساب ال�
 msgid "You do not have permission to do this."
 msgstr "ليست لديك صلاحية للقيام بهذا."
 
-#: src/routes/_authenticated/notifications.tsx:200
+#: src/routes/_authenticated/notifications.tsx:203
 msgid "You don't have any notifications in this category."
 msgstr "ليس لديك أي إشعارات في هذه الفئة."
 
@@ -3730,6 +3733,6 @@ msgstr "يصل طلبك إلى فريق أملاك ويظهر الرد هنا."
 msgid "Your session has ended. Sign in again."
 msgstr "انتهت جلستك. سجّل الدخول مرة أخرى."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:298
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:266
 msgid "Your task"
 msgstr "مهمتك"

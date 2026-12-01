@@ -134,6 +134,27 @@ function Announcements() {
   const invalid = (key: FieldKey, id: string) =>
     errors[key] ? { "aria-invalid": true as const, "aria-describedby": `${id}-error` } : {}
 
+  const english = (
+                <div key="en" className="flex flex-col gap-4">
+                  <Field id="a-title-en" required label={<Trans>Title in English</Trans>} error={errors.titleEn}>
+                    <Input id="a-title-en" maxLength={LIMITS.title} lang="en" dir="ltr" value={titleEn} onChange={(e) => setTitleEn(e.target.value)} {...invalid("titleEn", "a-title-en")} />
+                  </Field>
+                  <Field id="a-text-en" required label={<Trans>Text in English</Trans>} error={errors.messageEn}>
+                    <Textarea id="a-text-en" maxLength={LIMITS.message} lang="en" dir="ltr" rows={3} value={messageEn} onChange={(e) => setMessageEn(e.target.value)} {...invalid("messageEn", "a-text-en")} />
+                  </Field>
+                </div>
+  )
+  const arabic = (
+                <div key="ar" className="flex flex-col gap-4">
+                  <Field id="a-title-ar" required label={<Trans>Title in Arabic</Trans>} error={errors.titleAr}>
+                    <Input id="a-title-ar" maxLength={LIMITS.title} lang="ar" dir="rtl" value={titleAr} onChange={(e) => setTitleAr(e.target.value)} {...invalid("titleAr", "a-title-ar")} />
+                  </Field>
+                  <Field id="a-text-ar" required label={<Trans>Text in Arabic</Trans>} error={errors.messageAr}>
+                    <Textarea id="a-text-ar" maxLength={LIMITS.message} lang="ar" dir="rtl" rows={3} value={messageAr} onChange={(e) => setMessageAr(e.target.value)} {...invalid("messageAr", "a-text-ar")} />
+                  </Field>
+                </div>
+  )
+
   return (
     <Page
       title={<Trans>Announcements</Trans>}
@@ -233,24 +254,10 @@ function Announcements() {
                   </div>
                 </Field>
               )}
-              {/* Each language's two fields together, the interface language's first. */}
+              {/* Each language's two fields together, the interface language's first, in the page's own
+                  order (not only its look), so keyboard and screen readers meet them in the same order. */}
               <div className="flex flex-col gap-4">
-                <div className={`flex flex-col gap-4 ${lang === "ar" ? "order-2" : ""}`}>
-                  <Field id="a-title-en" required label={<Trans>Title in English</Trans>} error={errors.titleEn}>
-                    <Input id="a-title-en" maxLength={LIMITS.title} lang="en" dir="ltr" value={titleEn} onChange={(e) => setTitleEn(e.target.value)} {...invalid("titleEn", "a-title-en")} />
-                  </Field>
-                  <Field id="a-text-en" required label={<Trans>Text in English</Trans>} error={errors.messageEn}>
-                    <Textarea id="a-text-en" maxLength={LIMITS.message} lang="en" dir="ltr" rows={3} value={messageEn} onChange={(e) => setMessageEn(e.target.value)} {...invalid("messageEn", "a-text-en")} />
-                  </Field>
-                </div>
-                <div className="flex flex-col gap-4">
-                  <Field id="a-title-ar" required label={<Trans>Title in Arabic</Trans>} error={errors.titleAr}>
-                    <Input id="a-title-ar" maxLength={LIMITS.title} lang="ar" dir="rtl" value={titleAr} onChange={(e) => setTitleAr(e.target.value)} {...invalid("titleAr", "a-title-ar")} />
-                  </Field>
-                  <Field id="a-text-ar" required label={<Trans>Text in Arabic</Trans>} error={errors.messageAr}>
-                    <Textarea id="a-text-ar" maxLength={LIMITS.message} lang="ar" dir="rtl" rows={3} value={messageAr} onChange={(e) => setMessageAr(e.target.value)} {...invalid("messageAr", "a-text-ar")} />
-                  </Field>
-                </div>
+                {lang === "ar" ? [arabic, english] : [english, arabic]}
               </div>
               {error && (
                 <p role="alert" className="m-0 flex items-center gap-1.5 text-[13px] text-destructive">

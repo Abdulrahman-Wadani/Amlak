@@ -7,7 +7,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query"
 import { Trans, useLingui } from "@lingui/react/macro"
-import { t } from "@lingui/core/macro"
+import { plural, t } from "@lingui/core/macro"
 import { CalendarDays, CircleAlert, Plus } from "lucide-react"
 import { BookingStatusChip, Meta } from "@/components/place-shared"
 import { Alert, AlertTitle } from "@/components/ui/alert"
@@ -339,9 +339,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
                     <CalendarDays size={13} />
                     <span>{stayLabel(booking)}</span>
                     <span>·</span>
-                    <span>
-                      {booking.guest_count} <Trans>guests</Trans>
-                    </span>
+                    <span>{plural(booking.guest_count, { one: "# guest", other: "# guests" })}</span>
                   </span>
                 </div>
 
@@ -354,7 +352,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
                     <>
                       <Button
                         type="button"
-                        variant="outline"
+                        variant="default"
                         size="sm"
                         className="am-btn"
                         disabled={busy || !booking.ready_for_check_in}

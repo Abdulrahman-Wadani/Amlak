@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
+import { Wallet } from "lucide-react"
 import { Link, createFileRoute, redirect } from "@tanstack/react-router"
 import { Trans } from "@lingui/react/macro"
 import { t } from "@lingui/core/macro"
@@ -117,6 +118,7 @@ function ReportsPage() {
       phoneEnd="none"
       actions={
         <Link to="/expenses" className={cn(buttonVariants({ variant: "outline" }))}>
+          <Wallet aria-hidden="true" />
           <Trans>Expenses</Trans>
         </Link>
       }

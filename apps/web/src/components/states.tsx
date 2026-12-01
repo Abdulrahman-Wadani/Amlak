@@ -173,7 +173,7 @@ export function ConfirmDialog({
       <DialogContent
         showCloseButton={false}
         // A border and a strong shadow, so over another popup (which dims) it reads as its own layer.
-        className="box-border flex max-w-[calc(100%-2rem)] flex-col gap-3 rounded-[4px] border border-border bg-card p-6 shadow-lg ring-0 sm:max-w-[360px]"
+        className="box-border flex max-w-[calc(100%-2rem)] flex-col gap-3 rounded-none border border-border bg-card p-6 shadow-lg ring-0 sm:max-w-[360px]"
       >
         <DialogTitle className="m-0 text-xl leading-[1.4] font-bold">{title}</DialogTitle>
         <DialogDescription className="m-0 text-sm leading-[1.7] text-muted-foreground">{text}</DialogDescription>

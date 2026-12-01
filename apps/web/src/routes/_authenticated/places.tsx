@@ -240,16 +240,16 @@ function PlacesPage() {
             >
               <div
                 style={S(
-                  "display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"
+                  "display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 12px"
                 )}
               >
                 <div
                   style={S(
-                    "display: flex; flex-direction: column; gap: 4px; min-width: 0"
+                    "display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 160px"
                   )}
                 >
-                  {/* Long names wrap inside the card instead of running past it. */}
-                  <span style={S("font-size: 18px; font-weight: 700; overflow-wrap: anywhere")}>
+                  {/* Long names wrap between words, and only inside a word that is wider than the card. */}
+                  <span style={S("font-size: 18px; font-weight: 700; overflow-wrap: break-word")}>
                     {p.place_name}
                   </span>
                   <span
@@ -261,10 +261,15 @@ function PlacesPage() {
                       aria-hidden="true"
                       style={S("width: 16px; height: 16px; display: block; flex: none")}
                     />
-                    <TypeLabel type={p.place_type} />, {p.city}
+                    <TypeLabel type={p.place_type} />
+                    {t`, `}
+                    {p.city}
                   </span>
                 </div>
-                <StatusBadge status={String(p.status)} />
+                {/* The chip keeps its size; when the name would get under 160px it moves below the name. */}
+                <span style={S("flex: none")}>
+                  <StatusBadge status={String(p.status)} />
+                </span>
               </div>
 
               <div

@@ -155,7 +155,7 @@ function NotificationsPage() {
         <ListToolbar
           filters={
             // Refresh sits at the end of the filters' row, not on a row of its own.
-            <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center justify-between gap-2">
             <div role="group" aria-label={t`Filter notifications`} className="flex min-w-0 flex-wrap gap-2">
               {filterButton("all", <Trans>All</Trans>)}
               {filterButton(
@@ -167,9 +167,12 @@ function NotificationsPage() {
               )}
               {filterButton("read", <Trans>Read</Trans>)}
             </div>
-            <Button type="button" variant="outline" onClick={loadNotifications} disabled={loading}>
+            {/* Icon only on the phone, so it stays in the filters' row; the label is still read out. */}
+            <Button type="button" variant="outline" onClick={loadNotifications} disabled={loading} aria-label={t`Refresh`}>
               <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
-              <Trans>Refresh</Trans>
+              <span className="hidden desk:inline">
+                <Trans>Refresh</Trans>
+              </span>
             </Button>
             </div>
           }

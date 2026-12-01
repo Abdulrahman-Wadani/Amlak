@@ -604,10 +604,13 @@ function WorkerHome() {
           iconTone="info"
           title={<Trans>Guests arriving today</Trans>}
           value={loading(dashboard, dashboardError) ? <Skeleton className="h-10 w-16" /> : dashboardError ? "—" : f.number(checkIns)}
+          // No note until the figures arrive (the names come a moment after the count).
           note={
-            today && today.checkIns.length > 0
-              ? [...new Set(today.checkIns.map((r) => r.place.place_name))].join(t`, `)
-              : <Trans>No guests arrive today.</Trans>
+            loading(dashboard, dashboardError) || dashboardError || (checkIns > 0 && today === null)
+              ? null
+              : today && today.checkIns.length > 0
+                ? [...new Set(today.checkIns.map((r) => r.place.place_name))].join(t`, `)
+                : <Trans>No guests arrive today.</Trans>
           }
           details={today && today.checkIns.length > 0 ? <TodayDetails rows={{ checkIns: today.checkIns, checkOuts: [] }} /> : undefined}
         />
@@ -618,9 +621,11 @@ function WorkerHome() {
           title={<Trans>My places</Trans>}
           value={loading(places, placesError) ? <Skeleton className="h-10 w-16" /> : placesError ? "—" : f.number(places?.length ?? 0)}
           note={
-            places && places.length > 0
-              ? places.map((p) => p.place_name).join(t`, `)
-              : <Trans>You are not assigned to a place yet.</Trans>
+            loading(places, placesError) || placesError
+              ? null
+              : places && places.length > 0
+                ? places.map((p) => p.place_name).join(t`, `)
+                : <Trans>You are not assigned to a place yet.</Trans>
           }
           details={
             places && places.length > 0 ? (
