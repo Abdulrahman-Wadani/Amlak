@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react"
 import { Link, createFileRoute, redirect } from "@tanstack/react-router"
-import { Building2, CalendarDays, Camera, ChevronLeft, Plus, Wallet, Wrench } from "lucide-react"
+import { Building2, CalendarDays, Camera, ChevronLeft, Plus, TrendingUp, Wallet, Wrench } from "lucide-react"
 import { Trans } from "@lingui/react/macro"
 import { plural, t } from "@lingui/core/macro"
-import type { Place, Ticket } from "@amlak/shared"
+import type { CurrencyTotals, Place, Ticket } from "@amlak/shared"
 import { storedUser, useAuth } from "@/lib/auth"
 import {
   countPlaceWorkers,
   getDashboard,
+  getFinancialReport,
   getPlaces,
   listAllBookingsForPlace,
   listTickets,
@@ -23,6 +24,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { BookingStatusChip, OverdueChip, StatusBadge, TicketStatusChip, TypeLabel } from "@/components/place-shared"
 import { DetailRow, DetailsLink, PlaceStatusText, PriorityText, StatCard } from "@/components/home-parts"
 import { Page } from "@/components/page"
+import { Amount } from "@/components/finance-parts"
 import { AddBookingPopup } from "@/components/booking-form"
 import { ReportPopup } from "@/components/report-form"
 import { Panel, PanelTitle } from "@/components/panel"
@@ -118,6 +120,29 @@ function useHomeData() {
   return { places, dashboard, placesError, dashboardError, refresh: () => setVersion((n) => n + 1) }
 }
 
+/**
+ * This month so far (income, expenses, profit) in the first place's currency,
+ * for the home card that leads to the reports. Null while it loads.
+ */
+function useMonthMoney(places: Place[] | null) {
+  const { accessToken } = useAuth()
+  const [totals, setTotals] = useState<CurrencyTotals | null>(null)
+  useEffect(() => {
+    if (!accessToken || !places) return
+    let alive = true
+    const currency = places[0]?.currency ?? "SAR"
+    const day = todayIn(places[0]?.timezone ?? "Asia/Riyadh")
+    const empty = { currency, total_income: 0, total_expenses: 0, profit: 0 }
+    getFinancialReport(accessToken, { from: `${day.slice(0, 8)}01`, to: day })
+      .then((report) => alive && setTotals(report.totals_by_currency.find((row) => row.currency === currency) ?? empty))
+      .catch(() => alive && setTotals(empty))
+    return () => {
+      alive = false
+    }
+  }, [accessToken, places])
+  return totals
+}
+
 function sum(rows: DashboardPlace[], pick: (row: DashboardPlace) => number | undefined) {
   return rows.reduce((total, row) => total + (pick(row) ?? 0), 0)
 }
@@ -138,6 +163,7 @@ function ManagerHome() {
   const { places, dashboard, placesError, dashboardError, refresh } = useHomeData()
   const [adding, setAdding] = useState(false)
   const today = useTodayBookings(places, dashboard)
+  const money = useMonthMoney(places)
 
   // Tickets waiting for review: the first three, the total and the oldest.
   const [pending, setPending] = useState<{ items: Ticket[]; total: number; oldest: Ticket | null } | null>(null)
@@ -325,6 +351,28 @@ function ManagerHome() {
                     ))}
                   </>
                 ) : undefined
+              }
+            />
+            {/* Not compact on the phone: the amount is too wide to share a row with the title. */}
+            <StatCard
+              icon={<TrendingUp strokeWidth={1.8} />}
+              iconTone="info"
+              title={<Trans>Profit in {month}</Trans>}
+              value={money === null ? <Skeleton className="h-10 w-24" /> : <Amount value={money.profit} currency={money.currency} />}
+              note={
+                money === null ? null : (
+                  <Trans>
+                    Income {f.amount(money.total_income, money.currency)}, expenses {f.amount(money.total_expenses, money.currency)}
+                  </Trans>
+                )
+              }
+              details={
+                <Link to="/reports" className="no-underline">
+                  <DetailsLink>
+                    <Trans>Financial reports</Trans>
+                    <ChevronLeft aria-hidden="true" className="size-4 ltr:rotate-180" />
+                  </DetailsLink>
+                </Link>
               }
             />
           </div>
