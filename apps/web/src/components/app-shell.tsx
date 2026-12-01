@@ -109,7 +109,7 @@ function DesktopBar({ role }: { role: Role }) {
         >
           <span
             aria-hidden="true"
-            className="inline-flex size-9 flex-none items-center justify-center rounded-full bg-secondary text-[15px] font-bold text-primary"
+            className="inline-flex size-9 flex-none items-center justify-center rounded-full bg-secondary text-[15px] font-bold text-primary-hover"
           >
             {initial}
           </span>

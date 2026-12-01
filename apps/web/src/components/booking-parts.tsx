@@ -67,7 +67,7 @@ export function MonthCalendar({
   today: string
   onMonth: (month: Date) => void
 }) {
-  const { dateFormat } = useFormat()
+  const { dateFormat, lang } = useFormat()
   const stay = useStayText()
   const year = month.getFullYear()
   const index = month.getMonth()
@@ -75,7 +75,8 @@ export function MonthCalendar({
   const days = new Date(year, index + 1, 0).getDate()
   const title = dateFormat({ month: "long", year: "numeric" }).format(first)
   const longDay = dateFormat({ weekday: "long" })
-  const shortDay = dateFormat({ weekday: "short" })
+  // Arabic "short" weekdays are the full names, which run together in a phone's narrow columns.
+  const shortDay = dateFormat({ weekday: lang === "ar" ? "narrow" : "short" })
   // Sunday first, as in the design; 4 Jan 2026 was a Sunday.
   const weekdays = Array.from({ length: 7 }, (_, i) => new Date(2026, 0, 4 + i))
   const stays = bookings.filter((b) => b.status !== "CANCELLED")

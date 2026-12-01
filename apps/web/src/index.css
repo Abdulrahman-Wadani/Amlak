@@ -173,11 +173,12 @@
 
 /*
  * The navy band at the top of every signed-in page (components/page.tsx): a
- * fixed minimum height, whatever its content. Desktop is the Amlak-Dashboard design (about 206px); the phone value
- * is Amlak-Dashboard-Mobile. The breakpoint is --breakpoint-desk (70rem).
+ * fixed minimum height, whatever its content. Desktop is the Amlak-Dashboard design (about 206px). On the phone
+ * the band only repeats the top bar's title, so it is as tall as its content (the design's 176px pushed the
+ * content below the fold). The breakpoint is --breakpoint-desk (70rem).
  */
 :root {
-  --band-min-h: 176px;
+  --band-min-h: 0px;
   /* The figure cards (home): one minimum height for every card in a row. */
   --stat-min-h: 0px;
 }
@@ -214,6 +215,14 @@
   }
   .am-band .am-btn:hover {
     filter: brightness(0.94);
+  }
+  /* A destructive button (Delete) keeps its red text on the white, so it never looks like Edit. */
+  .am-band .am-btn.text-destructive {
+    color: var(--destructive) !important;
+  }
+  /* On the navy, the keyboard focus outline is white so it shows. */
+  .am-band .am-btn:focus-visible {
+    outline-color: #fff !important;
   }
   .am-band .am-icon {
     color: #fff !important;

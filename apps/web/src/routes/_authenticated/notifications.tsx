@@ -128,25 +128,11 @@ function NotificationsPage() {
     }).format(new Date(date))
   }
 
+  // The same filter look as every other list (am-tab), so the chosen one is blue here too.
   const filterButton = (value: FilterType, label: ReactNode) => (
-    <Button
-      type="button"
-      variant="outline"
-      size="sm"
-      onClick={() => setFilter(value)}
-      className="am-btn"
-      style={S(
-        `height: 40px; padding: 0 16px; background: ${
-          filter === value ? "var(--foreground)" : "transparent"
-        }; color: ${
-          filter === value ? "#fff" : "var(--foreground)"
-        }; border: 1px solid ${
-          filter === value ? "var(--foreground)" : "var(--border)"
-        }; font-weight: 600`
-      )}
-    >
+    <button type="button" className="am-tab" aria-pressed={filter === value} onClick={() => setFilter(value)}>
       {label}
-    </Button>
+    </button>
   )
 
   return (

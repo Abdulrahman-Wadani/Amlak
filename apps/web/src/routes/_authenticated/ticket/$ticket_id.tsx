@@ -216,7 +216,22 @@ function TicketPage() {
 
   return (
     <Page
-      title={ticket ? <span className="line-clamp-2"><bdi>{ticket.description}</bdi></span> : <Skeleton className="h-7 w-72" />}
+      // The description has its own panel below, so the title names what broke and where.
+      title={
+        ticket ? (
+          asset ? (
+            <Trans>
+              {asset.name} at {place?.place_name ?? ""}
+            </Trans>
+          ) : place ? (
+            <Trans>Repair at {place.place_name}</Trans>
+          ) : (
+            <Trans>Maintenance ticket</Trans>
+          )
+        ) : (
+          <Skeleton className="h-7 w-72" />
+        )
+      }
       phoneTitle={<Trans>Maintenance ticket</Trans>}
       phoneSubtitle={ticket && place ? t`${place.place_name}, ${relative(ticket.created_at)}` : undefined}
       parent={

@@ -54,13 +54,13 @@ function ManageLink({ link, icon, children }: { link: LinkProps; icon: ReactNode
   )
 }
 
-/** Account → Security: support requests and signing out (both left the top bar). */
+/** Account → Help and sign-out: support requests and signing out (both left the top bar). Not "Security": neither is about security. */
 export function SecurityLinks() {
   const { logout } = useAuth()
   return (
     <section aria-labelledby="security-title" className={`${SECTION} gap-4`}>
       <h2 id="security-title" className="m-0 text-lg leading-[1.4] font-bold">
-        <Trans>Security</Trans>
+        <Trans>Help and sign-out</Trans>
       </h2>
       <Row
         title={<Trans>Support</Trans>}

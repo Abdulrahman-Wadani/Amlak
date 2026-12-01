@@ -195,7 +195,7 @@ function PlaceDetailPage() {
         <>
           {/* The place's information on top (cards of one height), then one card with one list at a time. */}
           <div className="grid items-stretch gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))] desk:gap-6">
-            <InfoPanel place={place} isManager={isManager} />
+            <InfoPanel place={place} />
             {budget}
             {!isManager && (
               <Panel>
@@ -530,8 +530,8 @@ function WorkersPanel({
   )
 }
 
-/** Status, type and address; Managers also see the currency and the time zone. */
-function InfoPanel({ place, isManager }: { place: Place | null; isManager: boolean }) {
+/** Status, type and address. */
+function InfoPanel({ place }: { place: Place | null }) {
   return (
     <Panel labelledBy="info-title" className="gap-2">
       <PanelTitle id="info-title">
@@ -545,12 +545,7 @@ function InfoPanel({ place, isManager }: { place: Place | null; isManager: boole
             { label: <Trans>Status</Trans>, value: <StatusBadge status={String(place.status)} /> },
             { label: <Trans>Type</Trans>, value: <TypeLabel type={place.place_type} /> },
             { label: <Trans>Address</Trans>, value: place.address || place.city },
-            ...(isManager
-              ? [
-                  { label: <Trans>Currency</Trans>, value: <bdi dir="ltr">{place.currency}</bdi> },
-                  { label: <Trans>Time zone</Trans>, value: <bdi dir="ltr">{place.timezone}</bdi> },
-                ]
-              : []),
+            // No currency or time zone rows: every place uses riyals and Saudi time for now.
           ]}
         />
       )}

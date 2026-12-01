@@ -525,13 +525,21 @@ function WorkerHome() {
       phoneTitle={<Trans>Home</Trans>}
       phoneSubtitle={f.date(now, { weekday: "long", day: "numeric", month: "long" })}
       phoneStart="logo"
+      phoneActions={false}
       actions={
-        <Button type="button" className="w-full desk:w-auto" onClick={() => setReporting(true)}>
+        <Button type="button" onClick={() => setReporting(true)}>
           <Camera aria-hidden="true" strokeWidth={1.8} />
           <Trans>Report damage</Trans>
         </Button>
       }
     >
+      {/* On the phone the worker's main action sits just above the tabs, in thumb reach. */}
+      <div className="fixed inset-x-0 bottom-[calc(68px+env(safe-area-inset-bottom))] z-20 border-t border-border bg-card px-4 py-3 desk:hidden">
+        <Button type="button" className="w-full" onClick={() => setReporting(true)}>
+          <Camera aria-hidden="true" strokeWidth={1.8} />
+          <Trans>Report damage</Trans>
+        </Button>
+      </div>
       {/* With one place the report starts on it; otherwise the worker picks the place. */}
       {reporting && (
         <ReportPopup
@@ -619,6 +627,8 @@ function WorkerHome() {
           }
         />
       </div>
+      {/* Room at the end for that action bar, so it never covers the last card. */}
+      <div aria-hidden="true" className="h-[68px] desk:hidden" />
     </Page>
   )
 }

@@ -458,12 +458,17 @@ export function ListFooter({
         {range(number(from), number(to), number(total))}
       </span>
       <div className="flex gap-2">
-        <Button type="button" variant="outline" disabled={page <= 1} onClick={() => onPage(page - 1)}>
-          <Trans>Previous</Trans>
-        </Button>
-        <Button type="button" variant="outline" disabled={page >= pages} onClick={() => onPage(page + 1)}>
-          <Trans>Next</Trans>
-        </Button>
+        {/* One page: nothing to move between, so no buttons. */}
+        {pages > 1 && (
+          <>
+            <Button type="button" variant="outline" disabled={page <= 1} onClick={() => onPage(page - 1)}>
+              <Trans>Previous</Trans>
+            </Button>
+            <Button type="button" variant="outline" disabled={page >= pages} onClick={() => onPage(page + 1)}>
+              <Trans>Next</Trans>
+            </Button>
+          </>
+        )}
       </div>
     </nav>
   )
@@ -631,7 +636,7 @@ export function Segmented<K extends string>({
             type="button"
             aria-pressed={on}
             onClick={() => onChange(option.key)}
-            className={`am-seg flex h-12 cursor-pointer items-center justify-center gap-1.5 border px-3 text-[15px] ${on ? "border-primary bg-primary/8 font-semibold text-primary" : "border-border bg-card font-medium text-foreground"}`}
+            className={`am-seg flex h-12 cursor-pointer items-center justify-center gap-1.5 border px-3 text-[15px] ${on ? "border-primary bg-primary/8 font-semibold text-primary-hover" : "border-border bg-card font-medium text-foreground"}`}
           >
             {on && <Check aria-hidden="true" className="size-4" strokeWidth={1.8} />}
             {option.label}
