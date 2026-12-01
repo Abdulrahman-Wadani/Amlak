@@ -3,7 +3,8 @@ import { Trans } from "@lingui/react/macro"
 import { t } from "@lingui/core/macro"
 import { CircleAlert } from "lucide-react"
 import type { Asset, Place } from "@amlak/shared"
-import { todayIn } from "@/lib/dates"
+import { addDays, todayIn } from "@/lib/dates"
+import { focusFirstInvalid } from "@/lib/focus"
 import { useAuth } from "@/lib/auth"
 import {
   createTicket,
@@ -31,6 +32,7 @@ import {
   TwoColumns,
 } from "@/components/panel"
 import { PhotoPicker } from "@/components/photo-picker"
+import { toast } from "@/components/toast"
 
 type FieldKey = "place" | "description" | "photos" | "cost" | "due"
 
@@ -59,7 +61,8 @@ export function ReportForm({ placeId: startPlace }: { placeId?: string }) {
   // The review's fields, for the place's manager.
   const [people, setPeople] = useState<{ id: string; name: string }[]>([])
   const [assignee, setAssignee] = useState("")
-  const [due, setDue] = useState("")
+  // null until the manager picks a date: then it defaults to three days ahead.
+  const [due, setDue] = useState<string | null>(null)
   const [cost, setCost] = useState("")
 
   useEffect(() => {
@@ -81,7 +84,10 @@ export function ReportForm({ placeId: startPlace }: { placeId?: string }) {
   const place = places?.find((p) => p.id === placeId)
   const approves = Boolean(place && user && place.owner_id === user.id)
   const chosen = assignee || people[0]?.id || ""
-  const repair = useRepairDay(accessToken, approves, placeId, due)
+  const dueDate = due ?? (place ? addDays(todayIn(place.timezone), 3) : "")
+  const repair = useRepairDay(accessToken, approves, placeId, dueDate)
+  // Fixing a field clears its error at once, not at the next submit.
+  const clear = (key: FieldKey) => setErrors((current) => (current[key] ? { ...current, [key]: undefined } : current))
 
   useEffect(() => {
     setAssetId("")
@@ -125,12 +131,13 @@ export function ReportForm({ placeId: startPlace }: { placeId?: string }) {
     if (!description.trim()) next.description = t`Write what happened.`
     else next.description = tooLong(description, LIMITS.longText)
     if (approves) {
-      if (!due) next.due = t`Choose the due date.`
+      if (!dueDate) next.due = t`Choose the due date.`
       if (cost.trim() && !/^\d+(\.\d{1,2})?$/.test(cost.trim())) next.cost = t`Enter an amount of 0 or more, or leave it empty.`
       else next.cost = tooLarge(cost)
     }
     setErrors(next)
-    if (Object.values(next).some(Boolean) || (approves && (!chosen || repair.staying))) return
+    if (Object.values(next).some(Boolean)) return focusFirstInvalid(event.currentTarget)
+    if (approves && (!chosen || repair.staying)) return
 
     setSending(true)
     setFormError("")
@@ -140,8 +147,9 @@ export function ReportForm({ placeId: startPlace }: { placeId?: string }) {
         priority,
         description: description.trim(),
         photos,
-        ...(approves ? { assignee_id: chosen, due_date: due, estimated_cost: cost.trim() || undefined } : {}),
+        ...(approves ? { assignee_id: chosen, due_date: dueDate, estimated_cost: cost.trim() || undefined } : {}),
       })
+      toast(approves ? t`Ticket added.` : t`Report sent to your manager.`)
       popup?.saved()
     } catch (err) {
       setFormError(errorMessage(err))
@@ -175,7 +183,10 @@ export function ReportForm({ placeId: startPlace }: { placeId?: string }) {
               <NativeSelect
                 id="r-place"
                 value={placeId}
-                onChange={setPlaceId}
+                onChange={(value) => {
+                  setPlaceId(value)
+                  clear("place")
+                }}
                 invalid={Boolean(errors.place)}
               >
                 <option value="" disabled>
@@ -220,9 +231,12 @@ export function ReportForm({ placeId: startPlace }: { placeId?: string }) {
               </span>
               <PhotoPicker
                 photos={photos}
-                onChange={setPhotos}
+                onChange={(chosenPhotos) => {
+                  setPhotos(chosenPhotos)
+                  clear("photos")
+                }}
                 error={errors.photos}
-                label={<Trans>Take a photo</Trans>}
+                label={<Trans>Add photos</Trans>}
                 hint={<Trans>Add photos that show the damage.</Trans>}
               />
             </div>
@@ -243,7 +257,10 @@ export function ReportForm({ placeId: startPlace }: { placeId?: string }) {
                 aria-describedby={
                   errors.description ? "r-desc-error" : undefined
                 }
-                onChange={(e) => setDescription(e.target.value)}
+                onChange={(e) => {
+                  setDescription(e.target.value)
+                  clear("description")
+                }}
               />
             </Field>
 
@@ -282,10 +299,13 @@ export function ReportForm({ placeId: startPlace }: { placeId?: string }) {
                       type="date"
                       dir="ltr"
                       min={place ? todayIn(place.timezone) : undefined}
-                      value={due}
+                      value={dueDate}
                       aria-invalid={errors.due ? true : undefined}
                       aria-describedby={errors.due ? "r-due-error" : undefined}
-                      onChange={(e) => setDue(e.target.value)}
+                      onChange={(e) => {
+                        setDue(e.target.value)
+                        clear("due")
+                      }}
                     />
                   </Field>
                 </FieldRow>
@@ -298,7 +318,10 @@ export function ReportForm({ placeId: startPlace }: { placeId?: string }) {
                     value={cost}
                     aria-invalid={errors.cost ? true : undefined}
                     aria-describedby={errors.cost ? "r-cost-error" : "r-cost-hint"}
-                    onChange={(e) => setCost(e.target.value)}
+                    onChange={(e) => {
+                      setCost(e.target.value)
+                      clear("cost")
+                    }}
                   />
                 </Field>
               </>
@@ -314,7 +337,8 @@ export function ReportForm({ placeId: startPlace }: { placeId?: string }) {
               </p>
             )}
 
-            <div className="hidden desk:block">
+            {/* In a popup the buttons are held at its bottom on the desktop too. */}
+            <div className={popup ? "sticky -bottom-4 z-10 -mx-4 -mb-4 hidden border-t border-border bg-card px-4 py-3 desk:block" : "hidden desk:block"}>
               <FormButtons>
                 <FormCancel to={{ to: "/tickets" }} />
                 {send}

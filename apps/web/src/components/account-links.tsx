@@ -1,13 +1,14 @@
 import type { ReactNode } from "react"
 import { Link, type LinkProps } from "@tanstack/react-router"
 import { Trans } from "@lingui/react/macro"
-import { Bell, ChevronRight, Inbox, LogOut, Users, Wallet } from "lucide-react"
+import { Bell, ChartColumn, ChevronRight, Inbox, LogOut, Users, Wallet } from "lucide-react"
 import { useAuth } from "@/lib/auth"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { cn } from "cn"
 
+// The same padding as Panel (20px on the phone, 24px on the desktop).
 const SECTION =
-  "box-border flex min-w-0 flex-col border border-border bg-card p-6 shadow-sm"
+  "box-border flex min-w-0 flex-col border border-border bg-card p-5 shadow-sm desk:p-6"
 
 /**
  * Account → Manage: on the phone, a manager reaches workers, finance and
@@ -28,7 +29,7 @@ export function ManageLinks() {
         <ManageLink link={{ to: "/expenses" }} icon={<Wallet />}>
           <Trans>Expenses</Trans>
         </ManageLink>
-        <ManageLink link={{ to: "/reports" }} icon={<Wallet />}>
+        <ManageLink link={{ to: "/reports" }} icon={<ChartColumn />}>
           <Trans>Financial reports</Trans>
         </ManageLink>
         <ManageLink link={{ to: "/notifications" }} icon={<Bell />}>
@@ -54,24 +55,30 @@ function ManageLink({ link, icon, children }: { link: LinkProps; icon: ReactNode
   )
 }
 
-/** Account → Security: support requests and signing out (both left the top bar). */
+/** Account → Help and sign-out: support requests and signing out (both left the top bar). Not "Security": neither is about security. */
 export function SecurityLinks() {
-  const { logout } = useAuth()
+  const { logout, user } = useAuth()
+  // The admin answers support requests; sending one to the Amlak team would reach their own inbox.
+  const isAdmin = user?.role === "ADMIN"
   return (
     <section aria-labelledby="security-title" className={`${SECTION} gap-4`}>
       <h2 id="security-title" className="m-0 text-lg leading-[1.4] font-bold">
-        <Trans>Security</Trans>
+        <Trans>Help and sign-out</Trans>
       </h2>
-      <Row
-        title={<Trans>Support</Trans>}
-        hint={<Trans>Send a problem or a question to the Amlak team.</Trans>}
-      >
-        <Link to="/support" className={cn(buttonVariants({ variant: "outline" }), "no-underline")}>
-          <Inbox aria-hidden="true" strokeWidth={1.8} />
-          <Trans>Support requests</Trans>
-        </Link>
-      </Row>
-      <div aria-hidden="true" className="h-px bg-border" />
+      {!isAdmin && (
+        <>
+          <Row
+            title={<Trans>Support</Trans>}
+            hint={<Trans>Send a problem or a question to the Amlak team.</Trans>}
+          >
+            <Link to="/support" className={cn(buttonVariants({ variant: "outline" }), "no-underline")}>
+              <Inbox aria-hidden="true" strokeWidth={1.8} />
+              <Trans>Support requests</Trans>
+            </Link>
+          </Row>
+          <div aria-hidden="true" className="h-px bg-border" />
+        </>
+      )}
       <Row title={<Trans>Sign out</Trans>} hint={<Trans>On this device.</Trans>}>
         <Button type="button" variant="destructive-soft" onClick={() => logout()}>
           <LogOut aria-hidden="true" className="rtl:rotate-180" strokeWidth={1.8} />

@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { Link, createFileRoute } from "@tanstack/react-router"
 import { Trans } from "@lingui/react/macro"
+import { I18nProvider } from "@lingui/react"
+import { LANGUAGE_NAMES, i18nFor } from "@/lib/i18n"
 import { getPublicContent, type WebContent } from "@/lib/api"
 import { buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -10,6 +12,8 @@ import { cn } from "cn"
  * A published content page, open to everyone (outside _authenticated).
  * The body is plain text: blank lines split paragraphs and a line that
  * starts with "## " is a heading. React escapes it, so HTML is never run.
+ * The header and footer are in the page's language, not the visitor's, and
+ * link to the same page in the other language when it is published.
  */
 export const Route = createFileRoute("/p/$lang/$slug")({
   component: PublicContentPage,
@@ -27,6 +31,11 @@ function PublicContentPage() {
   const language = lang === "ar" || lang === "en" ? lang : null
   const [page, setPage] = useState<WebContent | null | undefined>(undefined)
   const [others, setOthers] = useState<WebContent[]>([])
+  // Keyed by the page it belongs to, so a stale answer never links the wrong page.
+  const [found, setFound] = useState<{ key: string; page: WebContent | null } | null>(null)
+  const translation = found?.key === `${lang}/${slug}` ? found.page : null
+  const other = language === "ar" ? "en" : "ar"
+  const local = useMemo(() => (language ? i18nFor(language) : null), [language])
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
@@ -45,14 +54,22 @@ function PublicContentPage() {
       .then((r) => (r.ok ? r.json() : null))
       .then((result: { data?: WebContent[] } | null) => alive && setOthers((result?.data ?? []).filter((p) => p.is_published)))
       .catch(() => {})
+    // The same link in the other language, if that page is published.
+    fetch(`/api/v1/content?language=${language === "ar" ? "en" : "ar"}&page_size=100`, { credentials: "same-origin" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then(
+        (result: { data?: WebContent[] } | null) =>
+          alive && setFound({ key: `${language}/${slug}`, page: (result?.data ?? []).find((p) => p.is_published && p.slug === slug) ?? null }),
+      )
+      .catch(() => {})
     return () => {
       alive = false
     }
   }, [language, slug])
 
   const dir = language === "ar" ? "rtl" : "ltr"
-  return (
-    <div className="flex min-h-screen flex-col bg-background text-[15px] leading-[1.6] text-foreground">
+  const view = (
+    <div lang={language ?? undefined} dir={language ? dir : undefined} className="flex min-h-screen flex-col bg-background text-[15px] leading-[1.6] text-foreground">
       <header className="flex h-[60px] items-center justify-between gap-3 border-b border-border bg-card px-4 desk:h-[72px] desk:px-10">
         <Link to="/" className="flex min-h-11 items-center gap-2.5 text-foreground no-underline">
           <span aria-hidden="true" className="flex size-7 items-center justify-center bg-foreground text-[15px] font-extrabold text-white desk:size-[30px]">
@@ -62,9 +79,21 @@ function PublicContentPage() {
             <Trans comment="Brand wordmark, Latin letters only in English">Amlak</Trans>
           </span>
         </Link>
-        <Link to="/signin" className={cn(buttonVariants({ variant: "outline" }))}>
-          <Trans>Sign in</Trans>
-        </Link>
+        <div className="flex items-center gap-2">
+          {translation && (
+            <Link
+              to="/p/$lang/$slug"
+              params={{ lang: other, slug }}
+              lang={other}
+              className={cn(buttonVariants({ variant: "ghost" }))}
+            >
+              {LANGUAGE_NAMES[other]}
+            </Link>
+          )}
+          <Link to="/signin" className={cn(buttonVariants({ variant: "outline" }))}>
+            <Trans>Sign in</Trans>
+          </Link>
+        </div>
       </header>
 
       <main className="mx-auto box-border w-full max-w-[760px] flex-1 px-4 pt-10 pb-16 desk:px-10 desk:pt-16">
@@ -125,4 +154,5 @@ function PublicContentPage() {
       </footer>
     </div>
   )
+  return local ? <I18nProvider i18n={local}>{view}</I18nProvider> : view
 }

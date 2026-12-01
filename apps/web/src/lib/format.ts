@@ -1,5 +1,6 @@
 import { useMemo } from "react"
 import { useLingui } from "@lingui/react"
+import { t } from "@lingui/core/macro"
 
 /**
  * Dates, times, numbers and amounts, in the interface language. Arabic uses
@@ -37,6 +38,29 @@ export function formatMoney(amount: number, currency: string, lang: string, opti
   const max = options?.maximumFractionDigits ?? 2
   // A currency defaults to 2 decimals; asking for fewer must lower the minimum too.
   return numberFormat(lang, { style: "currency", currency, minimumFractionDigits: Math.min(2, max), maximumFractionDigits: max, ...options }).format(amount)
+}
+
+/**
+ * The decimals of an amount shown as a figure: none for whole amounts
+ * ("2,400"), else two ("2,370.50"), never one.
+ */
+export function moneyDigits(value: number): Intl.NumberFormatOptions {
+  const digits = Math.round(Math.abs(value) * 100) % 100 === 0 ? 0 : 2
+  return { minimumFractionDigits: digits, maximumFractionDigits: digits }
+}
+
+/** The currency as written after an amount: "SAR" in English, the Arabic symbol in Arabic (from the catalog). */
+export function currencyLabel(code: string) {
+  return code === "SAR" ? t`SAR` : code
+}
+
+/**
+ * An amount as the app shows it everywhere: the number, then the currency
+ * ("2,370.50 SAR"). The one money format; use it instead of formatMoney.
+ */
+export function formatAmount(value: number, currency: string, lang: string) {
+  // A no-break space: the amount and its currency never split across lines.
+  return `${formatNumber(value, lang, moneyDigits(value))}\u00A0${currencyLabel(currency)}`
 }
 
 /** A date (by default "Nov 10, 2026", in Arabic with Western digits); pass options for times. */
@@ -84,6 +108,8 @@ export function useFormat() {
       number: (value: number, options?: Intl.NumberFormatOptions) => formatNumber(value, lang, options),
       money: (amount: number, currency: string, options?: Intl.NumberFormatOptions) =>
         formatMoney(amount, currency, lang, options),
+      amount: (value: number, currency: string) => formatAmount(value, currency, lang),
+      currency: (code: string) => currencyLabel(code),
       date: (value: DateInput, options?: Intl.DateTimeFormatOptions) => formatDate(value, lang, options),
       relative: (value: DateInput) => formatRelative(value, lang),
       currencyName: (code: string) => currencyName(code, lang),

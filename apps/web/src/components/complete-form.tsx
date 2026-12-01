@@ -12,6 +12,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { FormCancel, FormPopup, useFormPopup } from "@/components/form-popup"
 import { Field, FieldNeed, FormButtons } from "@/components/panel"
 import { PhotoPicker } from "@/components/photo-picker"
+import { toast } from "@/components/toast"
+import { focusFirstInvalid } from "@/lib/focus"
 
 type FieldKey = "photos" | "cost" | "notes"
 
@@ -35,7 +37,7 @@ function CompleteForm({ ticketId }: { ticketId: string }) {
     else next.cost = tooLarge(cost)
     next.notes = tooLong(notes, LIMITS.longText)
     setErrors(next)
-    if (Object.values(next).some(Boolean)) return
+    if (Object.values(next).some(Boolean)) return focusFirstInvalid(event.currentTarget)
     setSaving(true)
     setFormError("")
     try {
@@ -44,6 +46,7 @@ function CompleteForm({ ticketId }: { ticketId: string }) {
         completion_notes: notes.trim() || undefined,
         photos,
       })
+      toast(t`Task completed.`)
       popup?.saved()
     } catch (err) {
       setFormError(errorMessage(err))

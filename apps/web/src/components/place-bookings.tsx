@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react"
-import { useEmbedded } from "@/components/panel"
+import { FieldNeed, useEmbedded } from "@/components/panel"
 import {
   keepPreviousData,
   useMutation,
@@ -7,7 +7,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query"
 import { Trans, useLingui } from "@lingui/react/macro"
-import { t } from "@lingui/core/macro"
+import { plural, t } from "@lingui/core/macro"
 import { CalendarDays, CircleAlert, Plus } from "lucide-react"
 import { BookingStatusChip, Meta } from "@/components/place-shared"
 import { Alert, AlertTitle } from "@/components/ui/alert"
@@ -16,8 +16,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Dialog,
   DialogContent,
-  DialogFooter,
-  DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
 import {
@@ -55,7 +53,8 @@ import { LIMITS, tooLong } from "@/lib/limits"
 import { AddBookingPopup } from "@/components/booking-form"
 import { useAuth } from "@/lib/auth"
 import { S } from "@/lib/dom-style"
-import { dateFormat, numberFormat } from "@/lib/format"
+import { dateFormat, formatAmount } from "@/lib/format"
+import { useStayText } from "@/components/booking-parts"
 
 type Issue = { path: (string | number)[]; message?: string }
 
@@ -140,7 +139,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
   const locale = i18n.locale === "ar" ? "ar" : "en"
   const monthName = dateFormat(locale, { month: "long", year: "numeric" })
   const dayName = dateFormat(locale, { month: "long", day: "numeric" })
-  const money = numberFormat(locale)
+  const stayText = useStayText()
 
   // shortcut: the month filter runs on loaded pages (100 at a time); move from/to into the query when a place passes that
   const monthRange =
@@ -162,7 +161,9 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
   const staying = bookings?.find((b) => b.status === "CHECKED_IN")
 
   const stayHint = (booking: Booking) => {
-    if (booking.status !== "CONFIRMED" || booking.ready_for_check_in) return null
+    if (booking.status !== "CONFIRMED") return null
+    if (booking.ready_for_check_in)
+      return booking.check_in_date < today ? <span className="text-warn-900"><Trans>Not checked in yet; the guest was due earlier.</Trans></span> : null
     if (booking.check_in_date > today)
       return (
         <>
@@ -201,17 +202,8 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
     cancelMutation.mutate({ bookingId: cancelling?.id ?? "", reason: reason.trim() })
   }
 
-  const stayLabel = (booking: Booking) => {
-    const from = new Date(`${booking.check_in_date}T00:00:00`)
-    const to = new Date(`${booking.check_out_date}T00:00:00`)
-    const day = dateFormat(locale, { day: "numeric" })
-    const month = dateFormat(locale, { month: "long" })
-    const sameMonth =
-      from.getFullYear() === to.getFullYear() && from.getMonth() === to.getMonth()
-    return sameMonth
-      ? `${day.format(from)} – ${day.format(to)} ${month.format(to)}`
-      : `${day.format(from)} ${month.format(from)} – ${day.format(to)} ${month.format(to)}`
-  }
+  // The same "29 November – 4 December" as the calendar's list and the booking page.
+  const stayLabel = (booking: Booking) => stayText(booking, false)
 
   return (
     <Card
@@ -290,7 +282,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
           <Alert variant="destructive">
             <CircleAlert />
             <AlertTitle>
-              <Trans>We could not load the bookings for this property.</Trans>
+              <Trans>We could not load the bookings for this place.</Trans>
             </AlertTitle>
           </Alert>
         ) : bookingsQuery.isPending ? (
@@ -308,7 +300,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
                 {monthRange ? (
                   <Trans>No bookings in this month.</Trans>
                 ) : (
-                  <Trans>No bookings for this property yet.</Trans>
+                  <Trans>No bookings for this place yet.</Trans>
                 )}
               </EmptyTitle>
               <EmptyDescription>
@@ -345,22 +337,20 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
                     <CalendarDays size={13} />
                     <span>{stayLabel(booking)}</span>
                     <span>·</span>
-                    <span>
-                      {booking.guest_count} <Trans>guests</Trans>
-                    </span>
+                    <span>{plural(booking.guest_count, { one: "# guest", other: "# guests" })}</span>
                   </span>
                 </div>
 
                 <div style={S("display: flex; align-items: center; gap: 10px; flex-wrap: wrap")}>
                   <span style={S("font-size: 14px; font-weight: 700")}>
-                    {money.format(booking.total_price)} {booking.currency}
+                    {formatAmount(booking.total_price, booking.currency, locale)}
                   </span>
                   <BookingStatusChip status={booking.status} />
                   {booking.status === "CONFIRMED" && (
                     <>
                       <Button
                         type="button"
-                        variant="outline"
+                        variant="default"
                         size="sm"
                         className="am-btn"
                         disabled={busy || !booking.ready_for_check_in}
@@ -372,11 +362,11 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
                           setConfirmStay({ booking, action: "check-in" })
                         }}
                       >
-                        <Trans>Check in</Trans>
+                        <Trans>Check in guest</Trans>
                       </Button>
                       <Button
                         type="button"
-                        variant="outline"
+                        variant="destructive"
                         size="sm"
                         className="am-btn"
                         disabled={busy}
@@ -398,7 +388,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
                         setConfirmStay({ booking, action: "check-out" })
                       }}
                     >
-                      <Trans>Check out</Trans>
+                      <Trans>Check out guest</Trans>
                     </Button>
                   )}
                 </div>
@@ -444,13 +434,12 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
       >
         <DialogContent
           showCloseButton={false}
-          className="grid-rows-[auto_minmax(0,1fr)] max-h-[calc(100dvh-2rem)] sm:max-w-md"
+          // The same dialog as on the booking page: square, bordered, an xl title, buttons side by side.
+          className="box-border flex max-h-[calc(100dvh-2rem)] flex-col gap-3 rounded-none border border-border bg-card p-6 shadow-lg ring-0 sm:max-w-[440px]"
         >
-          <DialogHeader>
-            <DialogTitle>
-              <Trans>Cancel this booking?</Trans>
-            </DialogTitle>
-          </DialogHeader>
+          <DialogTitle className="m-0 text-xl leading-[1.4] font-bold">
+            <Trans>Cancel this booking?</Trans>
+          </DialogTitle>
 
           <form
             id="booking-cancel-form"
@@ -469,14 +458,15 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
                 <Meta label={<Trans>Stay</Trans>} value={stayLabel(cancelling)} />
                 <Meta
                   label={<Trans>Total price</Trans>}
-                  value={`${money.format(cancelling.total_price)} ${cancelling.currency}`}
+                  value={formatAmount(cancelling.total_price, cancelling.currency, locale)}
                 />
               </div>
             )}
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="booking-cancel-reason">
-                  <Trans>Cancellation reason</Trans>
+                  <Trans>Reason for cancelling</Trans>
+                  <FieldNeed required />
                 </FieldLabel>
                 <Textarea
                   id="booking-cancel-reason"
@@ -506,7 +496,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
             )}
             </div>
 
-            <DialogFooter>
+            <div className="flex flex-wrap justify-end gap-2.5 pt-3">
               <Button
                 type="button"
                 variant="outline"
@@ -518,10 +508,10 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
               >
                 <Trans>Back</Trans>
               </Button>
-              <Button type="submit" form="booking-cancel-form" variant="destructive" disabled={busy}>
-                {cancelMutation.isPending ? <Trans>Cancelling…</Trans> : <Trans>Confirm cancel</Trans>}
+              <Button type="submit" form="booking-cancel-form" variant="destructive-soft" disabled={busy}>
+                {cancelMutation.isPending ? <Trans>Cancelling…</Trans> : <Trans>Cancel booking</Trans>}
               </Button>
-            </DialogFooter>
+            </div>
           </form>
         </DialogContent>
       </Dialog>
@@ -537,17 +527,16 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
       >
         <DialogContent
           showCloseButton={false}
-          className="grid-rows-[auto_minmax(0,1fr)] max-h-[calc(100dvh-2rem)] sm:max-w-md"
+          // Square and bordered like every other confirmation.
+          className="box-border flex max-h-[calc(100dvh-2rem)] flex-col gap-3 rounded-none border border-border bg-card p-6 shadow-lg ring-0 sm:max-w-[440px]"
         >
-          <DialogHeader>
-            <DialogTitle>
-              {confirmStay?.action === "check-out" ? (
-                <Trans>Check this guest out?</Trans>
-              ) : (
-                <Trans>Check this guest in?</Trans>
-              )}
-            </DialogTitle>
-          </DialogHeader>
+          <DialogTitle className="m-0 text-xl leading-[1.4] font-bold">
+            {confirmStay?.action === "check-out" ? (
+              <Trans>Check this guest out?</Trans>
+            ) : (
+              <Trans>Check this guest in?</Trans>
+            )}
+          </DialogTitle>
 
           <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-1">
             {confirmStay && (
@@ -560,7 +549,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
                 <Meta label={<Trans>Stay</Trans>} value={stayLabel(confirmStay.booking)} />
                 <Meta
                   label={<Trans>Total price</Trans>}
-                  value={`${money.format(confirmStay.booking.total_price)} ${confirmStay.booking.currency}`}
+                  value={formatAmount(confirmStay.booking.total_price, confirmStay.booking.currency, locale)}
                 />
               </div>
             )}
@@ -581,7 +570,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
             )}
           </div>
 
-          <DialogFooter>
+          <div className="flex flex-wrap justify-end gap-2.5 pt-1">
             <Button
               type="button"
               variant="outline"
@@ -612,7 +601,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
                 <Trans>Confirm check-in</Trans>
               )}
             </Button>
-          </DialogFooter>
+          </div>
         </DialogContent>
       </Dialog>
     </Card>

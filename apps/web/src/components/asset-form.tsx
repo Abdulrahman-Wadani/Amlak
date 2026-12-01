@@ -14,6 +14,8 @@ import { Input } from "@/components/ui/input"
 import { cn } from "cn"
 import { assetStatusLabel } from "@/components/asset-manage"
 import { Field, FormButtons, NativeSelect, Panel, TwoColumns } from "@/components/panel"
+import { toast } from "@/components/toast"
+import { focusFirstInvalid } from "@/lib/focus"
 
 type FieldKey = "name" | "type" | "purchase_date"
 
@@ -42,7 +44,7 @@ export function AssetForm({ token, place, asset }: { token: string; place: Place
     // Both are YYYY-MM-DD strings, which compare correctly as text.
     if (purchaseDate && purchaseDate > today) next.purchase_date = t`The purchase date cannot be in the future.`
     setErrors(next)
-    if (Object.values(next).some(Boolean)) return
+    if (Object.values(next).some(Boolean)) return focusFirstInvalid(event.currentTarget)
 
     setSaving(true)
     setFormError("")
@@ -63,6 +65,7 @@ export function AssetForm({ token, place, asset }: { token: string; place: Place
           status,
           purchase_date: purchaseDate || undefined,
         })
+        toast(t`Asset added.`)
         if (popup) popup.saved()
         else await navigate({ to: "/place/$place_id", params: { place_id: place.id } })
       }

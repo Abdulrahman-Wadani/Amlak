@@ -10,6 +10,7 @@ import { todayIn } from "@/lib/dates"
 import { errorMessage } from "@/lib/errors"
 import { LIMITS, tooLong } from "@/lib/limits"
 import { useFormat } from "@/lib/format"
+import { Amount } from "@/components/finance-parts"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
@@ -104,7 +105,7 @@ function BookingPage() {
   const checkIn = booking && accessToken && (
     <Button
       type="button"
-      className="h-14 w-full"
+      className="w-full"
       disabled={busy || !booking.ready_for_check_in}
       onClick={() => void run(() => checkInBooking(accessToken, booking.id), t`Guest checked in.`)}
     >
@@ -115,7 +116,7 @@ function BookingPage() {
   const checkOut = booking && accessToken && (
     <Button
       type="button"
-      className="h-14 w-full"
+      className="w-full"
       disabled={busy}
       onClick={() => void run(() => checkOutBooking(accessToken, booking.id), t`Guest checked out.`)}
     >
@@ -161,10 +162,7 @@ function BookingPage() {
                   {
                     label: <Trans>Total price</Trans>,
                     value: (
-                      <span className="whitespace-nowrap">
-                        <span className="font-mono tabular-nums">{number(booking.total_price, { maximumFractionDigits: 2 })}</span>{" "}
-                        <span className="text-xs">{booking.currency}</span>
-                      </span>
+                      <Amount value={booking.total_price} currency={booking.currency} bold={false} />
                     ),
                   },
                   ...(booking.notes ? [{ label: <Trans>Notes</Trans>, value: <span dir="auto">{booking.notes}</span> }] : []),
@@ -176,7 +174,12 @@ function BookingPage() {
             <Panel className="gap-3">
               {booking.status === "CONFIRMED" && (
                 <>
-                  {booking.ready_for_check_in ? (
+                  {booking.ready_for_check_in && booking.check_in_date < today ? (
+                    // Ready, but the arrival day has passed: the guest is late or did not come.
+                    <Notice tone="warn" title={<Trans>The guest was due on {day(booking.check_in_date)}.</Trans>}>
+                      <Trans>Check the guest in when they arrive, or cancel the booking if they are not coming.</Trans>
+                    </Notice>
+                  ) : booking.ready_for_check_in ? (
                     <Notice tone="good" icon={<Check />} title={<Trans>The place is ready for arrival.</Trans>}>
                       <Trans>No guest is staying now, and the arrival day has come.</Trans>
                     </Notice>
@@ -234,7 +237,7 @@ function BookingPage() {
         />
       )}
       <Dialog open={cancelling} onOpenChange={(open) => !open && !busy && setCancelling(false)}>
-        <DialogContent showCloseButton={false} className="box-border flex flex-col gap-3 rounded-[4px] bg-card p-6 ring-0 sm:max-w-[440px]">
+        <DialogContent showCloseButton={false} className="box-border flex flex-col gap-3 rounded-none border border-border bg-card p-6 shadow-lg ring-0 sm:max-w-[440px]">
           <DialogTitle className="m-0 text-xl leading-[1.4] font-bold">
             <Trans>Cancel this booking?</Trans>
           </DialogTitle>

@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react"
+import { useEffect, useRef, useState, type FormEvent } from "react"
 import { Trans } from "@lingui/react/macro"
 import { t } from "@lingui/core/macro"
 import { Check, CircleAlert } from "lucide-react"
@@ -12,24 +12,29 @@ import { roleLabel } from "@/lib/nav"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { Page } from "@/components/page"
-import { Field, FilterTabs, FormButtons, Panel, TwoColumns } from "@/components/panel"
+import { Field, FilterTabs, FormButtons, Panel } from "@/components/panel"
 import { StatusBadge } from "@/components/place-shared"
 import { EmptyState, LoadError, LoadingList } from "@/components/states"
 import { toast } from "@/components/toast"
 
 type Filter = "OPEN" | "RESOLVED"
 
-/** Support requests for the Admin: open and resolved, one request open with its reply. */
-export function AdminSupport() {
+/**
+ * Support requests for the Admin: the list first (open ones oldest first, so
+ * the longest wait is on top), then the chosen request with its reply. A
+ * draft reply is kept per request, so choosing another one loses nothing.
+ */
+export function AdminSupport({ chosen }: { chosen?: string }) {
   const { accessToken } = useAuth()
-  const { date } = useFormat()
+  const { date, relative } = useFormat()
   const [tickets, setTickets] = useState<SupportTicket[] | null>(null)
   const [people, setPeople] = useState<Record<string, User>>({})
   const [failed, setFailed] = useState(false)
   const [reload, setReload] = useState(0)
   const [filter, setFilter] = useState<Filter>("OPEN")
-  const [selected, setSelected] = useState<string | null>(null)
-  const [reply, setReply] = useState("")
+  const [selected, setSelected] = useState<string | null>(chosen ?? null)
+  const [drafts, setDrafts] = useState<Record<string, string>>({})
+  const detail = useRef<HTMLDivElement>(null)
   const [replyError, setReplyError] = useState("")
   const [error, setError] = useState("")
   const [busy, setBusy] = useState(false)
@@ -39,7 +44,13 @@ export function AdminSupport() {
     let alive = true
     setFailed(false)
     getSupportTicket(accessToken)
-      .then((list) => alive && setTickets(list.sort((a, b) => b.created_at.localeCompare(a.created_at))))
+      .then((list) => {
+        if (!alive) return
+        setTickets(list)
+        // A link to one request opens its tab.
+        const linked = list.find((ticket) => ticket.id === chosen)
+        if (linked) setFilter(linked.status)
+      })
       .catch(() => alive && setFailed(true))
     apiAllPages<User>("/users", accessToken)
       .then((list) => alive && setPeople(Object.fromEntries(list.map((u) => [u.id, u]))))
@@ -47,10 +58,16 @@ export function AdminSupport() {
     return () => {
       alive = false
     }
-  }, [accessToken, reload])
+  }, [accessToken, reload, chosen])
 
-  const shown = tickets?.filter((ticket) => ticket.status === filter) ?? []
+  // Open: oldest first, the longest wait on top. Resolved: the latest answers first.
+  const shown = (tickets ?? [])
+    .filter((ticket) => ticket.status === filter)
+    .sort((a, b) =>
+      filter === "OPEN" ? a.created_at.localeCompare(b.created_at) : (b.resolved_at ?? b.created_at).localeCompare(a.resolved_at ?? a.created_at),
+    )
   const current = shown.find((ticket) => ticket.id === selected) ?? shown[0] ?? null
+  const reply = current ? (drafts[current.id] ?? "") : ""
   const count = (key: Filter) => tickets?.filter((ticket) => ticket.status === key).length ?? 0
   const who = (ticket: SupportTicket) => {
     const person = people[ticket.user_id]
@@ -70,7 +87,7 @@ export function AdminSupport() {
     setError("")
     try {
       await resolveSupportTicket(accessToken, current.id, reply.trim())
-      setReply("")
+      setDrafts(({ [current.id]: _sent, ...rest }) => rest)
       setSelected(null)
       toast(t`Request resolved and the reply sent.`)
       setReload((n) => n + 1)
@@ -114,8 +131,40 @@ export function AdminSupport() {
             text={filter === "OPEN" ? <Trans>New requests from managers and workers appear here.</Trans> : undefined}
           />
         ) : (
-          <TwoColumns
-            main={
+          // The list first (the start side on the desktop, on top on the phone), then the request.
+          <div className="grid min-w-0 items-start gap-5 desk:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
+            <div className="flex flex-col gap-3">
+                {shown.map((ticket) => {
+                  const on = ticket.id === current.id
+                  return (
+                    <button
+                      key={ticket.id}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => {
+                        setSelected(ticket.id)
+                        setReplyError("")
+                        // On the phone the request sits under the list: bring it into view.
+                        requestAnimationFrame(() => detail.current?.scrollIntoView({ block: "start", behavior: "smooth" }))
+                      }}
+                      className={`am-lift box-border flex min-w-0 cursor-pointer flex-col gap-1 border bg-card p-3.5 text-start shadow-sm ${on ? "border-primary bg-primary/5 ring-1 ring-primary ring-inset" : "border-border"}`}
+                    >
+                      <span className="flex items-start justify-between gap-3">
+                        <span dir="auto" className="min-w-0 font-semibold [overflow-wrap:anywhere]">
+                          {ticket.subject}
+                        </span>
+                        <StatusBadge status={ticket.status} />
+                      </span>
+                      <span className="text-[13px] text-muted-foreground">
+                        {[who(ticket), ticket.status === "OPEN" ? t`sent ${relative(ticket.created_at)}` : date(ticket.created_at, { day: "numeric", month: "long" })]
+                          .filter(Boolean)
+                          .join(t`, `)}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            <div ref={detail} className="min-w-0 scroll-mt-20">
               <Panel labelledBy="request-title" className="gap-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 flex-col leading-[1.5]">
@@ -141,7 +190,11 @@ export function AdminSupport() {
                 ) : (
                   <form onSubmit={resolve} noValidate className="flex flex-col gap-3">
                     <Field id="reply" required label={<Trans>Reply</Trans>} error={replyError}>
-                      <Textarea id="reply" rows={4} dir="auto" maxLength={LIMITS.message} value={reply} aria-invalid={replyError ? true : undefined} onChange={(e) => setReply(e.target.value)} />
+                      <Textarea id="reply" rows={4} dir="auto" maxLength={LIMITS.message} value={reply} aria-invalid={replyError ? true : undefined} onChange={(e) => {
+                          const text = e.target.value
+                          setDrafts((all) => ({ ...all, [current.id]: text }))
+                          if (replyError) setReplyError("")
+                        }} />
                     </Field>
                     {error && (
                       <p role="alert" className="m-0 flex items-center gap-1.5 text-[13px] text-destructive">
@@ -149,6 +202,9 @@ export function AdminSupport() {
                         {error}
                       </p>
                     )}
+                    <span className="text-[13px] text-muted-foreground">
+                      <Trans>Sending the reply also closes the request.</Trans>
+                    </span>
                     <FormButtons>
                       <Button type="submit" disabled={busy}>
                         <Check aria-hidden="true" />
@@ -158,38 +214,8 @@ export function AdminSupport() {
                   </form>
                 )}
               </Panel>
-            }
-            side={
-              <div className="flex flex-col gap-3">
-                {shown.map((ticket) => {
-                  const on = ticket.id === current.id
-                  return (
-                    <button
-                      key={ticket.id}
-                      type="button"
-                      aria-pressed={on}
-                      onClick={() => {
-                        setSelected(ticket.id)
-                        setReply("")
-                        setReplyError("")
-                      }}
-                      className={`am-lift box-border flex min-w-0 cursor-pointer flex-col gap-1 border bg-card p-3.5 text-start shadow-sm ${on ? "border-primary outline-1 outline-primary" : "border-border"}`}
-                    >
-                      <span className="flex items-start justify-between gap-3">
-                        <span dir="auto" className="min-w-0 font-semibold [overflow-wrap:anywhere]">
-                          {ticket.subject}
-                        </span>
-                        <StatusBadge status={ticket.status} />
-                      </span>
-                      <span className="text-[13px] text-muted-foreground">
-                        {[who(ticket), date(ticket.created_at, { day: "numeric", month: "long" })].filter(Boolean).join(t`, `)}
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
-            }
-          />
+            </div>
+          </div>
         )}
       </Panel>
     </Page>

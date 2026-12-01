@@ -5,7 +5,7 @@ const targets = (items: { to: string }[]) => items.map((item) => item.to)
 
 describe("navigation per role", () => {
   it("gives each role the design's top bar links", () => {
-    expect(targets(desktopNav("MANAGER"))).toEqual(["/home", "/places", "/tickets", "/bookings", "/expenses", "/workers"])
+    expect(targets(desktopNav("MANAGER"))).toEqual(["/home", "/places", "/tickets", "/bookings", "/reports", "/workers"])
     expect(targets(desktopNav("WORKER"))).toEqual(["/home", "/places", "/tickets", "/bookings"])
     expect(targets(desktopNav("ADMIN"))).toEqual(["/admin", "/support", "/announcements", "/content"])
   })

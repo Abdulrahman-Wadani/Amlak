@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 import { Trans } from "@lingui/react/macro"
 import { plural, t } from "@lingui/core/macro"
-import { Camera } from "lucide-react"
+import { Camera, Plus } from "lucide-react"
 import type { Place, Ticket, TicketStatus } from "@amlak/shared"
 import { storedUser, useAuth } from "@/lib/auth"
 import { getPlaces, listAllTickets, listTickets } from "@/lib/api"
@@ -13,6 +13,7 @@ import { CompletePopup } from "@/components/complete-form"
 import { FilterTabs, ListFooter, ListToolbar, Panel, ToolbarSelect } from "@/components/panel"
 import { EmptyState, LoadError, LoadingList } from "@/components/states"
 import { TaskCard, TicketCard, useTicketNames } from "@/components/ticket-parts"
+import { PhoneReportBar } from "@/components/home-parts"
 
 export const Route = createFileRoute("/_authenticated/tickets")({
   // Admins cannot list tickets (GET /tickets is for Managers and Workers).
@@ -53,6 +54,7 @@ function ManagerTickets() {
   const [places, setPlaces] = useState<Place[]>([])
   const [failed, setFailed] = useState(false)
   const [reload, setReload] = useState(0)
+  const [adding, setAdding] = useState(false)
   const names = useTicketNames(accessToken, tickets?.map((ticket) => ticket.place_id) ?? [])
 
   useEffect(() => {
@@ -114,7 +116,31 @@ function ManagerTickets() {
         })
 
   return (
-    <Page title={<Trans>Maintenance tickets</Trans>} phoneTitle={<Trans>Maintenance</Trans>} description={summary}>
+    <Page
+      title={<Trans>Maintenance tickets</Trans>}
+      phoneTitle={<Trans>Maintenance</Trans>}
+      description={summary}
+      // On the phone, Add sits in the top bar as on Places, Bookings and the other lists.
+      phoneActions={false}
+      phoneEnd={{ label: t`Add ticket`, icon: "plus", onClick: () => setAdding(true) }}
+      actions={
+        <Button type="button" onClick={() => setAdding(true)}>
+          <Plus aria-hidden="true" />
+          <Trans>Add ticket</Trans>
+        </Button>
+      }
+    >
+      {/* Starts on the place chosen in the filter, if any. */}
+      {adding && (
+        <ReportPopup
+          placeId={placeId || undefined}
+          onClose={() => setAdding(false)}
+          onSaved={() => {
+            setAdding(false)
+            setReload((n) => n + 1)
+          }}
+        />
+      )}
       {/* One card holds the page's list, its filters and its pages. */}
       <Panel className="gap-5">
         <ListToolbar
@@ -159,7 +185,16 @@ function ManagerTickets() {
               text={<Trans>When a worker reports damage, the ticket will appear here.</Trans>}
             />
           ) : (
-            <EmptyState title={<Trans>No tickets here</Trans>} text={<Trans>Tickets with this status will appear here.</Trans>} />
+            <EmptyState
+              title={<Trans>No tickets here</Trans>}
+              text={
+                filter === "ALL" ? (
+                  <Trans>Add a ticket, or wait for a worker to report damage.</Trans>
+                ) : (
+                  <Trans>Tickets with this status will appear here.</Trans>
+                )
+              }
+            />
           )
         ) : (
           <div className={GRID}>
@@ -296,10 +331,8 @@ function MyTasks() {
           </div>
         )}
 
-        <p className="m-0 text-[13px] text-muted-foreground">
-          <Trans>“My reports” shows the reports you sent and their status, with photos and no costs.</Trans>
-        </p>
       </Panel>
+      <PhoneReportBar onClick={() => setReporting(true)} />
     </Page>
   )
 }

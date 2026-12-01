@@ -3,9 +3,9 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 // Buttons from the design system (Main): 44px tall, square, a hard shadow,
-// 15px semibold text. The focus outline comes from styles/motion.css.
+// 15px semibold text. The focus outline is set here: `outline-none` is a utility, so it would beat the base-layer rule in styles/motion.css.
 const buttonVariants = cva(
-  "group/button am-btn inline-flex shrink-0 items-center justify-center gap-2 rounded-none border text-[15px] leading-none font-semibold whitespace-nowrap select-none outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[18px]",
+  "group/button am-btn inline-flex shrink-0 items-center justify-center gap-2 rounded-none border text-[15px] leading-none font-semibold whitespace-nowrap select-none outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[18px]",
   {
     variants: {
       variant: {

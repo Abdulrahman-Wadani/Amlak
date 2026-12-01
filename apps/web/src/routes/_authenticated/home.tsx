@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react"
 import { Link, createFileRoute, redirect } from "@tanstack/react-router"
-import { Building2, CalendarDays, Camera, ChevronLeft, Plus, Wallet, Wrench } from "lucide-react"
+import { Building2, CalendarDays, Camera, Plus, TrendingUp, Wallet, Wrench } from "lucide-react"
 import { Trans } from "@lingui/react/macro"
 import { plural, t } from "@lingui/core/macro"
-import type { Place, Ticket } from "@amlak/shared"
+import type { CurrencyTotals, Place, Ticket } from "@amlak/shared"
 import { storedUser, useAuth } from "@/lib/auth"
 import {
   countPlaceWorkers,
   getDashboard,
+  getFinancialReport,
   getPlaces,
   listAllBookingsForPlace,
   listTickets,
@@ -16,13 +17,14 @@ import {
 } from "@/lib/api"
 import { groupBookings } from "@/lib/bookings"
 import { addDays, todayIn } from "@/lib/dates"
-import { useFormat } from "@/lib/format"
+import { moneyDigits, useFormat } from "@/lib/format"
 import { placeCounts } from "@/lib/places"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { BookingStatusChip, OverdueChip, StatusBadge, TicketStatusChip, TypeLabel } from "@/components/place-shared"
-import { DetailRow, DetailsLink, PlaceStatusText, PriorityText, StatCard } from "@/components/home-parts"
+import { TypeLabel } from "@/components/place-shared"
+import { CardLink, PhoneReportBar, PlaceStatusText, StatCard } from "@/components/home-parts"
 import { Page } from "@/components/page"
+import { Amount } from "@/components/finance-parts"
 import { AddBookingPopup } from "@/components/booking-form"
 import { ReportPopup } from "@/components/report-form"
 import { Panel, PanelTitle } from "@/components/panel"
@@ -118,6 +120,29 @@ function useHomeData() {
   return { places, dashboard, placesError, dashboardError, refresh: () => setVersion((n) => n + 1) }
 }
 
+/**
+ * This month so far (income, expenses, profit) in the first place's currency,
+ * for the home card that leads to the reports. Null while it loads.
+ */
+function useMonthMoney(places: Place[] | null) {
+  const { accessToken } = useAuth()
+  const [totals, setTotals] = useState<CurrencyTotals | null>(null)
+  useEffect(() => {
+    if (!accessToken || !places) return
+    let alive = true
+    const currency = places[0]?.currency ?? "SAR"
+    const day = todayIn(places[0]?.timezone ?? "Asia/Riyadh")
+    const empty = { currency, total_income: 0, total_expenses: 0, profit: 0 }
+    getFinancialReport(accessToken, { from: `${day.slice(0, 8)}01`, to: day })
+      .then((report) => alive && setTotals(report.totals_by_currency.find((row) => row.currency === currency) ?? empty))
+      .catch(() => alive && setTotals(empty))
+    return () => {
+      alive = false
+    }
+  }, [accessToken, places])
+  return totals
+}
+
 function sum(rows: DashboardPlace[], pick: (row: DashboardPlace) => number | undefined) {
   return rows.reduce((total, row) => total + (pick(row) ?? 0), 0)
 }
@@ -137,7 +162,7 @@ function ManagerHome() {
   const [now] = useState(() => new Date())
   const { places, dashboard, placesError, dashboardError, refresh } = useHomeData()
   const [adding, setAdding] = useState(false)
-  const today = useTodayBookings(places, dashboard)
+  const money = useMonthMoney(places)
 
   // Tickets waiting for review: the first three, the total and the oldest.
   const [pending, setPending] = useState<{ items: Ticket[]; total: number; oldest: Ticket | null } | null>(null)
@@ -177,13 +202,14 @@ function ManagerHome() {
   const pendingCount = pending?.total ?? sum(rows, (r) => r.open_tickets?.PENDING_REVIEW)
   const checkIns = sum(rows, (r) => r.today?.check_ins)
   const checkOuts = sum(rows, (r) => r.today?.check_outs)
-  const budgets = rows.filter((r) => r.maintenance_budget && r.maintenance_budget.budget > 0)
-  const currency = budgets[0]?.maintenance_budget?.currency ?? places?.[0]?.currency ?? "SAR"
+  const withBudget = rows.filter((r) => r.maintenance_budget && r.maintenance_budget.budget > 0)
+  const currency = withBudget[0]?.maintenance_budget?.currency ?? places?.[0]?.currency ?? "SAR"
+  // Only budgets in that currency are added up: riyals and dollars never go in one total.
+  const budgets = withBudget.filter((r) => r.maintenance_budget?.currency === currency)
   const budgetTotal = sum(budgets, (r) => r.maintenance_budget?.budget)
   const budgetSpent = sum(budgets, (r) => r.maintenance_budget?.spent)
   const percent = budgetTotal > 0 ? Math.round((budgetSpent / budgetTotal) * 100) : null
   const counts = useMemo(() => placeCounts(rows), [rows])
-  const placeNames = useMemo(() => new Map((places ?? []).map((p) => [p.id, p.place_name])), [places])
   const loading = dashboard === null && !dashboardError
   const number = (n: number) => (loading ? <Skeleton className="h-10 w-16" /> : dashboardError ? "—" : f.number(n))
 
@@ -238,15 +264,17 @@ function ManagerHome() {
       {/* The figures, then the places in one card. */}
       <div className="flex min-w-0 flex-col gap-4 desk:gap-6">
         <div className="min-w-0">
-          <div className="grid items-start gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))]">
+          {/* Nothing opens in place, so the cards stretch to one even row. */}
+          <div className="grid items-stretch gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))]">
             <StatCard
               compactOnPhone
               icon={<Wrench strokeWidth={1.8} />}
               iconTone="warn"
               title={<Trans>Tickets waiting for your review</Trans>}
               value={number(pendingCount)}
+              // No note until the figures arrive: "nothing" before they load would be untrue.
               note={
-                oldestDays === null ? (
+                pending === null ? null : oldestDays === null ? (
                   <Trans>Nothing to review.</Trans>
                 ) : oldestDays === 0 ? (
                   <Trans>The oldest arrived today</Trans>
@@ -254,26 +282,7 @@ function ManagerHome() {
                   plural(oldestDays, { one: "The oldest is # day old", other: "The oldest is # days old" })
                 )
               }
-              details={
-                pending && pending.items.length > 0 ? (
-                  <>
-                    {pending.items.map((ticket) => (
-                      <DetailRow
-                        key={ticket.id}
-                        title={<span dir="auto" className="line-clamp-1">{ticket.description}</span>}
-                        sub={placeNames.get(ticket.place_id)}
-                        end={<PriorityText priority={ticket.priority} />}
-                      />
-                    ))}
-                    <Link to="/tickets" className="no-underline">
-                      <DetailsLink>
-                        <Trans>Review tickets</Trans>
-                        <ChevronLeft aria-hidden="true" className="size-4 ltr:rotate-180" />
-                      </DetailsLink>
-                    </Link>
-                  </>
-                ) : undefined
-              }
+              link={<CardLink to="/tickets"><Trans>Review tickets</Trans></CardLink>}
             />
             <StatCard
               compactOnPhone
@@ -281,8 +290,8 @@ function ManagerHome() {
               iconTone="info"
               title={<Trans>Bookings today</Trans>}
               value={number(checkIns + checkOuts)}
-              note={arrivalsNote(checkIns, checkOuts)}
-              details={checkIns + checkOuts > 0 ? <TodayDetails rows={today} /> : undefined}
+              note={loading ? null : arrivalsNote(checkIns, checkOuts)}
+              link={<CardLink to="/bookings"><Trans>Booking calendar</Trans></CardLink>}
             />
             <StatCard
               compactOnPhone
@@ -291,43 +300,33 @@ function ManagerHome() {
               title={<Trans>Maintenance spending in {month}</Trans>}
               value={loading ? <Skeleton className="h-10 w-20" /> : percent === null ? "—" : `${f.number(percent)}%`}
               note={
-                percent === null ? (
+                loading ? null : percent === null ? (
                   <Trans>No monthly budget is set.</Trans>
                 ) : (
                   <Trans>
-                    {f.number(budgetSpent)} of {f.money(budgetTotal, currency, { maximumFractionDigits: 0 })}
+                    {f.number(budgetSpent, moneyDigits(budgetSpent))} of {f.amount(budgetTotal, currency)}
                   </Trans>
                 )
               }
               bar={percent}
-              details={
-                budgets.length > 0 ? (
-                  <>
-                    {budgets.map((row) => (
-                      <DetailRow
-                        key={row.place_id}
-                        title={row.place_name}
-                        sub={
-                          <Trans>
-                            of a{" "}
-                            {f.money(row.maintenance_budget?.budget ?? 0, row.maintenance_budget?.currency ?? currency, {
-                              maximumFractionDigits: 0,
-                            })}{" "}
-                            budget
-                          </Trans>
-                        }
-                        end={
-                          <span className="font-mono font-semibold tabular-nums">
-                            {f.money(row.maintenance_budget?.spent ?? 0, row.maintenance_budget?.currency ?? currency, {
-                              maximumFractionDigits: 0,
-                            })}
-                          </span>
-                        }
-                      />
-                    ))}
-                  </>
-                ) : undefined
+              link={<CardLink to="/expenses"><Trans>Expenses</Trans></CardLink>}
+            />
+            {/* Compact on the phone like the cards above, with the amount on its own line. */}
+            <StatCard
+              compactOnPhone
+              wideValue
+              icon={<TrendingUp strokeWidth={1.8} />}
+              iconTone="info"
+              title={<Trans>Profit in {month}</Trans>}
+              value={money === null ? <Skeleton className="h-10 w-24" /> : <Amount value={money.profit} currency={money.currency} />}
+              note={
+                money === null ? null : (
+                  <Trans>
+                    Income {f.amount(money.total_income, money.currency)}, expenses {f.amount(money.total_expenses, money.currency)}
+                  </Trans>
+                )
               }
+              link={<CardLink to="/reports"><Trans>Financial reports</Trans></CardLink>}
             />
           </div>
         </div>
@@ -350,7 +349,7 @@ function ManagerHome() {
           ) : places.length === 0 ? (
             <div className="flex flex-col items-start gap-3 border border-dashed border-border p-[18px]">
               <span className="text-muted-foreground">
-                <Trans>Add your first property to see it here.</Trans>
+                <Trans>Add your first place to see it here.</Trans>
               </span>
               <Link to="/place/new" className={cn(buttonVariants(), "no-underline")}>
                 <Trans>Add place</Trans>
@@ -411,30 +410,6 @@ function PlaceStat({ label, value }: { label: ReactNode; value: ReactNode }) {
   )
 }
 
-function TodayDetails({ rows }: { rows: { checkIns: TodayRow[]; checkOuts: TodayRow[] } | null }) {
-  if (!rows) return <Skeleton className="my-2 h-10" />
-  return (
-    <>
-      {rows.checkIns.map(({ booking, place }) => (
-        <DetailRow
-          key={`in-${booking.id}`}
-          title={<Trans>Check-in: {booking.guest_name}</Trans>}
-          sub={place.place_name}
-          end={<BookingStatusChip status={booking.status} />}
-        />
-      ))}
-      {rows.checkOuts.map(({ booking, place }) => (
-        <DetailRow
-          key={`out-${booking.id}`}
-          title={<Trans>Check-out: {booking.guest_name}</Trans>}
-          sub={place.place_name}
-          end={<BookingStatusChip status={booking.status} />}
-        />
-      ))}
-    </>
-  )
-}
-
 // ─── Worker ─────────────────────────────────────────────────────────────────
 
 function WorkerHome() {
@@ -477,8 +452,9 @@ function WorkerHome() {
       phoneTitle={<Trans>Home</Trans>}
       phoneSubtitle={f.date(now, { weekday: "long", day: "numeric", month: "long" })}
       phoneStart="logo"
+      phoneActions={false}
       actions={
-        <Button type="button" className="w-full desk:w-auto" onClick={() => setReporting(true)}>
+        <Button type="button" onClick={() => setReporting(true)}>
           <Camera aria-hidden="true" strokeWidth={1.8} />
           <Trans>Report damage</Trans>
         </Button>
@@ -495,82 +471,58 @@ function WorkerHome() {
           }}
         />
       )}
-      <div className="grid items-start gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]">
+      {/* The same cards as the manager's home: icon, compact on the phone, one even row. */}
+      <div className="grid items-stretch gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]">
         <StatCard
+          compactOnPhone
+          icon={<Wrench strokeWidth={1.8} />}
+          iconTone="warn"
           title={<Trans>My open tasks</Trans>}
           value={loading(tasks, tasksError) ? <Skeleton className="h-10 w-16" /> : tasksError ? "—" : f.number(tasks?.total ?? 0)}
           note={
-            overdue === 0
-              ? <Trans>None of them is overdue</Trans>
-              : plural(overdue, { one: "One of them is overdue", other: "# of them are overdue" })
+            loading(tasks, tasksError) || tasksError
+              ? null
+              : (tasks?.total ?? 0) === 0
+                ? <Trans>No open tasks.</Trans>
+                : overdue === 0
+              ? <Trans>None of them is overdue.</Trans>
+              : plural(overdue, { one: "One of them is overdue.", other: "# of them are overdue." })
           }
-          details={
-            tasks && tasks.items.length > 0 ? (
-              <>
-                {tasks.items.slice(0, 3).map((ticket) => {
-                  const late = isOverdue(ticket)
-                  const place = placeById.get(ticket.place_id)?.place_name ?? ""
-                  const due = ticket.due_date ? f.date(ticket.due_date.slice(0, 10), { day: "numeric", month: "long" }) : null
-                  return (
-                    <DetailRow
-                      key={ticket.id}
-                      title={<span dir="auto" className="line-clamp-1">{ticket.description}</span>}
-                      sub={
-                        due === null
-                          ? place
-                          : late
-                            ? <Trans>{place}, was due {due}</Trans>
-                            : <Trans>{place}, due {due}</Trans>
-                      }
-                      end={late ? <OverdueChip /> : <TicketStatusChip status={ticket.status} />}
-                    />
-                  )
-                })}
-                <Link to="/tickets" className="no-underline">
-                  <DetailsLink>
-                    <Trans>Open my tasks</Trans>
-                    <ChevronLeft aria-hidden="true" className="size-4 ltr:rotate-180" />
-                  </DetailsLink>
-                </Link>
-              </>
-            ) : undefined
-          }
+          link={<CardLink to="/tickets"><Trans>Open my tasks</Trans></CardLink>}
         />
         <StatCard
+          compactOnPhone
+          icon={<CalendarDays strokeWidth={1.8} />}
+          iconTone="info"
           title={<Trans>Guests arriving today</Trans>}
           value={loading(dashboard, dashboardError) ? <Skeleton className="h-10 w-16" /> : dashboardError ? "—" : f.number(checkIns)}
+          // No note until the figures arrive (the names come a moment after the count).
           note={
-            today && today.checkIns.length > 0
-              ? [...new Set(today.checkIns.map((r) => r.place.place_name))].join(t`, `)
-              : <Trans>No guests arrive today.</Trans>
+            loading(dashboard, dashboardError) || dashboardError || (checkIns > 0 && today === null)
+              ? null
+              : today && today.checkIns.length > 0
+                ? [...new Set(today.checkIns.map((r) => r.place.place_name))].join(t`, `)
+                : <Trans>No guests arrive today.</Trans>
           }
-          details={today && today.checkIns.length > 0 ? <TodayDetails rows={{ checkIns: today.checkIns, checkOuts: [] }} /> : undefined}
+          link={<CardLink to="/bookings"><Trans>Booking calendar</Trans></CardLink>}
         />
         <StatCard
+          compactOnPhone
+          icon={<Building2 strokeWidth={1.8} />}
+          iconTone="good"
           title={<Trans>My places</Trans>}
           value={loading(places, placesError) ? <Skeleton className="h-10 w-16" /> : placesError ? "—" : f.number(places?.length ?? 0)}
           note={
-            places && places.length > 0
-              ? places.map((p) => p.place_name).join(t`, `)
-              : <Trans>You are not assigned to a place yet.</Trans>
+            loading(places, placesError) || placesError
+              ? null
+              : places && places.length > 0
+                ? places.map((p) => p.place_name).join(t`, `)
+                : <Trans>You are not assigned to a place yet.</Trans>
           }
-          details={
-            places && places.length > 0 ? (
-              <>
-                {places.map((place) => (
-                  <DetailRow key={place.id} title={place.place_name} sub={place.city} end={<StatusBadge status={place.status} />} />
-                ))}
-                <Link to="/places" className="no-underline">
-                  <DetailsLink>
-                    <Trans>Open my places</Trans>
-                    <ChevronLeft aria-hidden="true" className="size-4 ltr:rotate-180" />
-                  </DetailsLink>
-                </Link>
-              </>
-            ) : undefined
-          }
+          link={<CardLink to="/places"><Trans>Open my places</Trans></CardLink>}
         />
       </div>
+      <PhoneReportBar onClick={() => setReporting(true)} />
     </Page>
   )
 }

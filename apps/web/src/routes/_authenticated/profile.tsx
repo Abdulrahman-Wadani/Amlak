@@ -28,7 +28,8 @@ const local = (phone: string | null) => (phone ?? "").replace(/^\+966/, "")
 
 /** Account: personal information and photo, the interface language, and security (support, sign out). */
 function ProfilePage() {
-  const { accessToken } = useAuth()
+  const { accessToken, user } = useAuth()
+  const isAdmin = user?.role === "ADMIN"
   const { lang, setLang } = useLanguage()
   const [profile, setProfile] = useState<User | null>(null)
   const [failed, setFailed] = useState(false)
@@ -104,7 +105,7 @@ function ProfilePage() {
 
   if (failed) {
     return (
-      <Page title={<Trans>Account</Trans>} phoneStart="none">
+      <Page title={<Trans>Account</Trans>} phoneStart="none" bell={!isAdmin} phoneEnd={isAdmin ? "none" : undefined}>
         <LoadError title={<Trans>Could not load your account</Trans>} onRetry={() => setReload((n) => n + 1)} />
         <SecurityLinks />
       </Page>
@@ -115,7 +116,14 @@ function ProfilePage() {
   const initial = Array.from(profile?.fullname.trim() ?? "")[0] ?? ""
 
   return (
-    <Page title={<Trans>Account</Trans>} description={<Trans>Your details, language and account security.</Trans>} phoneStart="none">
+    // Admin pages have no bell (their news is the support count), so Account has none either.
+    <Page
+      title={<Trans>Account</Trans>}
+      description={<Trans>Your details, your language, help and signing out.</Trans>}
+      phoneStart="none"
+      bell={!isAdmin}
+      phoneEnd={isAdmin ? "none" : undefined}
+    >
       {profile === null ? (
         <LoadingList />
       ) : (
