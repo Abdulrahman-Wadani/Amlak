@@ -21,7 +21,7 @@ import { moneyDigits, useFormat } from "@/lib/format"
 import { placeCounts } from "@/lib/places"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { BookingStatusChip, OverdueChip, StatusBadge, TicketStatusChip, TypeLabel } from "@/components/place-shared"
+import { OverdueChip, StatusBadge, TicketStatusChip, TypeLabel } from "@/components/place-shared"
 import { DetailRow, DetailsLink, PlaceStatusText, PriorityText, StatCard } from "@/components/home-parts"
 import { Page } from "@/components/page"
 import { Amount } from "@/components/finance-parts"
@@ -459,6 +459,8 @@ function PlaceStat({ label, value }: { label: ReactNode; value: ReactNode }) {
   )
 }
 
+// No status chip: today's check-ins are all confirmed and check-outs all staying,
+// and the card is narrow on the desktop.
 function TodayDetails({ rows }: { rows: { checkIns: TodayRow[]; checkOuts: TodayRow[] } | null }) {
   if (!rows) return <Skeleton className="my-2 h-10" />
   return (
@@ -469,7 +471,6 @@ function TodayDetails({ rows }: { rows: { checkIns: TodayRow[]; checkOuts: Today
           bookingId={booking.id}
           title={<Trans>Check-in: {booking.guest_name}</Trans>}
           sub={place.place_name}
-          end={<BookingStatusChip status={booking.status} />}
         />
       ))}
       {rows.checkOuts.map(({ booking, place }) => (
@@ -478,7 +479,6 @@ function TodayDetails({ rows }: { rows: { checkIns: TodayRow[]; checkOuts: Today
           bookingId={booking.id}
           title={<Trans>Check-out: {booking.guest_name}</Trans>}
           sub={place.place_name}
-          end={<BookingStatusChip status={booking.status} />}
         />
       ))}
     </>

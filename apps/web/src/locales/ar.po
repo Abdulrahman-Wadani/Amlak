@@ -809,7 +809,7 @@ msgid "Check-in opens on {0}."
 msgstr "يُفتح تسجيل الدخول في {0}."
 
 #. placeholder {0}: booking.guest_name
-#: src/routes/_authenticated/home.tsx:470
+#: src/routes/_authenticated/home.tsx:472
 msgid "Check-in: {0}"
 msgstr "دخول: {0}"
 
@@ -823,7 +823,7 @@ msgid "Check-out date"
 msgstr "تاريخ المغادرة"
 
 #. placeholder {0}: booking.guest_name
-#: src/routes/_authenticated/home.tsx:479
+#: src/routes/_authenticated/home.tsx:480
 msgid "Check-out: {0}"
 msgstr "خروج: {0}"
 
