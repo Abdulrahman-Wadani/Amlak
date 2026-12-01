@@ -622,11 +622,14 @@ export function Segmented<K extends string>({
   options,
   value,
   onChange,
+  disabled = false,
 }: {
   label: string
   options: { key: K; label: ReactNode }[]
   value: K
   onChange: (key: K) => void
+  /** A real disabled state: no click and no keyboard. */
+  disabled?: boolean
 }) {
   return (
     <div role="group" aria-label={label} className="grid grid-cols-2 gap-2">
@@ -637,8 +640,9 @@ export function Segmented<K extends string>({
             key={option.key}
             type="button"
             aria-pressed={on}
+            disabled={disabled}
             onClick={() => onChange(option.key)}
-            className={`am-seg flex h-12 cursor-pointer items-center justify-center gap-1.5 border px-3 text-[15px] ${on ? "border-primary bg-primary/8 font-semibold text-primary-hover" : "border-border bg-card font-medium text-foreground"}`}
+            className={`am-seg flex h-12 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 items-center justify-center gap-1.5 border px-3 text-[15px] ${on ? "border-primary bg-primary/8 font-semibold text-primary-hover" : "border-border bg-card font-medium text-foreground"}`}
           >
             {on && <Check aria-hidden="true" className="size-4" strokeWidth={1.8} />}
             {option.label}

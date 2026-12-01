@@ -1,11 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react"
-import { createFileRoute, redirect, useParams } from "@tanstack/react-router"
+import { Link, createFileRoute, redirect, useParams } from "@tanstack/react-router"
 import { Trans } from "@lingui/react/macro"
 import { t } from "@lingui/core/macro"
 import { CircleAlert, Lock, RotateCw } from "lucide-react"
 import type { User } from "@amlak/shared"
 import { storedUser, useAuth } from "@/lib/auth"
-import { apiRequest } from "@/lib/api"
+import { apiAllPages, apiRequest } from "@/lib/api"
 import { errorMessage } from "@/lib/errors"
 import { LIMITS, tooLong } from "@/lib/limits"
 import { LANGUAGE_NAMES } from "@/lib/i18n"
@@ -45,6 +45,10 @@ function AdminUser() {
   const [error, setError] = useState("")
   const [busy, setBusy] = useState(false)
   const [confirming, setConfirming] = useState(false)
+  // Who the account works with: a worker's manager, or a manager's workers.
+  // (Places are not shown: the admin does not see places.)
+  const [manager, setManager] = useState<User | null>(null)
+  const [workerCount, setWorkerCount] = useState<number | null>(null)
 
   useEffect(() => {
     if (!accessToken) return
@@ -56,6 +60,24 @@ function AdminUser() {
       })
       .catch(() => setFailed(true))
   }, [accessToken, admin_id])
+
+  useEffect(() => {
+    if (!accessToken || !user) return
+    let alive = true
+    if (user.role === "WORKER" && user.manager_id) {
+      apiRequest<User>(`/users/${user.manager_id}`, accessToken)
+        .then((found) => alive && setManager(found))
+        .catch(() => {})
+    }
+    if (user.role === "MANAGER") {
+      apiAllPages<User>("/users?role=WORKER", accessToken)
+        .then((list) => alive && setWorkerCount(list.filter((w) => w.manager_id === user.id).length))
+        .catch(() => {})
+    }
+    return () => {
+      alive = false
+    }
+  }, [accessToken, user])
 
   async function run(input: Parameters<typeof updateUser>[2], done: string) {
     if (!accessToken || !user) return false
@@ -147,6 +169,21 @@ function AdminUser() {
                     { label: <Trans>Status</Trans>, value: <UserStatusChip status={user.status} /> },
                     { label: <Trans>Signed up</Trans>, value: date(user.created_at, { day: "numeric", month: "long", year: "numeric" }) },
                     { label: <Trans>Language</Trans>, value: LANGUAGE_NAMES[user.preferred_language] },
+                    ...(user.role === "WORKER"
+                      ? [
+                          {
+                            label: <Trans>Works for</Trans>,
+                            value: manager ? (
+                              <Link to="/admin/$admin_id" params={{ admin_id: manager.id }}>
+                                <bdi>{manager.fullname}</bdi>
+                              </Link>
+                            ) : (
+                              "—"
+                            ),
+                          },
+                        ]
+                      : []),
+                    ...(user.role === "MANAGER" ? [{ label: <Trans>Workers</Trans>, value: workerCount === null ? "—" : String(workerCount) }] : []),
                   ]}
                 />
               </Panel>

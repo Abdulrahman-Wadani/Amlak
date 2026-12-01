@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react"
 
-import { i18n, type Messages } from "@lingui/core"
+import { i18n, setupI18n, type I18n, type Messages } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { I18nProvider } from "@lingui/react"
 import type { Language } from "@amlak/shared"
@@ -31,6 +31,14 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
 const catalogs: Record<Language, Messages> = {
   en: enMessages,
   ar: arMessages,
+}
+
+/**
+ * A separate translator for one language, for a part of the page written in a
+ * language other than the interface's (a public page in Arabic or English).
+ */
+export function i18nFor(lang: Language): I18n {
+  return setupI18n({ locale: lang, messages: { [lang]: catalogs[lang] } })
 }
 
 function activate(lang: Language) {
