@@ -132,7 +132,7 @@ export function ContentForm({ token, page }: { token: string; page?: WebContent 
                 </span>
               )}
             </div>
-            <Field id="c-title" required label={<Trans context="page heading">Title</Trans>} error={errors.title}>
+            <Field id="c-title" required label={<Trans>Title</Trans>} error={errors.title}>
               <Input id="c-title" maxLength={LIMITS.title} dir={language === "ar" ? "rtl" : "ltr"} value={title} aria-invalid={errors.title ? true : undefined} onChange={(e) => setTitle(e.target.value)} />
             </Field>
             <Field

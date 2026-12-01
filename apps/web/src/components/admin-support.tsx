@@ -58,7 +58,7 @@ export function AdminSupport({ chosen }: { chosen?: string }) {
     return () => {
       alive = false
     }
-  }, [accessToken, reload])
+  }, [accessToken, reload, chosen])
 
   // Open: oldest first, the longest wait on top. Resolved: the latest answers first.
   const shown = (tickets ?? [])

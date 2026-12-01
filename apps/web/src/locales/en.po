@@ -8,16 +8,16 @@ msgstr ""
 "Language: en\n"
 
 #: src/routes/_authenticated/home.tsx:243
-#: src/routes/_authenticated/notifications.tsx:147
 msgid " · "
 msgstr " · "
 
-#: src/components/admin-support.tsx:126
-#: src/components/admin-support.tsx:185
+#: src/components/admin-support.tsx:161
+#: src/components/admin-support.tsx:175
 #: src/lib/errors.ts:181
-#: src/routes/_authenticated/home.tsx:427
-#: src/routes/_authenticated/home.tsx:600
-#: src/routes/_authenticated/home.tsx:610
+#: src/routes/_authenticated/announcements.tsx:223
+#: src/routes/_authenticated/home.tsx:429
+#: src/routes/_authenticated/home.tsx:602
+#: src/routes/_authenticated/home.tsx:612
 msgid ", "
 msgstr ", "
 
@@ -34,21 +34,23 @@ msgstr ", done"
 msgid ", not yet"
 msgstr ", not yet"
 
-#: src/routes/_authenticated/notifications.tsx:149
-msgid ": "
-msgstr ": "
-
-#: src/routes/_authenticated/tickets.tsx:331
-msgid "“My reports” shows the reports you sent and their status, with photos and no costs."
-msgstr "“My reports” shows the reports you sent and their status, with photos and no costs."
-
-#: src/components/panel.tsx:502
+#: src/components/panel.tsx:499
 msgid "(optional)"
 msgstr "(optional)"
 
-#: src/components/panel.tsx:494
+#: src/components/panel.tsx:491
 msgid "(required)"
 msgstr "(required)"
+
+#. placeholder {0}: recipients.length
+#: src/routes/_authenticated/announcements.tsx:169
+msgid "{0, plural, =0 {No active users.} one {One active user.} other {# active users.}}"
+msgstr "{0, plural, =0 {No active users.} one {One active user.} other {# active users.}}"
+
+#. placeholder {0}: recipients.length
+#: src/routes/_authenticated/announcements.tsx:260
+msgid "{0, plural, =0 {Send to no one?} one {Send to one user?} other {Send to # users?}}"
+msgstr "{0, plural, =0 {Send to no one?} one {Send to one user?} other {Send to # users?}}"
 
 #. placeholder {0}: places.length
 #: src/routes/_authenticated/places.tsx:135
@@ -67,13 +69,13 @@ msgstr "{0} (you)"
 
 #. placeholder {0}: asset.name
 #. placeholder {1}: place?.place_name ?? ""
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:223
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:225
 msgid "{0} at {1}"
 msgstr "{0} at {1}"
 
 #. placeholder {0}: f.number(budgetSpent, moneyDigits(budgetSpent))
 #. placeholder {1}: f.amount(budgetTotal, currency)
-#: src/routes/_authenticated/home.tsx:325
+#: src/routes/_authenticated/home.tsx:327
 msgid "{0} of {1}"
 msgstr "{0} of {1}"
 
@@ -81,13 +83,12 @@ msgstr "{0} of {1}"
 #. placeholder {0}: names[expense.place_id] ?? ""
 #. placeholder {0}: person.fullname
 #. placeholder {1}: date(expense.expense_date, { day: "numeric", month: "long" })
-#. placeholder {1}: relative(ticket.created_at)
 #. placeholder {1}: roleLabel(person.role)
-#: src/components/admin-support.tsx:57
-#: src/components/booking-parts.tsx:159
+#. placeholder {1}: stay(booking)
+#: src/components/admin-support.tsx:74
+#: src/components/booking-parts.tsx:161
 #: src/components/repair-day.tsx:56
 #: src/routes/_authenticated/expenses.tsx:206
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:236
 msgid "{0}, {1}"
 msgstr "{0}, {1}"
 
@@ -117,7 +118,7 @@ msgstr "{checkIns, plural, =0 {No guests arrive today} one {One guest arrives to
 msgid "{checkOuts, plural, =0 {no check-outs} one {one check-out} other {# check-outs}}"
 msgstr "{checkOuts, plural, =0 {no check-outs} one {one check-out} other {# check-outs}}"
 
-#: src/routes/_authenticated/announcements.tsx:65
+#: src/routes/_authenticated/announcements.tsx:119
 msgid "{count, plural, =0 {Sent to no one: no active users.} one {Sent to one user.} other {Sent to # users.}}"
 msgstr "{count, plural, =0 {Sent to no one: no active users.} one {Sent to one user.} other {Sent to # users.}}"
 
@@ -136,6 +137,10 @@ msgstr "{count, plural, one {Every week} other {Every # weeks}}"
 #: src/components/asset-schedules.tsx:35
 msgid "{count, plural, one {Every year} other {Every # years}}"
 msgstr "{count, plural, one {Every year} other {Every # years}}"
+
+#: src/components/app-shell.tsx:56
+msgid "{count} open"
+msgstr "{count} open"
 
 #: src/routes/_authenticated/tickets.tsx:213
 msgid "{from} to {to} of {all} tickets"
@@ -161,7 +166,7 @@ msgstr "{ins} and {outs}"
 msgid "{month} maintenance budget"
 msgstr "{month} maintenance budget"
 
-#: src/routes/_authenticated/expenses.tsx:136
+#: src/routes/_authenticated/expenses.tsx:135
 msgid "{monthName} total"
 msgstr "{monthName} total"
 
@@ -173,11 +178,11 @@ msgstr "{nights, plural, one {one night} other {# nights}}"
 msgid "{oldestDays, plural, one {The oldest is # day old} other {The oldest is # days old}}"
 msgstr "{oldestDays, plural, one {The oldest is # day old} other {The oldest is # days old}}"
 
-#: src/components/admin-support.tsx:88
+#: src/components/admin-support.tsx:105
 msgid "{openCount} open."
 msgstr "{openCount} open."
 
-#: src/routes/_authenticated/home.tsx:561
+#: src/routes/_authenticated/home.tsx:563
 msgid "{overdue, plural, one {One of them is overdue} other {# of them are overdue}}"
 msgstr "{overdue, plural, one {One of them is overdue} other {# of them are overdue}}"
 
@@ -197,11 +202,11 @@ msgstr "{photos, plural, one {created the ticket and attached one photo.} other 
 msgid "{place}, {when}"
 msgstr "{place}, {when}"
 
-#: src/routes/_authenticated/home.tsx:579
+#: src/routes/_authenticated/home.tsx:581
 msgid "{place}, due {due}"
 msgstr "{place}, due {due}"
 
-#: src/routes/_authenticated/home.tsx:578
+#: src/routes/_authenticated/home.tsx:580
 msgid "{place}, was due {due}"
 msgstr "{place}, was due {due}"
 
@@ -209,16 +214,20 @@ msgstr "{place}, was due {due}"
 msgid "{range}, {count}"
 msgstr "{range}, {count}"
 
+#: src/routes/_authenticated/notifications.tsx:146
+msgid "{unreadCount, plural, one {One unread notification.} other {# unread notifications.}}"
+msgstr "{unreadCount, plural, one {One unread notification.} other {# unread notifications.}}"
+
 #. placeholder {0}: staying.guest_name
 #: src/components/repair-day.tsx:45
 msgid "<0>{0}</0> stays until {leaves}. Choose a day from {leaves} on."
 msgstr "<0>{0}</0> stays until {leaves}. Choose a day from {leaves} on."
 
-#: src/routes/_authenticated/reports.tsx:132
+#: src/routes/_authenticated/reports.tsx:133
 msgid "3 months"
 msgstr "3 months"
 
-#: src/routes/_authenticated/reports.tsx:133
+#: src/routes/_authenticated/reports.tsx:134
 msgid "6 months"
 msgstr "6 months"
 
@@ -229,9 +238,9 @@ msgstr "8 characters or more"
 #. Brand glyph: negative-space letter inside the white tile; Arabic uses the letter أ
 #. Brand glyph: negative-space letter inside the white tile; Arabic uses the letter أ
 #. Brand glyph: negative-space letter inside the white tile; Arabic uses the letter أ
-#: src/components/app-shell.tsx:60
+#: src/components/app-shell.tsx:92
 #: src/components/auth-layout.tsx:81
-#: src/routes/p/$lang/$slug.tsx:59
+#: src/routes/p/$lang/$slug.tsx:76
 msgid "A"
 msgstr "A"
 
@@ -256,13 +265,13 @@ msgid "A symbol such as ! or @"
 msgstr "A symbol such as ! or @"
 
 #: src/lib/nav.tsx:179
-#: src/routes/_authenticated/admin/$admin_id.tsx:142
+#: src/routes/_authenticated/admin/$admin_id.tsx:164
 #: src/routes/_authenticated/profile.tsx:107
 #: src/routes/_authenticated/profile.tsx:118
 msgid "Account"
 msgstr "Account"
 
-#: src/routes/_authenticated/admin/$admin_id.tsx:199
+#: src/routes/_authenticated/admin/$admin_id.tsx:236
 msgid "Account deactivated."
 msgstr "Account deactivated."
 
@@ -271,7 +280,7 @@ msgstr "Account deactivated."
 msgid "Account language"
 msgstr "Account language"
 
-#: src/routes/_authenticated/admin/$admin_id.tsx:171
+#: src/routes/_authenticated/admin/$admin_id.tsx:208
 msgid "Account reactivated."
 msgstr "Account reactivated."
 
@@ -279,7 +288,7 @@ msgstr "Account reactivated."
 msgid "Account status"
 msgstr "Account status"
 
-#: src/components/app-shell.tsx:106
+#: src/components/app-shell.tsx:140
 msgid "Account, {name}, {roleName}"
 msgstr "Account, {name}, {roleName}"
 
@@ -295,7 +304,7 @@ msgstr "Activate account"
 msgid "Activating…"
 msgstr "Activating…"
 
-#: src/components/home-parts.tsx:159
+#: src/components/home-parts.tsx:165
 #: src/components/place-form.tsx:51
 #: src/components/place-shared.tsx:43
 #: src/components/place-shared.tsx:188
@@ -306,11 +315,11 @@ msgid "Active"
 msgstr "Active"
 
 #: src/lib/errors.ts:126
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:205
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:207
 msgid "Actual cost"
 msgstr "Actual cost"
 
-#: src/routes/_authenticated/bookings.tsx:134
+#: src/routes/_authenticated/bookings.tsx:136
 msgid "Add a place first; its bookings show here."
 msgstr "Add a place first; its bookings show here."
 
@@ -343,21 +352,21 @@ msgstr "Add at least one photo of the damage."
 msgid "Add at least one photo of the finished work."
 msgstr "Add at least one photo of the finished work."
 
-#: src/components/booking-form.tsx:406
+#: src/components/booking-form.tsx:407
 #: src/components/place-bookings.tsx:285
-#: src/routes/_authenticated/bookings.tsx:109
-#: src/routes/_authenticated/bookings.tsx:114
+#: src/routes/_authenticated/bookings.tsx:111
+#: src/routes/_authenticated/bookings.tsx:116
 #: src/routes/_authenticated/home.tsx:252
 msgid "Add booking"
 msgstr "Add booking"
 
-#: src/routes/_authenticated/expenses.tsx:110
-#: src/routes/_authenticated/expenses.tsx:114
-#: src/routes/_authenticated/expenses.tsx:120
+#: src/routes/_authenticated/expenses.tsx:109
+#: src/routes/_authenticated/expenses.tsx:113
+#: src/routes/_authenticated/expenses.tsx:119
 msgid "Add expense"
 msgstr "Add expense"
 
-#: src/components/report-form.tsx:367
+#: src/components/report-form.tsx:368
 msgid "Add maintenance ticket"
 msgstr "Add maintenance ticket"
 
@@ -369,7 +378,7 @@ msgstr "Add photos"
 msgid "Add photos that show the damage."
 msgstr "Add photos that show the damage."
 
-#: src/routes/_authenticated/home.tsx:402
+#: src/routes/_authenticated/home.tsx:404
 #: src/routes/_authenticated/place/new.tsx:15
 #: src/routes/_authenticated/places.tsx:144
 #: src/routes/_authenticated/places.tsx:151
@@ -398,11 +407,10 @@ msgstr "Add ticket"
 msgid "Add your first place with the Add place button."
 msgstr "Add your first place with the Add place button."
 
-#: src/routes/_authenticated/home.tsx:399
+#: src/routes/_authenticated/home.tsx:401
 msgid "Add your first property to see it here."
 msgstr "Add your first property to see it here."
 
-#: src/components/content-form.tsx:130
 #: src/components/place-form.tsx:224
 #: src/lib/errors.ts:85
 #: src/routes/_authenticated/place/$place_id.tsx:547
@@ -413,14 +421,14 @@ msgstr "Address"
 msgid "Admin"
 msgstr "Admin"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:350
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:354
 msgid "After the repair"
 msgstr "After the repair"
 
 #: src/components/tickets-section.tsx:91
 #: src/routes/_authenticated/admin/index.tsx:26
-#: src/routes/_authenticated/expenses.tsx:171
-#: src/routes/_authenticated/notifications.tsx:168
+#: src/routes/_authenticated/expenses.tsx:170
+#: src/routes/_authenticated/notifications.tsx:163
 #: src/routes/_authenticated/places.tsx:25
 #: src/routes/_authenticated/tickets.tsx:37
 #: src/routes/_authenticated/workers.tsx:26
@@ -433,8 +441,8 @@ msgid "All bookings"
 msgstr "All bookings"
 
 #: src/routes/_authenticated/admin/index.tsx:98
-msgid "All manager and worker accounts. The admin does not see places."
-msgstr "All manager and worker accounts. The admin does not see places."
+msgid "All manager and worker accounts."
+msgstr "All manager and worker accounts."
 
 #: src/routes/_authenticated/expenses.tsx:178
 #: src/routes/_authenticated/tickets.tsx:164
@@ -442,7 +450,7 @@ msgid "All places"
 msgstr "All places"
 
 #. placeholder {0}: number(places?.length ?? 0)
-#: src/routes/_authenticated/reports.tsx:141
+#: src/routes/_authenticated/reports.tsx:142
 msgid "All places ({0})"
 msgstr "All places ({0})"
 
@@ -473,15 +481,15 @@ msgstr "Already have an account? <0>Sign in</0>"
 
 #. Brand wordmark, Latin letters only in English
 #. Brand wordmark, Latin letters only in English
-#: src/components/app-shell.tsx:83
+#: src/components/app-shell.tsx:116
 #: src/components/auth-layout.tsx:84
-#: src/lib/i18n.tsx:40
-#: src/routes/p/$lang/$slug.tsx:62
+#: src/lib/i18n.tsx:48
+#: src/routes/p/$lang/$slug.tsx:79
 msgid "Amlak"
 msgstr "Amlak"
 
 #. placeholder {0}: new Date().getFullYear()
-#: src/routes/p/$lang/$slug.tsx:123
+#: src/routes/p/$lang/$slug.tsx:152
 msgid "Amlak {0}"
 msgstr "Amlak {0}"
 
@@ -490,13 +498,13 @@ msgstr "Amlak {0}"
 msgid "Amount"
 msgstr "Amount"
 
-#: src/routes/_authenticated/notifications.tsx:314
+#: src/routes/_authenticated/notifications.tsx:287
 msgid "Announcement"
 msgstr "Announcement"
 
 #: src/lib/nav.tsx:154
 #: src/lib/nav.tsx:190
-#: src/routes/_authenticated/announcements.tsx:82
+#: src/routes/_authenticated/announcements.tsx:137
 msgid "Announcements"
 msgstr "Announcements"
 
@@ -519,7 +527,7 @@ msgstr "Another guest is staying at the place. Check them out first."
 msgid "Apartment"
 msgstr "Apartment"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:496
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:500
 msgid "Approve ticket"
 msgstr "Approve ticket"
 
@@ -536,9 +544,14 @@ msgstr "approved the ticket and assigned {assignee}."
 msgid "approved the ticket."
 msgstr "approved the ticket."
 
-#: src/routes/_authenticated/announcements.tsx:83
+#: src/routes/_authenticated/announcements.tsx:138
 msgid "Arrives as an in-app notification."
 msgstr "Arrives as an in-app notification."
+
+#. placeholder {0}: booking.guest_name
+#: src/routes/_authenticated/bookings.tsx:200
+msgid "Arrives today: {0}"
+msgstr "Arrives today: {0}"
 
 #: src/routes/account-setup.tsx:66
 msgid "Ask your manager to send a new invitation."
@@ -547,7 +560,7 @@ msgstr "Ask your manager to send a new invitation."
 #: src/components/report-form.tsx:206
 #: src/routes/_authenticated/place/asset/$asset_id.tsx:65
 #: src/routes/_authenticated/place/asset/edit/$asset_id.tsx:43
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:209
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:211
 msgid "Asset"
 msgstr "Asset"
 
@@ -568,7 +581,7 @@ msgstr "Asset not found"
 msgid "Asset sections"
 msgstr "Asset sections"
 
-#: src/routes/_authenticated/home.tsx:434
+#: src/routes/_authenticated/home.tsx:436
 #: src/routes/_authenticated/place/$place_id.tsx:231
 #: src/routes/_authenticated/place/$place_id.tsx:337
 #: src/routes/_authenticated/place/$place_id.tsx:374
@@ -585,7 +598,7 @@ msgid "Assign an active worker"
 msgstr "Assign an active worker"
 
 #: src/components/report-form.tsx:287
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:526
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:530
 msgid "Assign to"
 msgstr "Assign to"
 
@@ -597,7 +610,7 @@ msgstr "Assigned places"
 msgid "Assigned places: {places}"
 msgstr "Assigned places: {places}"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:198
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:200
 msgid "Assigned to"
 msgstr "Assigned to"
 
@@ -613,7 +626,7 @@ msgstr "Assigned workers"
 msgid "Assignee"
 msgstr "Assignee"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:650
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:654
 msgid "Assignee and due date"
 msgstr "Assignee and due date"
 
@@ -621,8 +634,8 @@ msgstr "Assignee and due date"
 msgid "Assigning…"
 msgstr "Assigning…"
 
-#: src/components/page.tsx:153
-#: src/components/page.tsx:157
+#: src/components/page.tsx:158
+#: src/components/page.tsx:162
 #: src/components/place-bookings.tsx:520
 #: src/components/place-bookings.tsx:595
 #: src/routes/_authenticated/booking/$booking_id.tsx:249
@@ -637,10 +650,6 @@ msgstr "Back to sign in"
 msgid "Bills"
 msgstr "Bills"
 
-#: src/lib/errors.ts:105
-msgid "Body"
-msgstr "Body"
-
 #: src/routes/_authenticated/booking/$booking_id.tsx:99
 #: src/routes/_authenticated/booking/$booking_id.tsx:131
 msgid "Booking"
@@ -651,7 +660,7 @@ msgstr "Booking"
 msgid "Booking added for {0}."
 msgstr "Booking added for {0}."
 
-#: src/routes/_authenticated/notifications.tsx:330
+#: src/routes/_authenticated/notifications.tsx:303
 msgid "Booking cancelled"
 msgstr "Booking cancelled"
 
@@ -664,7 +673,7 @@ msgstr "Booking cancelled."
 #: src/lib/nav.tsx:169
 #: src/routes/_authenticated/booking/$booking_id.tsx:99
 #: src/routes/_authenticated/booking/$booking_id.tsx:132
-#: src/routes/_authenticated/bookings.tsx:107
+#: src/routes/_authenticated/bookings.tsx:109
 #: src/routes/_authenticated/place/$place_id.tsx:266
 msgid "Bookings"
 msgstr "Bookings"
@@ -674,13 +683,13 @@ msgid "Bookings today"
 msgstr "Bookings today"
 
 #: src/components/asset-form.tsx:143
-#: src/components/form-popup.tsx:99
-#: src/components/form-popup.tsx:105
+#: src/components/form-popup.tsx:107
+#: src/components/form-popup.tsx:113
 #: src/components/place-form.tsx:319
 #: src/components/place-form.tsx:323
 #: src/components/states.tsx:187
 #: src/routes/_authenticated/profile.tsx:152
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:595
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:599
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -728,6 +737,10 @@ msgstr "Change photo"
 #: src/routes/_authenticated/admin/index.tsx:147
 msgid "Change the search or the filters."
 msgstr "Change the search or the filters."
+
+#: src/components/content-form.tsx:71
+msgid "Changes published."
+msgstr "Changes published."
 
 #: src/components/place-bookings.tsx:376
 msgid "Check in"
@@ -796,7 +809,7 @@ msgid "Check-in opens on {0}."
 msgstr "Check-in opens on {0}."
 
 #. placeholder {0}: booking.guest_name
-#: src/routes/_authenticated/home.tsx:468
+#: src/routes/_authenticated/home.tsx:470
 msgid "Check-in: {0}"
 msgstr "Check-in: {0}"
 
@@ -810,7 +823,7 @@ msgid "Check-out date"
 msgstr "Check-out date"
 
 #. placeholder {0}: booking.guest_name
-#: src/routes/_authenticated/home.tsx:477
+#: src/routes/_authenticated/home.tsx:479
 msgid "Check-out: {0}"
 msgstr "Check-out: {0}"
 
@@ -820,7 +833,7 @@ msgstr "Check-out: {0}"
 msgid "Checked in {0}, leaves {1}."
 msgstr "Checked in {0}, leaves {1}."
 
-#: src/components/booking-parts.tsx:177
+#: src/components/booking-parts.tsx:179
 #: src/components/place-shared.tsx:160
 msgid "Checked out"
 msgstr "Checked out"
@@ -854,6 +867,10 @@ msgstr "Choose a password to activate your account."
 msgid "Choose a worker"
 msgstr "Choose a worker"
 
+#: src/routes/_authenticated/announcements.tsx:89
+msgid "Choose at least one user."
+msgstr "Choose at least one user."
+
 #: src/components/booking-form.tsx:100
 msgid "Choose the check-in date."
 msgstr "Choose the check-in date."
@@ -867,7 +884,7 @@ msgid "Choose the date."
 msgstr "Choose the date."
 
 #: src/components/report-form.tsx:134
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:451
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:455
 msgid "Choose the due date."
 msgstr "Choose the due date."
 
@@ -895,6 +912,10 @@ msgstr "Choose the place type."
 msgid "Choose the place."
 msgstr "Choose the place."
 
+#: src/routes/_authenticated/announcements.tsx:163
+msgid "Chosen users"
+msgstr "Chosen users"
+
 #: src/components/place-form.tsx:214
 #: src/lib/errors.ts:83
 msgid "City"
@@ -912,6 +933,7 @@ msgstr "Clear filters"
 msgid "Click on the map or drag the marker to choose a location."
 msgstr "Click on the map or drag the marker to choose a location."
 
+#: src/components/form-popup.tsx:68
 #: src/components/ui/dialog.tsx:74
 #: src/components/ui/dialog.tsx:112
 msgid "Close"
@@ -919,7 +941,7 @@ msgstr "Close"
 
 #: src/components/complete-form.tsx:108
 #: src/components/ticket-parts.tsx:111
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:302
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:306
 msgid "Complete task"
 msgstr "Complete task"
 
@@ -953,7 +975,7 @@ msgstr "Confirm completion"
 msgid "Confirm password"
 msgstr "Confirm password"
 
-#: src/components/booking-parts.tsx:175
+#: src/components/booking-parts.tsx:177
 #: src/components/place-shared.tsx:178
 msgid "Confirmed"
 msgstr "Confirmed"
@@ -972,12 +994,13 @@ msgstr "Conflicts with another booking"
 msgid "Contact your manager or support to reactivate it."
 msgstr "Contact your manager or support to reactivate it."
 
-#: src/components/content-form.tsx:146
+#: src/components/content-form.tsx:154
+#: src/lib/errors.ts:105
 #: src/lib/nav.tsx:191
 msgid "Content"
 msgstr "Content"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:193
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:195
 msgid "Corrective"
 msgstr "Corrective"
 
@@ -993,7 +1016,7 @@ msgstr "Could not change the booking. Please try again."
 msgid "Could not get the address."
 msgstr "Could not get the address."
 
-#: src/routes/_authenticated/bookings.tsx:156
+#: src/routes/_authenticated/bookings.tsx:158
 msgid "Could not load bookings"
 msgstr "Could not load bookings"
 
@@ -1005,7 +1028,7 @@ msgstr "Could not load expenses"
 msgid "Could not load places"
 msgstr "Could not load places"
 
-#: src/components/admin-support.tsx:108
+#: src/components/admin-support.tsx:125
 msgid "Could not load support requests"
 msgstr "Could not load support requests"
 
@@ -1013,7 +1036,7 @@ msgstr "Could not load support requests"
 msgid "Could not load the pages"
 msgstr "Could not load the pages"
 
-#: src/routes/_authenticated/reports.tsx:162
+#: src/routes/_authenticated/reports.tsx:163
 msgid "Could not load the report"
 msgstr "Could not load the report"
 
@@ -1037,7 +1060,7 @@ msgstr "Could not load this place"
 msgid "Could not load this ticket"
 msgstr "Could not load this ticket"
 
-#: src/routes/_authenticated/admin/$admin_id.tsx:101
+#: src/routes/_authenticated/admin/$admin_id.tsx:123
 msgid "Could not load this user"
 msgstr "Could not load this user"
 
@@ -1079,15 +1102,15 @@ msgstr "created the ticket."
 msgid "Creating account…"
 msgstr "Creating account…"
 
-#: src/routes/_authenticated/reports.tsx:134
+#: src/routes/_authenticated/reports.tsx:135
 msgid "Custom"
 msgstr "Custom"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:333
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:337
 msgid "Damage photo {n}"
 msgstr "Damage photo {n}"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:331
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:335
 msgid "Damage photos ({damageCount})"
 msgstr "Damage photos ({damageCount})"
 
@@ -1113,13 +1136,13 @@ msgid "Deactivate {0}"
 msgstr "Deactivate {0}"
 
 #. placeholder {0}: user.fullname
-#: src/routes/_authenticated/admin/$admin_id.tsx:193
+#: src/routes/_authenticated/admin/$admin_id.tsx:230
 msgid "Deactivate {0}’s account?"
 msgstr "Deactivate {0}’s account?"
 
-#: src/routes/_authenticated/admin/$admin_id.tsx:180
-#: src/routes/_authenticated/admin/$admin_id.tsx:189
-#: src/routes/_authenticated/admin/$admin_id.tsx:195
+#: src/routes/_authenticated/admin/$admin_id.tsx:217
+#: src/routes/_authenticated/admin/$admin_id.tsx:226
+#: src/routes/_authenticated/admin/$admin_id.tsx:232
 msgid "Deactivate account"
 msgstr "Deactivate account"
 
@@ -1176,7 +1199,7 @@ msgid "Delete page"
 msgstr "Delete page"
 
 #. placeholder {0}: index + 1
-#: src/components/photo-picker.tsx:95
+#: src/components/photo-picker.tsx:96
 msgid "Delete photo {0}"
 msgstr "Delete photo {0}"
 
@@ -1217,15 +1240,15 @@ msgstr "Deleting…"
 #: src/components/expense-form.tsx:155
 #: src/components/place-form.tsx:201
 #: src/lib/errors.ts:112
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:323
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:327
 msgid "Description"
 msgstr "Description"
 
-#: src/components/home-parts.tsx:90
+#: src/components/home-parts.tsx:96
 #: src/components/user-support.tsx:146
-#: src/routes/_authenticated/admin/$admin_id.tsx:109
+#: src/routes/_authenticated/admin/$admin_id.tsx:131
 #: src/routes/_authenticated/place/asset/$asset_id.tsx:102
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:403
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:407
 msgid "Details"
 msgstr "Details"
 
@@ -1242,40 +1265,40 @@ msgstr "Didn’t get the code? You can request a new one in <0>{time}</0>"
 msgid "Digit {0}"
 msgstr "Digit {0}"
 
-#: src/components/form-popup.tsx:83
+#: src/components/form-popup.tsx:91
 msgid "Discard"
 msgstr "Discard"
 
-#: src/components/form-popup.tsx:81
+#: src/components/form-popup.tsx:89
 msgid "Discard what you entered?"
 msgstr "Discard what you entered?"
 
-#: src/components/content-form.tsx:29
+#: src/components/content-form.tsx:30
 msgid "Draft"
 msgstr "Draft"
 
-#: src/components/content-form.tsx:65
-#: src/components/content-form.tsx:68
+#: src/components/content-form.tsx:72
+#: src/components/content-form.tsx:79
 msgid "Draft saved."
 msgstr "Draft saved."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:200
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:202
 msgid "Due"
 msgstr "Due"
 
 #: src/components/ticket-parts.tsx:89
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:294
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:298
 msgid "Due {due}"
 msgstr "Due {due}"
 
 #: src/components/report-form.tsx:296
 #: src/lib/errors.ts:119
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:535
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:666
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:539
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:670
 msgid "Due date"
 msgstr "Due date"
 
-#: src/components/content-form.tsx:126
+#: src/components/content-form.tsx:131
 msgid "Each language is its own page; the language cannot change."
 msgstr "Each language is its own page; the language cannot change."
 
@@ -1312,7 +1335,7 @@ msgstr "Edit place"
 
 #: src/components/worker-form.tsx:142
 #: src/lib/errors.ts:68
-#: src/routes/_authenticated/admin/$admin_id.tsx:115
+#: src/routes/_authenticated/admin/$admin_id.tsx:137
 #: src/routes/_authenticated/booking/$booking_id.tsx:161
 #: src/routes/_authenticated/profile.tsx:199
 #: src/routes/account-setup.tsx:70
@@ -1330,7 +1353,7 @@ msgstr "Enter {most} or less."
 msgid "Enter a description."
 msgstr "Enter a description."
 
-#: src/routes/_authenticated/admin/$admin_id.tsx:83
+#: src/routes/_authenticated/admin/$admin_id.tsx:105
 #: src/routes/_authenticated/profile.tsx:93
 #: src/routes/signup.tsx:55
 msgid "Enter a Saudi mobile number that starts with 5."
@@ -1371,7 +1394,7 @@ msgstr "Enter a whole number from 1 to 365."
 
 #: src/components/place-form.tsx:137
 #: src/components/report-form.tsx:135
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:449
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:453
 msgid "Enter an amount of 0 or more, or leave it empty."
 msgstr "Enter an amount of 0 or more, or leave it empty."
 
@@ -1396,7 +1419,7 @@ msgstr "Enter the code"
 msgid "Enter the cost as a number, like 320 or 320.50."
 msgstr "Enter the cost as a number, like 320 or 320.50."
 
-#: src/routes/_authenticated/admin/$admin_id.tsx:81
+#: src/routes/_authenticated/admin/$admin_id.tsx:103
 msgid "Enter the full name."
 msgstr "Enter the full name."
 
@@ -1444,12 +1467,12 @@ msgstr "Enter your password"
 
 #: src/components/report-form.tsx:313
 #: src/lib/errors.ts:124
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:202
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:514
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:204
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:518
 msgid "Estimated cost"
 msgstr "Estimated cost"
 
-#: src/routes/_authenticated/announcements.tsx:105
+#: src/routes/_authenticated/announcements.tsx:160
 msgid "Everyone"
 msgstr "Everyone"
 
@@ -1476,10 +1499,10 @@ msgstr "Expense saved."
 #: src/components/account-links.tsx:29
 #: src/routes/_authenticated/expense/edit/$expense_id.tsx:33
 #: src/routes/_authenticated/expenses.tsx:107
-#: src/routes/_authenticated/reports.tsx:119
-#: src/routes/_authenticated/reports.tsx:171
-#: src/routes/_authenticated/reports.tsx:202
-#: src/routes/_authenticated/reports.tsx:273
+#: src/routes/_authenticated/reports.tsx:120
+#: src/routes/_authenticated/reports.tsx:172
+#: src/routes/_authenticated/reports.tsx:203
+#: src/routes/_authenticated/reports.tsx:274
 msgid "Expenses"
 msgstr "Expenses"
 
@@ -1487,11 +1510,11 @@ msgstr "Expenses"
 msgid "Expenses you add for this month will appear here."
 msgstr "Expenses you add for this month will appear here."
 
-#: src/routes/_authenticated/notifications.tsx:178
+#: src/routes/_authenticated/notifications.tsx:179
 msgid "Failed to load notifications."
 msgstr "Failed to load notifications."
 
-#: src/routes/_authenticated/notifications.tsx:180
+#: src/routes/_authenticated/notifications.tsx:181
 msgid "Failed to update notification."
 msgstr "Failed to update notification."
 
@@ -1499,11 +1522,11 @@ msgstr "Failed to update notification."
 msgid "Filter bookings by month"
 msgstr "Filter bookings by month"
 
-#: src/routes/_authenticated/expenses.tsx:167
+#: src/routes/_authenticated/expenses.tsx:166
 msgid "Filter by category"
 msgstr "Filter by category"
 
-#: src/components/admin-support.tsx:96
+#: src/components/admin-support.tsx:113
 #: src/components/tickets-section.tsx:120
 #: src/routes/_authenticated/admin/index.tsx:108
 #: src/routes/_authenticated/places.tsx:162
@@ -1512,7 +1535,7 @@ msgstr "Filter by category"
 msgid "Filter by status"
 msgstr "Filter by status"
 
-#: src/routes/_authenticated/notifications.tsx:167
+#: src/routes/_authenticated/notifications.tsx:162
 msgid "Filter notifications"
 msgstr "Filter notifications"
 
@@ -1525,9 +1548,9 @@ msgid "Finance"
 msgstr "Finance"
 
 #: src/components/account-links.tsx:32
-#: src/routes/_authenticated/expenses.tsx:162
-#: src/routes/_authenticated/home.tsx:372
-#: src/routes/_authenticated/reports.tsx:113
+#: src/routes/_authenticated/expenses.tsx:161
+#: src/routes/_authenticated/home.tsx:374
+#: src/routes/_authenticated/reports.tsx:114
 msgid "Financial reports"
 msgstr "Financial reports"
 
@@ -1555,13 +1578,13 @@ msgstr "Forgot password"
 msgid "Forgot password?"
 msgstr "Forgot password?"
 
-#: src/routes/_authenticated/reports.tsx:152
+#: src/routes/_authenticated/reports.tsx:153
 msgid "From"
 msgstr "From"
 
 #: src/components/worker-form.tsx:136
 #: src/lib/errors.ts:75
-#: src/routes/_authenticated/admin/$admin_id.tsx:112
+#: src/routes/_authenticated/admin/$admin_id.tsx:134
 #: src/routes/_authenticated/profile.tsx:193
 #: src/routes/signup.tsx:134
 msgid "Full name"
@@ -1623,7 +1646,7 @@ msgstr "guests"
 msgid "Guests"
 msgstr "Guests"
 
-#: src/routes/_authenticated/home.tsx:596
+#: src/routes/_authenticated/home.tsx:598
 msgid "Guests arriving today"
 msgstr "Guests arriving today"
 
@@ -1631,7 +1654,7 @@ msgstr "Guests arriving today"
 msgid "Help and sign-out"
 msgstr "Help and sign-out"
 
-#: src/components/home-parts.tsx:90
+#: src/components/home-parts.tsx:96
 msgid "Hide details"
 msgstr "Hide details"
 
@@ -1639,7 +1662,7 @@ msgstr "Hide details"
 msgid "Hide password"
 msgstr "Hide password"
 
-#: src/components/home-parts.tsx:144
+#: src/components/home-parts.tsx:150
 #: src/components/place-shared.tsx:256
 #: src/components/report-form.tsx:278
 msgid "High"
@@ -1648,7 +1671,7 @@ msgstr "High"
 #: src/lib/nav.tsx:159
 #: src/lib/nav.tsx:166
 #: src/routes/_authenticated/home.tsx:246
-#: src/routes/_authenticated/home.tsx:525
+#: src/routes/_authenticated/home.tsx:527
 msgid "Home"
 msgstr "Home"
 
@@ -1656,11 +1679,11 @@ msgstr "Home"
 msgid "If the email is registered with us, a message will arrive within minutes."
 msgstr "If the email is registered with us, a message will arrive within minutes."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:559
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:563
 msgid "If you reject, we will ask for a reason and send it to {reporter}."
 msgstr "If you reject, we will ask for a reason and send it to {reporter}."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:561
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:565
 msgid "If you reject, we will ask for a reason and send it to the reporter."
 msgstr "If you reject, we will ask for a reason and send it to the reporter."
 
@@ -1669,34 +1692,31 @@ msgstr "If you reject, we will ask for a reason and send it to the reporter."
 #: src/components/expense-form.tsx:141
 #: src/components/place-form.tsx:282
 #: src/components/report-form.tsx:313
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:520
+#: src/routes/_authenticated/reports.tsx:116
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:524
 msgid "In Saudi riyals."
 msgstr "In Saudi riyals."
 
-#: src/routes/_authenticated/reports.tsx:115
-msgid "In Saudi riyals. Visible to the manager only."
-msgstr "In Saudi riyals. Visible to the manager only."
-
-#: src/components/home-parts.tsx:162
+#: src/components/home-parts.tsx:168
 #: src/components/place-form.tsx:55
 #: src/components/place-shared.tsx:85
 #: src/routes/_authenticated/places.tsx:28
 msgid "Inactive"
 msgstr "Inactive"
 
-#: src/routes/_authenticated/reports.tsx:168
-#: src/routes/_authenticated/reports.tsx:199
-#: src/routes/_authenticated/reports.tsx:269
+#: src/routes/_authenticated/reports.tsx:169
+#: src/routes/_authenticated/reports.tsx:200
+#: src/routes/_authenticated/reports.tsx:270
 msgid "Income"
 msgstr "Income"
 
 #. placeholder {0}: f.amount(money.total_income, money.currency)
 #. placeholder {1}: f.amount(money.total_expenses, money.currency)
-#: src/routes/_authenticated/home.tsx:364
+#: src/routes/_authenticated/home.tsx:366
 msgid "Income {0}, expenses {1}"
 msgstr "Income {0}, expenses {1}"
 
-#: src/routes/_authenticated/reports.tsx:264
+#: src/routes/_authenticated/reports.tsx:265
 msgid "Income and expenses"
 msgstr "Income and expenses"
 
@@ -1726,6 +1746,10 @@ msgstr "Invite your first worker with the Invite worker button."
 msgid "Invited"
 msgstr "Invited"
 
+#: src/routes/_authenticated/announcements.tsx:261
+msgid "It arrives at once as a notification, in each person's language, and cannot be taken back."
+msgstr "It arrives at once as a notification, in each person's language, and cannot be taken back."
+
 #: src/routes/_authenticated/expenses.tsx:249
 msgid "It disappears from the expenses and the financial reports. This cannot be undone from the app."
 msgstr "It disappears from the expenses and the financial reports. This cannot be undone from the app."
@@ -1743,15 +1767,15 @@ msgstr "Joined: {0}"
 msgid "Kept in the booking record."
 msgstr "Kept in the booking record."
 
-#: src/components/content-form.tsx:111
 #: src/components/content-form.tsx:115
+#: src/components/content-form.tsx:120
 #: src/lib/errors.ts:108
-#: src/routes/_authenticated/admin/$admin_id.tsx:149
+#: src/routes/_authenticated/admin/$admin_id.tsx:171
 #: src/routes/_authenticated/profile.tsx:239
 msgid "Language"
 msgstr "Language"
 
-#: src/components/content-form.tsx:177
+#: src/components/content-form.tsx:191
 msgid "Last published"
 msgstr "Last published"
 
@@ -1759,17 +1783,22 @@ msgstr "Last published"
 msgid "Latitude"
 msgstr "Latitude"
 
+#: src/components/content-form.tsx:156
+msgid "Leave an empty line between paragraphs. Start a line with ## for a heading."
+msgstr "Leave an empty line between paragraphs. Start a line with ## for a heading."
+
 #. placeholder {0}: day(booking.check_out_date)
 #: src/routes/_authenticated/booking/$booking_id.tsx:213
 msgid "Leaves {0}."
 msgstr "Leaves {0}."
 
-#. placeholder {0}: money(remaining, place.currency, { maximumFractionDigits: 0 })
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:518
+#. placeholder {0}: amount(remaining, place.currency)
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:522
 msgid "Left in this place’s budget this month: {0}"
 msgstr "Left in this place’s budget this month: {0}"
 
-#: src/components/content-form.tsx:136
+#: src/components/content-form.tsx:141
+#: src/lib/errors.ts:103
 msgid "Link"
 msgstr "Link"
 
@@ -1794,7 +1823,7 @@ msgstr "Location on the map"
 msgid "Longitude"
 msgstr "Longitude"
 
-#: src/components/home-parts.tsx:150
+#: src/components/home-parts.tsx:156
 #: src/components/place-shared.tsx:267
 #: src/components/report-form.tsx:276
 msgid "Low"
@@ -1804,8 +1833,8 @@ msgstr "Low"
 msgid "Lowercase English letter"
 msgstr "Lowercase English letter"
 
-#: src/components/app-shell.tsx:76
-#: src/components/app-shell.tsx:131
+#: src/components/app-shell.tsx:109
+#: src/components/app-shell.tsx:166
 msgid "Main menu"
 msgstr "Main menu"
 
@@ -1815,11 +1844,11 @@ msgstr "Main menu"
 msgid "Maintenance"
 msgstr "Maintenance"
 
-#: src/routes/_authenticated/notifications.tsx:326
+#: src/routes/_authenticated/notifications.tsx:299
 msgid "Maintenance overdue"
 msgstr "Maintenance overdue"
 
-#: src/routes/_authenticated/notifications.tsx:324
+#: src/routes/_authenticated/notifications.tsx:297
 msgid "Maintenance reminder"
 msgstr "Maintenance reminder"
 
@@ -1827,19 +1856,19 @@ msgstr "Maintenance reminder"
 msgid "Maintenance schedule added."
 msgstr "Maintenance schedule added."
 
-#: src/routes/_authenticated/home.tsx:319
+#: src/routes/_authenticated/home.tsx:321
 msgid "Maintenance spending in {month}"
 msgstr "Maintenance spending in {month}"
 
 #: src/routes/_authenticated/ticket/$ticket_id.tsx:138
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:229
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:235
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:231
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:237
 msgid "Maintenance ticket"
 msgstr "Maintenance ticket"
 
 #: src/routes/_authenticated/place/$place_id.tsx:259
 #: src/routes/_authenticated/ticket/$ticket_id.tsx:139
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:239
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:243
 #: src/routes/_authenticated/tickets.tsx:119
 msgid "Maintenance tickets"
 msgstr "Maintenance tickets"
@@ -1856,7 +1885,7 @@ msgstr "Manage"
 msgid "Manager"
 msgstr "Manager"
 
-#: src/routes/_authenticated/announcements.tsx:106
+#: src/routes/_authenticated/announcements.tsx:161
 msgid "Managers"
 msgstr "Managers"
 
@@ -1865,11 +1894,11 @@ msgid "Map to pick the location"
 msgstr "Map to pick the location"
 
 #. placeholder {0}: number(margin)
-#: src/routes/_authenticated/reports.tsx:176
+#: src/routes/_authenticated/reports.tsx:177
 msgid "Margin {0}%"
 msgstr "Margin {0}%"
 
-#: src/routes/_authenticated/notifications.tsx:450
+#: src/routes/_authenticated/notifications.tsx:423
 msgid "Mark as read"
 msgstr "Mark as read"
 
@@ -1880,20 +1909,20 @@ msgstr "Mark as read"
 msgid "Me"
 msgstr "Me"
 
-#: src/components/home-parts.tsx:150
+#: src/components/home-parts.tsx:156
 #: src/components/place-shared.tsx:267
 #: src/components/report-form.tsx:277
 msgid "Medium"
 msgstr "Medium"
 
 #: src/components/worker-form.tsx:159
-#: src/routes/_authenticated/admin/$admin_id.tsx:118
+#: src/routes/_authenticated/admin/$admin_id.tsx:140
 #: src/routes/_authenticated/profile.tsx:213
 #: src/routes/signup.tsx:140
 msgid "Mobile number"
 msgstr "Mobile number"
 
-#: src/routes/_authenticated/reports.tsx:196
+#: src/routes/_authenticated/reports.tsx:197
 msgid "Month"
 msgstr "Month"
 
@@ -1913,11 +1942,11 @@ msgstr "Months"
 msgid "More"
 msgstr "More"
 
-#: src/routes/_authenticated/home.tsx:556
+#: src/routes/_authenticated/home.tsx:558
 msgid "My open tasks"
 msgstr "My open tasks"
 
-#: src/routes/_authenticated/home.tsx:606
+#: src/routes/_authenticated/home.tsx:608
 #: src/routes/_authenticated/place/$place_id.tsx:149
 #: src/routes/_authenticated/places.tsx:141
 msgid "My places"
@@ -1933,7 +1962,7 @@ msgstr "My requests"
 
 #: src/lib/nav.tsx:161
 #: src/routes/_authenticated/ticket/$ticket_id.tsx:139
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:240
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:244
 #: src/routes/_authenticated/tickets.tsx:258
 msgid "My tasks"
 msgstr "My tasks"
@@ -1943,11 +1972,11 @@ msgstr "My tasks"
 msgid "Needs maintenance"
 msgstr "Needs maintenance"
 
-#: src/routes/_authenticated/reports.tsx:175
+#: src/routes/_authenticated/reports.tsx:176
 msgid "Net profit"
 msgstr "Net profit"
 
-#: src/routes/_authenticated/announcements.tsx:92
+#: src/routes/_authenticated/announcements.tsx:147
 msgid "New announcement"
 msgstr "New announcement"
 
@@ -1961,7 +1990,7 @@ msgstr "New page"
 msgid "New password"
 msgstr "New password"
 
-#: src/components/admin-support.tsx:114
+#: src/components/admin-support.tsx:131
 msgid "New requests from managers and workers appear here."
 msgstr "New requests from managers and workers appear here."
 
@@ -1971,8 +2000,8 @@ msgid "New support request"
 msgstr "New support request"
 
 #: src/components/pager.tsx:46
-#: src/components/panel.tsx:470
-#: src/routes/_authenticated/notifications.tsx:286
+#: src/components/panel.tsx:469
+#: src/routes/_authenticated/notifications.tsx:259
 msgid "Next"
 msgstr "Next"
 
@@ -1980,8 +2009,8 @@ msgstr "Next"
 msgid "Next due: <0>{due}</0>"
 msgstr "Next due: <0>{due}</0>"
 
-#: src/components/booking-parts.tsx:100
-#: src/routes/_authenticated/expenses.tsx:140
+#: src/components/booking-parts.tsx:102
+#: src/routes/_authenticated/expenses.tsx:139
 msgid "Next month"
 msgstr "Next month"
 
@@ -2025,19 +2054,19 @@ msgstr "No expenses this month"
 msgid "No guest is staying now, and the arrival day has come."
 msgstr "No guest is staying now, and the arrival day has come."
 
-#: src/routes/_authenticated/home.tsx:601
+#: src/routes/_authenticated/home.tsx:603
 msgid "No guests arrive today."
 msgstr "No guests arrive today."
 
-#: src/routes/_authenticated/home.tsx:323
+#: src/routes/_authenticated/home.tsx:325
 msgid "No monthly budget is set."
 msgstr "No monthly budget is set."
 
-#: src/routes/_authenticated/notifications.tsx:213
+#: src/routes/_authenticated/notifications.tsx:197
 msgid "No notifications"
 msgstr "No notifications"
 
-#: src/components/admin-support.tsx:113
+#: src/components/admin-support.tsx:130
 msgid "No open requests"
 msgstr "No open requests"
 
@@ -2049,7 +2078,7 @@ msgstr "No pages yet"
 msgid "No places match"
 msgstr "No places match"
 
-#: src/routes/_authenticated/bookings.tsx:131
+#: src/routes/_authenticated/bookings.tsx:133
 #: src/routes/_authenticated/places.tsx:200
 msgid "No places yet"
 msgstr "No places yet"
@@ -2058,14 +2087,18 @@ msgstr "No places yet"
 msgid "No requests yet"
 msgstr "No requests yet"
 
-#: src/components/admin-support.tsx:113
+#: src/components/admin-support.tsx:130
 msgid "No resolved requests yet"
 msgstr "No resolved requests yet"
 
 #: src/components/report-form.tsx:219
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:209
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:211
 msgid "No specific asset"
 msgstr "No specific asset"
+
+#: src/routes/_authenticated/bookings.tsx:190
+msgid "No stays this month."
+msgstr "No stays this month."
 
 #: src/routes/_authenticated/tickets.tsx:185
 msgid "No tickets here"
@@ -2091,7 +2124,7 @@ msgstr "No workers have this status."
 msgid "No workers yet"
 msgstr "No workers yet"
 
-#: src/routes/_authenticated/home.tsx:560
+#: src/routes/_authenticated/home.tsx:562
 msgid "None of them is overdue"
 msgstr "None of them is overdue"
 
@@ -2126,7 +2159,7 @@ msgstr "Nothing to review."
 
 #: src/components/account-links.tsx:35
 #: src/components/notification-bell.tsx:16
-#: src/routes/_authenticated/notifications.tsx:140
+#: src/routes/_authenticated/notifications.tsx:141
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -2144,7 +2177,7 @@ msgid "of {0}"
 msgstr "of {0}"
 
 #. placeholder {0}: f.amount(row.maintenance_budget?.budget ?? 0, row.maintenance_budget?.currency ?? currency)
-#: src/routes/_authenticated/home.tsx:339
+#: src/routes/_authenticated/home.tsx:341
 msgid "of a {0} budget"
 msgstr "of a {0} budget"
 
@@ -2152,15 +2185,11 @@ msgstr "of a {0} budget"
 msgid "On this device."
 msgstr "On this device."
 
-#: src/routes/_authenticated/admin/$admin_id.tsx:163
+#: src/routes/_authenticated/admin/$admin_id.tsx:200
 msgid "Only an account with a verified email can be reactivated."
 msgstr "Only an account with a verified email can be reactivated."
 
-#: src/routes/_authenticated/places.tsx:306
-msgid "Only the places assigned to you appear here."
-msgstr "Only the places assigned to you appear here."
-
-#: src/components/admin-support.tsx:103
+#: src/components/admin-support.tsx:120
 #: src/components/place-shared.tsx:67
 #: src/components/tickets-section.tsx:90
 msgid "Open"
@@ -2170,11 +2199,11 @@ msgstr "Open"
 msgid "Open maintenance tickets are in the way. Complete, reject or reassign them first."
 msgstr "Open maintenance tickets are in the way. Complete, reject or reassign them first."
 
-#: src/routes/_authenticated/home.tsx:621
+#: src/routes/_authenticated/home.tsx:623
 msgid "Open my places"
 msgstr "Open my places"
 
-#: src/routes/_authenticated/home.tsx:587
+#: src/routes/_authenticated/home.tsx:589
 msgid "Open my tasks"
 msgstr "Open my tasks"
 
@@ -2186,7 +2215,7 @@ msgstr "Open the invitation email and choose a password."
 msgid "Open the receipt"
 msgstr "Open the receipt"
 
-#: src/routes/_authenticated/home.tsx:435
+#: src/routes/_authenticated/home.tsx:437
 #: src/routes/_authenticated/places.tsx:35
 msgid "Open tickets"
 msgstr "Open tickets"
@@ -2213,22 +2242,21 @@ msgid "Page deleted."
 msgstr "Page deleted."
 
 #: src/routes/_authenticated/content/$content_id.tsx:33
-#: src/routes/p/$lang/$slug.tsx:83
+#: src/routes/p/$lang/$slug.tsx:112
 msgid "Page not found"
 msgstr "Page not found"
 
-#: src/components/content-form.tsx:65
-#: src/components/content-form.tsx:68
-#: src/components/content-form.tsx:87
+#: src/components/content-form.tsx:74
+#: src/components/content-form.tsx:79
 msgid "Page published."
 msgstr "Page published."
 
-#: src/components/content-form.tsx:87
+#: src/components/content-form.tsx:75
 msgid "Page unpublished."
 msgstr "Page unpublished."
 
 #: src/components/pager.tsx:20
-#: src/components/panel.tsx:458
+#: src/components/panel.tsx:460
 msgid "Pages"
 msgstr "Pages"
 
@@ -2254,22 +2282,22 @@ msgstr "Pending review"
 msgid "Pending verification"
 msgstr "Pending verification"
 
-#: src/routes/_authenticated/reports.tsx:127
+#: src/routes/_authenticated/reports.tsx:128
 msgid "Period"
 msgstr "Period"
 
-#: src/components/booking-parts.tsx:151
+#: src/components/booking-parts.tsx:153
 msgid "Periodic"
 msgstr "Periodic"
 
 #: src/components/asset-schedules.tsx:127
-#: src/components/booking-parts.tsx:179
+#: src/components/booking-parts.tsx:181
 #: src/routes/_authenticated/place/asset/$asset_id.tsx:137
 msgid "Periodic maintenance"
 msgstr "Periodic maintenance"
 
 #. placeholder {0}: ticket.description
-#: src/components/booking-parts.tsx:145
+#: src/components/booking-parts.tsx:147
 msgid "Periodic maintenance: {0}"
 msgstr "Periodic maintenance: {0}"
 
@@ -2286,7 +2314,7 @@ msgid "Phone number"
 msgstr "Phone number"
 
 #. placeholder {0}: index + 1
-#: src/components/photo-picker.tsx:90
+#: src/components/photo-picker.tsx:91
 msgid "Photo {0}"
 msgstr "Photo {0}"
 
@@ -2294,7 +2322,7 @@ msgstr "Photo {0}"
 msgid "Photo after repair"
 msgstr "Photo after repair"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:362
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:366
 msgid "Photo after repair {n}"
 msgstr "Photo after repair {n}"
 
@@ -2311,7 +2339,7 @@ msgstr "Photos"
 msgid "Photos after repair"
 msgstr "Photos after repair"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:360
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:364
 msgid "Photos after the repair ({afterCount})"
 msgstr "Photos after the repair ({afterCount})"
 
@@ -2324,13 +2352,13 @@ msgstr "Pick an arrival date on or after {0}. The next stay can start on the sam
 #: src/components/booking-form.tsx:205
 #: src/components/expense-form.tsx:106
 #: src/components/report-form.tsx:180
-#: src/routes/_authenticated/bookings.tsx:144
+#: src/routes/_authenticated/bookings.tsx:146
 #: src/routes/_authenticated/expenses.tsx:177
 #: src/routes/_authenticated/place/$place_id.tsx:147
 #: src/routes/_authenticated/place/asset/$asset_id.tsx:69
 #: src/routes/_authenticated/place/asset/$asset_id.tsx:112
 #: src/routes/_authenticated/place/edit/$place_id.tsx:37
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:207
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:209
 #: src/routes/_authenticated/tickets.tsx:157
 msgid "Place"
 msgstr "Place"
@@ -2363,7 +2391,7 @@ msgstr "Place type"
 #: src/routes/_authenticated/place/asset/$asset_id.tsx:72
 #: src/routes/_authenticated/place/new.tsx:16
 #: src/routes/_authenticated/places.tsx:141
-#: src/routes/_authenticated/reports.tsx:140
+#: src/routes/_authenticated/reports.tsx:141
 msgid "Places"
 msgstr "Places"
 
@@ -2371,43 +2399,43 @@ msgstr "Places"
 msgid "Places assigned to you."
 msgstr "Places assigned to you."
 
-#. placeholder {0}: others.map((x) => money(x.profit, x.currency)).join(", ")
-#: src/routes/_authenticated/reports.tsx:183
+#. placeholder {0}: others.map((x) => amount(x.profit, x.currency)).join(", ")
+#: src/routes/_authenticated/reports.tsx:184
 msgid "Places in other currencies are not added to these totals: {0} profit."
 msgstr "Places in other currencies are not added to these totals: {0} profit."
 
-#: src/routes/_authenticated/bookings.tsx:136
+#: src/routes/_authenticated/bookings.tsx:138
 #: src/routes/_authenticated/places.tsx:205
 msgid "Places your manager assigns you to show here."
 msgstr "Places your manager assigns you to show here."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:193
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:195
 msgid "Preventive"
 msgstr "Preventive"
 
 #: src/components/pager.tsx:32
-#: src/components/panel.tsx:467
-#: src/routes/_authenticated/notifications.tsx:262
+#: src/components/panel.tsx:466
+#: src/routes/_authenticated/notifications.tsx:235
 msgid "Previous"
 msgstr "Previous"
 
-#: src/components/booking-parts.tsx:89
-#: src/routes/_authenticated/expenses.tsx:132
+#: src/components/booking-parts.tsx:91
+#: src/routes/_authenticated/expenses.tsx:131
 msgid "Previous month"
 msgstr "Previous month"
 
 #: src/components/report-form.tsx:269
 #: src/components/report-form.tsx:272
 #: src/lib/errors.ts:114
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:188
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:190
 msgid "Priority"
 msgstr "Priority"
 
-#: src/routes/_authenticated/reports.tsx:205
+#: src/routes/_authenticated/reports.tsx:206
 msgid "Profit"
 msgstr "Profit"
 
-#: src/routes/_authenticated/home.tsx:360
+#: src/routes/_authenticated/home.tsx:362
 msgid "Profit in {month}"
 msgstr "Profit in {month}"
 
@@ -2415,16 +2443,16 @@ msgstr "Profit in {month}"
 msgid "Public pages that visitors read."
 msgstr "Public pages that visitors read."
 
-#: src/components/content-form.tsx:161
-#: src/components/content-form.tsx:182
+#: src/components/content-form.tsx:175
+#: src/components/content-form.tsx:196
 msgid "Publish"
 msgstr "Publish"
 
-#: src/components/content-form.tsx:24
+#: src/components/content-form.tsx:25
 msgid "Published"
 msgstr "Published"
 
-#: src/components/content-form.tsx:171
+#: src/components/content-form.tsx:185
 msgid "Publishing"
 msgstr "Publishing"
 
@@ -2444,8 +2472,8 @@ msgstr "Reactivate"
 msgid "Reactivate {0}"
 msgstr "Reactivate {0}"
 
-#: src/routes/_authenticated/admin/$admin_id.tsx:157
-#: src/routes/_authenticated/admin/$admin_id.tsx:174
+#: src/routes/_authenticated/admin/$admin_id.tsx:194
+#: src/routes/_authenticated/admin/$admin_id.tsx:211
 msgid "Reactivate account"
 msgstr "Reactivate account"
 
@@ -2454,8 +2482,8 @@ msgstr "Reactivate account"
 msgid "Reactivating…"
 msgstr "Reactivating…"
 
-#: src/routes/_authenticated/notifications.tsx:170
-#: src/routes/_authenticated/notifications.tsx:462
+#: src/routes/_authenticated/notifications.tsx:171
+#: src/routes/_authenticated/notifications.tsx:435
 msgid "Read"
 msgstr "Read"
 
@@ -2467,8 +2495,8 @@ msgstr "Reason"
 msgid "Reason for cancelling"
 msgstr "Reason for cancelling"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:340
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:581
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:344
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:585
 msgid "Reason for rejection"
 msgstr "Reason for rejection"
 
@@ -2481,17 +2509,17 @@ msgstr "Receipt"
 msgid "Receipt photo"
 msgstr "Receipt photo"
 
-#: src/routes/_authenticated/notifications.tsx:163
+#: src/routes/_authenticated/notifications.tsx:158
 msgid "Refresh"
 msgstr "Refresh"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:501
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:505
 msgid "Reject"
 msgstr "Reject"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:501
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:576
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:598
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:505
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:580
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:602
 msgid "Reject ticket"
 msgstr "Reject ticket"
 
@@ -2517,26 +2545,31 @@ msgstr "Reminder before due date"
 msgid "Remove “{0}”?"
 msgstr "Remove “{0}”?"
 
+#. placeholder {0}: u.fullname
+#: src/routes/_authenticated/announcements.tsx:185
+msgid "Remove {0}"
+msgstr "Remove {0}"
+
 #: src/components/asset-manage.tsx:84
 #: src/components/asset-manage.tsx:95
 msgid "Remove asset"
 msgstr "Remove asset"
 
-#: src/components/booking-parts.tsx:151
+#: src/components/booking-parts.tsx:153
 msgid "Repair"
 msgstr "Repair"
 
-#: src/components/booking-parts.tsx:178
+#: src/components/booking-parts.tsx:180
 msgid "Repair (no bookings that day)"
 msgstr "Repair (no bookings that day)"
 
 #. placeholder {0}: place.place_name
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:227
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:229
 msgid "Repair at {0}"
 msgstr "Repair at {0}"
 
 #. placeholder {0}: ticket.description
-#: src/components/booking-parts.tsx:145
+#: src/components/booking-parts.tsx:147
 msgid "Repair: {0}"
 msgstr "Repair: {0}"
 
@@ -2548,18 +2581,18 @@ msgstr "Repeat every"
 msgid "Repeats every"
 msgstr "Repeats every"
 
-#: src/components/admin-support.tsx:143
+#: src/components/admin-support.tsx:192
 msgid "Reply"
 msgstr "Reply"
 
-#: src/components/admin-support.tsx:137
+#: src/components/admin-support.tsx:186
 #: src/components/user-support.tsx:95
 msgid "Reply from the Amlak team:"
 msgstr "Reply from the Amlak team:"
 
-#: src/components/report-form.tsx:367
-#: src/routes/_authenticated/home.tsx:532
-#: src/routes/_authenticated/home.tsx:540
+#: src/components/report-form.tsx:368
+#: src/routes/_authenticated/home.tsx:534
+#: src/routes/_authenticated/home.tsx:542
 #: src/routes/_authenticated/tickets.tsx:264
 msgid "Report damage"
 msgstr "Report damage"
@@ -2572,11 +2605,17 @@ msgstr "Report damage in this place"
 msgid "Report sent to your manager."
 msgstr "Report sent to your manager."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:212
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:214
 msgid "Reported by"
 msgstr "Reported by"
 
-#: src/routes/_authenticated/reports.tsx:114
+#. placeholder {0}: date(ticket.created_at, { day: "numeric", month: "long" })
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:239
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:240
+msgid "Reported on {0}"
+msgstr "Reported on {0}"
+
+#: src/routes/_authenticated/reports.tsx:115
 msgid "Reports"
 msgstr "Reports"
 
@@ -2588,7 +2627,7 @@ msgstr "Request a new link"
 msgid "Request a new link from the forgot password page."
 msgstr "Request a new link from the forgot password page."
 
-#: src/components/admin-support.tsx:75
+#: src/components/admin-support.tsx:92
 msgid "Request resolved and the reply sent."
 msgstr "Request resolved and the reply sent."
 
@@ -2604,11 +2643,11 @@ msgstr "Requests you send appear here with the team’s reply."
 msgid "Resend code"
 msgstr "Resend code"
 
-#: src/components/admin-support.tsx:155
+#: src/components/admin-support.tsx:211
 msgid "Resolve and send reply"
 msgstr "Resolve and send reply"
 
-#: src/components/admin-support.tsx:104
+#: src/components/admin-support.tsx:121
 #: src/components/place-shared.tsx:79
 msgid "Resolved"
 msgstr "Resolved"
@@ -2618,7 +2657,7 @@ msgstr "Resolved"
 msgid "Rest house"
 msgstr "Rest house"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:508
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:512
 msgid "Review"
 msgstr "Review"
 
@@ -2626,7 +2665,7 @@ msgstr "Review"
 msgid "Review tickets"
 msgstr "Review tickets"
 
-#: src/routes/_authenticated/admin/$admin_id.tsx:146
+#: src/routes/_authenticated/admin/$admin_id.tsx:168
 #: src/routes/_authenticated/admin/index.tsx:128
 #: src/routes/_authenticated/profile.tsx:181
 msgid "Role"
@@ -2646,7 +2685,7 @@ msgid "Saudi mobile starting with 5"
 msgstr "Saudi mobile starting with 5"
 
 #: src/components/form.tsx:141
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:677
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:681
 msgid "Save"
 msgstr "Save"
 
@@ -2658,13 +2697,14 @@ msgstr "Save asset"
 msgid "Save booking"
 msgstr "Save booking"
 
+#: src/components/content-form.tsx:175
 #: src/components/worker-form.tsx:235
-#: src/routes/_authenticated/admin/$admin_id.tsx:132
+#: src/routes/_authenticated/admin/$admin_id.tsx:154
 #: src/routes/_authenticated/profile.tsx:227
 msgid "Save changes"
 msgstr "Save changes"
 
-#: src/components/content-form.tsx:158
+#: src/components/content-form.tsx:171
 msgid "Save draft"
 msgstr "Save draft"
 
@@ -2692,9 +2732,9 @@ msgstr "Save place"
 #: src/components/place-bookings.tsx:609
 #: src/components/place-form.tsx:327
 #: src/components/worker-form.tsx:233
-#: src/routes/_authenticated/admin/$admin_id.tsx:132
+#: src/routes/_authenticated/admin/$admin_id.tsx:154
 #: src/routes/_authenticated/profile.tsx:227
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:677
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:681
 #: src/routes/reset-password.tsx:109
 msgid "Saving…"
 msgstr "Saving…"
@@ -2709,6 +2749,7 @@ msgid "Search"
 msgstr "Search"
 
 #: src/routes/_authenticated/admin/index.tsx:121
+#: src/routes/_authenticated/announcements.tsx:201
 msgid "Search by name or email"
 msgstr "Search by name or email"
 
@@ -2716,7 +2757,7 @@ msgstr "Search by name or email"
 msgid "Search by place name or city"
 msgstr "Search by place name or city"
 
-#: src/routes/_authenticated/home.tsx:387
+#: src/routes/_authenticated/home.tsx:389
 msgid "See all"
 msgstr "See all"
 
@@ -2728,7 +2769,8 @@ msgstr "Selected address"
 msgid "Send a problem or a question to the Amlak team."
 msgstr "Send a problem or a question to the Amlak team."
 
-#: src/routes/_authenticated/announcements.tsx:132
+#: src/routes/_authenticated/announcements.tsx:254
+#: src/routes/_authenticated/announcements.tsx:262
 msgid "Send announcement"
 msgstr "Send announcement"
 
@@ -2752,18 +2794,27 @@ msgstr "Send report"
 msgid "Send request"
 msgstr "Send request"
 
-#: src/routes/_authenticated/announcements.tsx:97
-#: src/routes/_authenticated/announcements.tsx:101
+#: src/routes/_authenticated/announcements.tsx:152
+#: src/routes/_authenticated/announcements.tsx:156
 msgid "Send to"
 msgstr "Send to"
 
-#: src/components/admin-support.tsx:155
+#: src/components/admin-support.tsx:206
+msgid "Sending the reply also closes the request."
+msgstr "Sending the reply also closes the request."
+
+#: src/components/admin-support.tsx:211
 #: src/components/report-form.tsx:163
 #: src/components/user-support.tsx:158
-#: src/routes/_authenticated/announcements.tsx:132
+#: src/routes/_authenticated/announcements.tsx:254
 #: src/routes/forgot-password.tsx:115
 msgid "Sending…"
 msgstr "Sending…"
+
+#. placeholder {0}: relative(ticket.created_at)
+#: src/components/admin-support.tsx:159
+msgid "sent {0}"
+msgstr "sent {0}"
 
 #: src/routes/reset-password.tsx:65
 msgid "Set a new password"
@@ -2774,7 +2825,7 @@ msgid "Show password"
 msgstr "Show password"
 
 #. Page title
-#: src/routes/p/$lang/$slug.tsx:66
+#: src/routes/p/$lang/$slug.tsx:94
 #: src/routes/signin.tsx:147
 #: src/routes/signin.tsx:245
 msgid "Sign in"
@@ -2789,7 +2840,7 @@ msgstr "Sign in to continue."
 msgid "Sign out"
 msgstr "Sign out"
 
-#: src/routes/_authenticated/admin/$admin_id.tsx:148
+#: src/routes/_authenticated/admin/$admin_id.tsx:170
 msgid "Signed up"
 msgstr "Signed up"
 
@@ -2797,7 +2848,7 @@ msgstr "Signed up"
 msgid "Signing in…"
 msgstr "Signing in…"
 
-#: src/routes/_authenticated/admin/$admin_id.tsx:183
+#: src/routes/_authenticated/admin/$admin_id.tsx:220
 msgid "Signs the user out of every device right away. Deactivating a manager also stops their workers from signing in until it is reactivated."
 msgstr "Signs the user out of every device right away. Deactivating a manager also stops their workers from signing in until it is reactivated."
 
@@ -2807,15 +2858,11 @@ msgstr "Signs the user out of every device right away. Deactivating a manager al
 msgid "Site content"
 msgstr "Site content"
 
-#: src/lib/errors.ts:103
-msgid "Slug"
-msgstr "Slug"
-
 #: src/lib/errors.ts:180
 msgid "Some fields are not valid."
 msgstr "Some fields are not valid."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:247
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:251
 msgid "Someone else acted on it a moment ago. We reloaded it so you see the latest status."
 msgstr "Someone else acted on it a moment ago. We reloaded it so you see the latest status."
 
@@ -2825,14 +2872,14 @@ msgid "Something went wrong. Try again."
 msgstr "Something went wrong. Try again."
 
 #: src/components/asset-form.tsx:93
-#: src/components/content-form.tsx:175
+#: src/components/content-form.tsx:189
 #: src/components/place-form.tsx:298
 #: src/lib/errors.ts:97
-#: src/routes/_authenticated/admin/$admin_id.tsx:147
+#: src/routes/_authenticated/admin/$admin_id.tsx:169
 #: src/routes/_authenticated/place/$place_id.tsx:545
 #: src/routes/_authenticated/place/asset/$asset_id.tsx:109
 #: src/routes/_authenticated/profile.tsx:187
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:187
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:189
 msgid "Status"
 msgstr "Status"
 
@@ -2841,11 +2888,7 @@ msgstr "Status"
 msgid "Stay"
 msgstr "Stay"
 
-#: src/routes/_authenticated/notifications.tsx:144
-msgid "Stay updated with your latest activity and announcements."
-msgstr "Stay updated with your latest activity and announcements."
-
-#: src/components/booking-parts.tsx:176
+#: src/components/booking-parts.tsx:178
 #: src/components/place-shared.tsx:148
 msgid "Staying"
 msgstr "Staying"
@@ -2866,12 +2909,12 @@ msgid "Support"
 msgstr "Support"
 
 #: src/components/account-links.tsx:71
-#: src/components/admin-support.tsx:87
+#: src/components/admin-support.tsx:104
 #: src/lib/nav.tsx:153
 msgid "Support requests"
 msgstr "Support requests"
 
-#: src/routes/_authenticated/notifications.tsx:328
+#: src/routes/_authenticated/notifications.tsx:301
 msgid "Support ticket resolved"
 msgstr "Support ticket resolved"
 
@@ -2891,11 +2934,11 @@ msgstr "Tasks your manager approves for you will appear here."
 msgid "Taxes"
 msgstr "Taxes"
 
-#: src/routes/_authenticated/announcements.tsx:121
+#: src/routes/_authenticated/announcements.tsx:243
 msgid "Text in Arabic"
 msgstr "Text in Arabic"
 
-#: src/routes/_authenticated/announcements.tsx:115
+#: src/routes/_authenticated/announcements.tsx:237
 msgid "Text in English"
 msgstr "Text in English"
 
@@ -2916,7 +2959,7 @@ msgid "The browser asks for permission after you tap the button. You can change 
 msgstr "The browser asks for permission after you tap the button. You can change it later in the browser settings."
 
 #: src/components/worker-form.tsx:225
-#: src/routes/_authenticated/admin/$admin_id.tsx:86
+#: src/routes/_authenticated/admin/$admin_id.tsx:108
 #: src/routes/_authenticated/profile.tsx:96
 msgid "The changes are saved."
 msgstr "The changes are saved."
@@ -2937,7 +2980,7 @@ msgstr "The code is valid for 10 minutes."
 msgid "The code is wrong or has expired. Check it or request a new one."
 msgstr "The code is wrong or has expired. Check it or request a new one."
 
-#: src/components/form-popup.tsx:82
+#: src/components/form-popup.tsx:90
 msgid "The details you typed will be lost."
 msgstr "The details you typed will be lost."
 
@@ -2982,7 +3025,7 @@ msgstr "The language and page direction change as soon as you choose."
 msgid "The link has expired."
 msgstr "The link has expired."
 
-#: src/components/content-form.tsx:139
+#: src/components/content-form.tsx:144
 msgid "The link will look like this: <0>{link}</0>"
 msgstr "The link will look like this: <0>{link}</0>"
 
@@ -3015,7 +3058,7 @@ msgstr "The place is ready for arrival."
 msgid "The purchase date cannot be in the future."
 msgstr "The purchase date cannot be in the future."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:246
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:250
 msgid "The ticket status changed."
 msgstr "The ticket status changed."
 
@@ -3023,7 +3066,7 @@ msgstr "The ticket status changed."
 msgid "The two passwords do not match."
 msgstr "The two passwords do not match."
 
-#: src/routes/_authenticated/admin/$admin_id.tsx:161
+#: src/routes/_authenticated/admin/$admin_id.tsx:198
 msgid "The user can sign in again right away."
 msgstr "The user can sign in again right away."
 
@@ -3043,7 +3086,7 @@ msgstr "The worker chooses their own password from the invitation link, then you
 msgid "Their assignments end and their past tickets stay in the records. This cannot be undone from the app."
 msgstr "Their assignments end and their past tickets stay in the records. This cannot be undone from the app."
 
-#: src/routes/_authenticated/admin/$admin_id.tsx:194
+#: src/routes/_authenticated/admin/$admin_id.tsx:231
 msgid "They are signed out at once and cannot sign in until you reactivate the account."
 msgstr "They are signed out at once and cannot sign in until you reactivate the account."
 
@@ -3103,15 +3146,19 @@ msgstr "This email is already registered. Sign in or reset your password."
 msgid "This is a preview of the photo before saving."
 msgstr "This is a preview of the photo before saving."
 
-#: src/components/content-form.tsx:74
+#: src/components/content-form.tsx:85
 msgid "This link is already used in this language."
 msgstr "This link is already used in this language."
 
-#: src/routes/_authenticated/reports.tsx:131
+#: src/routes/_authenticated/reports.tsx:132
 msgid "This month"
 msgstr "This month"
 
-#: src/routes/p/$lang/$slug.tsx:86
+#: src/routes/_authenticated/bookings.tsx:186
+msgid "This month's stays"
+msgstr "This month's stays"
+
+#: src/routes/p/$lang/$slug.tsx:115
 msgid "This page does not exist or is not published."
 msgstr "This page does not exist or is not published."
 
@@ -3139,35 +3186,35 @@ msgstr "This stay is over, so it is saved as checked out."
 msgid "Ticket added."
 msgstr "Ticket added."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:463
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:467
 msgid "Ticket approved and sent to {name}."
 msgstr "Ticket approved and sent to {name}."
 
-#: src/routes/_authenticated/notifications.tsx:318
+#: src/routes/_authenticated/notifications.tsx:291
 msgid "Ticket assigned"
 msgstr "Ticket assigned"
 
-#: src/routes/_authenticated/notifications.tsx:322
+#: src/routes/_authenticated/notifications.tsx:295
 msgid "Ticket completed"
 msgstr "Ticket completed"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:370
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:374
 msgid "Ticket history"
 msgstr "Ticket history"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:638
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:642
 msgid "Ticket reassigned to {name}."
 msgstr "Ticket reassigned to {name}."
 
-#: src/routes/_authenticated/notifications.tsx:320
+#: src/routes/_authenticated/notifications.tsx:293
 msgid "Ticket rejected"
 msgstr "Ticket rejected"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:484
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:488
 msgid "Ticket rejected."
 msgstr "Ticket rejected."
 
-#: src/routes/_authenticated/notifications.tsx:316
+#: src/routes/_authenticated/notifications.tsx:289
 msgid "Ticket submitted"
 msgstr "Ticket submitted"
 
@@ -3188,19 +3235,20 @@ msgstr "Tickets waiting for your review"
 msgid "Tickets with this status will appear here."
 msgstr "Tickets with this status will appear here."
 
+#: src/components/content-form.tsx:135
 #: src/lib/errors.ts:101
 msgid "Title"
 msgstr "Title"
 
-#: src/routes/_authenticated/announcements.tsx:118
+#: src/routes/_authenticated/announcements.tsx:240
 msgid "Title in Arabic"
 msgstr "Title in Arabic"
 
-#: src/routes/_authenticated/announcements.tsx:112
+#: src/routes/_authenticated/announcements.tsx:234
 msgid "Title in English"
 msgstr "Title in English"
 
-#: src/routes/_authenticated/reports.tsx:155
+#: src/routes/_authenticated/reports.tsx:156
 msgid "To"
 msgstr "To"
 
@@ -3236,7 +3284,7 @@ msgstr "Try again"
 #: src/lib/errors.ts:95
 #: src/routes/_authenticated/place/$place_id.tsx:546
 #: src/routes/_authenticated/place/asset/$asset_id.tsx:110
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:192
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:194
 msgid "Type"
 msgstr "Type"
 
@@ -3254,7 +3302,7 @@ msgid "Unassigning…"
 msgstr "Unassigning…"
 
 #: src/components/asset-manage.tsx:18
-#: src/components/home-parts.tsx:161
+#: src/components/home-parts.tsx:167
 #: src/components/place-form.tsx:53
 #: src/components/place-shared.tsx:55
 #: src/components/place-shared.tsx:123
@@ -3266,24 +3314,25 @@ msgstr "Under maintenance"
 msgid "Unit"
 msgstr "Unit"
 
-#: src/components/content-form.tsx:182
+#: src/components/content-form.tsx:196
+#: src/components/content-form.tsx:202
 msgid "Unpublish"
 msgstr "Unpublish"
 
-#: src/routes/_authenticated/notifications.tsx:169
-#: src/routes/_authenticated/notifications.tsx:398
+#: src/components/content-form.tsx:200
+msgid "Unpublish this page?"
+msgstr "Unpublish this page?"
+
+#: src/routes/_authenticated/notifications.tsx:167
+#: src/routes/_authenticated/notifications.tsx:371
 msgid "Unread"
 msgstr "Unread"
-
-#: src/routes/_authenticated/notifications.tsx:148
-msgid "Unread notifications"
-msgstr "Unread notifications"
 
 #: src/components/worker-form.tsx:254
 msgid "Until the worker finishes setting up the account"
 msgstr "Until the worker finishes setting up the account"
 
-#: src/routes/_authenticated/notifications.tsx:448
+#: src/routes/_authenticated/notifications.tsx:421
 msgid "Updating..."
 msgstr "Updating..."
 
@@ -3291,7 +3340,7 @@ msgstr "Updating..."
 msgid "Uppercase English letter"
 msgstr "Uppercase English letter"
 
-#: src/components/home-parts.tsx:144
+#: src/components/home-parts.tsx:150
 #: src/components/place-shared.tsx:256
 #: src/components/report-form.tsx:279
 msgid "Urgent"
@@ -3301,7 +3350,7 @@ msgstr "Urgent"
 msgid "Use {max} characters or fewer."
 msgstr "Use {max} characters or fewer."
 
-#: src/components/content-form.tsx:54
+#: src/components/content-form.tsx:57
 msgid "Use lowercase English letters, digits and single dashes, like about-us."
 msgstr "Use lowercase English letters, digits and single dashes, like about-us."
 
@@ -3309,18 +3358,19 @@ msgstr "Use lowercase English letters, digits and single dashes, like about-us."
 msgid "Use my current location"
 msgstr "Use my current location"
 
-#: src/routes/_authenticated/admin/$admin_id.tsx:94
+#: src/routes/_authenticated/admin/$admin_id.tsx:116
 msgid "User"
 msgstr "User"
 
-#: src/routes/_authenticated/admin/$admin_id.tsx:93
+#: src/routes/_authenticated/admin/$admin_id.tsx:115
 msgid "User not found"
 msgstr "User not found"
 
 #: src/lib/nav.tsx:152
 #: src/lib/nav.tsx:188
-#: src/routes/_authenticated/admin/$admin_id.tsx:95
+#: src/routes/_authenticated/admin/$admin_id.tsx:117
 #: src/routes/_authenticated/admin/index.tsx:97
+#: src/routes/_authenticated/announcements.tsx:174
 msgid "Users"
 msgstr "Users"
 
@@ -3345,7 +3395,7 @@ msgstr "Verify your email first — we sent a 6-digit code."
 msgid "View only. Editing is for the manager."
 msgstr "View only. Editing is for the manager."
 
-#: src/components/content-form.tsx:191
+#: src/components/content-form.tsx:217
 msgid "View page"
 msgstr "View page"
 
@@ -3354,7 +3404,6 @@ msgstr "View page"
 msgid "Villa"
 msgstr "Villa"
 
-#: src/routes/_authenticated/expenses.tsx:108
 #: src/routes/_authenticated/place/$place_id.tsx:308
 msgid "Visible to the manager only."
 msgstr "Visible to the manager only."
@@ -3363,12 +3412,16 @@ msgstr "Visible to the manager only."
 msgid "Visitors can no longer open it. This cannot be undone from the app."
 msgstr "Visitors can no longer open it. This cannot be undone from the app."
 
+#: src/components/content-form.tsx:201
+msgid "Visitors will no longer see it. Edits you have not saved are saved with it as a draft."
+msgstr "Visitors will no longer see it. Edits you have not saved are saved with it as a draft."
+
 #: src/routes/signin.tsx:51
 msgid "Wait a little, then try again."
 msgstr "Wait a little, then try again."
 
 #: src/components/ticket-parts.tsx:88
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:294
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:298
 msgid "Was due {due}"
 msgstr "Was due {due}"
 
@@ -3393,7 +3446,7 @@ msgstr "We could not load the asset."
 msgid "We could not load the bookings for this property."
 msgstr "We could not load the bookings for this property."
 
-#: src/routes/p/$lang/$slug.tsx:73
+#: src/routes/p/$lang/$slug.tsx:102
 msgid "We could not load this page. Try again later."
 msgstr "We could not load this page. Try again later."
 
@@ -3405,7 +3458,7 @@ msgstr "We could not load this property."
 msgid "We could not load this worker."
 msgstr "We could not load this worker."
 
-#: src/routes/_authenticated/home.tsx:392
+#: src/routes/_authenticated/home.tsx:394
 msgid "We could not load your places."
 msgstr "We could not load your places."
 
@@ -3445,11 +3498,11 @@ msgstr "We will send a verification code to your email after you register."
 msgid "We will send an invitation to the worker's email."
 msgstr "We will send an invitation to the worker's email."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:585
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:589
 msgid "We will send the reason to {reporter} with a notification."
 msgstr "We will send the reason to {reporter} with a notification."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:587
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:591
 msgid "We will send the reason to the reporter with a notification."
 msgstr "We will send the reason to the reporter with a notification."
 
@@ -3477,7 +3530,7 @@ msgstr "What the repair cost"
 msgid "When a worker reports damage, the ticket will appear here."
 msgstr "When a worker reports damage, the ticket will appear here."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:298
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:302
 msgid "When the repair is done, add photos of the finished work and what it cost."
 msgstr "When the repair is done, add photos of the finished work and what it cost."
 
@@ -3485,12 +3538,12 @@ msgstr "When the repair is done, add photos of the finished work and what it cos
 msgid "When to create the ticket"
 msgstr "When to create the ticket"
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:373
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:377
 msgid "Who did what to this ticket and when, newest first."
 msgstr "Who did what to this ticket and when, newest first."
 
 #: src/lib/nav.tsx:213
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:656
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:660
 #: src/routes/_authenticated/worker/$worker_id.tsx:37
 msgid "Worker"
 msgstr "Worker"
@@ -3506,8 +3559,9 @@ msgstr "Worker's language"
 
 #: src/components/account-links.tsx:26
 #: src/lib/nav.tsx:171
-#: src/routes/_authenticated/announcements.tsx:107
-#: src/routes/_authenticated/home.tsx:437
+#: src/routes/_authenticated/admin/$admin_id.tsx:186
+#: src/routes/_authenticated/announcements.tsx:162
+#: src/routes/_authenticated/home.tsx:439
 #: src/routes/_authenticated/place/$place_id.tsx:246
 #: src/routes/_authenticated/places.tsx:36
 #: src/routes/_authenticated/worker/$worker_id.tsx:38
@@ -3519,11 +3573,15 @@ msgstr "Workers"
 msgid "Workers sign in from the invitation their manager sends."
 msgstr "Workers sign in from the invitation their manager sends."
 
+#: src/routes/_authenticated/admin/$admin_id.tsx:175
+msgid "Works for"
+msgstr "Works for"
+
 #: src/components/user-support.tsx:122
 msgid "Write a subject."
 msgstr "Write a subject."
 
-#: src/components/content-form.tsx:55
+#: src/components/content-form.tsx:58
 msgid "Write the content."
 msgstr "Write the content."
 
@@ -3532,31 +3590,31 @@ msgid "Write the details."
 msgstr "Write the details."
 
 #: src/routes/_authenticated/booking/$booking_id.tsx:83
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:474
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:478
 msgid "Write the reason."
 msgstr "Write the reason."
 
-#: src/components/admin-support.tsx:63
+#: src/components/admin-support.tsx:80
 msgid "Write the reply."
 msgstr "Write the reply."
 
-#: src/routes/_authenticated/announcements.tsx:49
+#: src/routes/_authenticated/announcements.tsx:88
 msgid "Write the text in Arabic."
 msgstr "Write the text in Arabic."
 
-#: src/routes/_authenticated/announcements.tsx:47
+#: src/routes/_authenticated/announcements.tsx:86
 msgid "Write the text in English."
 msgstr "Write the text in English."
 
-#: src/routes/_authenticated/announcements.tsx:48
+#: src/routes/_authenticated/announcements.tsx:87
 msgid "Write the title in Arabic."
 msgstr "Write the title in Arabic."
 
-#: src/routes/_authenticated/announcements.tsx:46
+#: src/routes/_authenticated/announcements.tsx:85
 msgid "Write the title in English."
 msgstr "Write the title in English."
 
-#: src/components/content-form.tsx:52
+#: src/components/content-form.tsx:55
 msgid "Write the title."
 msgstr "Write the title."
 
@@ -3572,9 +3630,13 @@ msgstr "Wrong email or password."
 msgid "Years"
 msgstr "Years"
 
-#: src/routes/_authenticated/home.tsx:611
+#: src/routes/_authenticated/home.tsx:613
 msgid "You are not assigned to a place yet."
 msgstr "You are not assigned to a place yet."
+
+#: src/routes/_authenticated/notifications.tsx:147
+msgid "You are up to date."
+msgstr "You are up to date."
 
 #: src/routes/_authenticated/admin/index.tsx:182
 msgid "You cannot change the status of your own account."
@@ -3588,7 +3650,7 @@ msgstr "You cannot sign in until the manager’s account is reactivated."
 msgid "You do not have permission to do this."
 msgstr "You do not have permission to do this."
 
-#: src/routes/_authenticated/notifications.tsx:221
+#: src/routes/_authenticated/notifications.tsx:198
 msgid "You don't have any notifications in this category."
 msgstr "You don't have any notifications in this category."
 
@@ -3640,7 +3702,7 @@ msgstr "Your password is changed."
 msgid "Your photo"
 msgstr "Your photo"
 
-#: src/routes/_authenticated/home.tsx:384
+#: src/routes/_authenticated/home.tsx:386
 msgid "Your places"
 msgstr "Your places"
 
@@ -3652,6 +3714,6 @@ msgstr "Your request goes to the Amlak team and the reply appears here."
 msgid "Your session has ended. Sign in again."
 msgstr "Your session has ended. Sign in again."
 
-#: src/routes/_authenticated/ticket/$ticket_id.tsx:290
+#: src/routes/_authenticated/ticket/$ticket_id.tsx:294
 msgid "Your task"
 msgstr "Your task"
