@@ -184,7 +184,7 @@
 @media (min-width: 70rem) {
   :root {
     --band-min-h: 206px;
-    --stat-min-h: 240px;
+    --stat-min-h: 250px;
   }
 }
 

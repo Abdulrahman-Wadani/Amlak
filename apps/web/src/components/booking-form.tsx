@@ -280,6 +280,8 @@ export function BookingForm({ placeId: startPlace }: { placeId?: string }) {
                 {...invalid("name", "b-name")}
               />
             </Field>
+            {/* Phone and email side by side on the desktop, so the whole form fits a laptop screen without scrolling. */}
+            <FieldRow>
             <Field
               id="b-phone"
               required
@@ -316,6 +318,7 @@ export function BookingForm({ placeId: startPlace }: { placeId?: string }) {
                 {...invalid("email", "b-email")}
               />
             </Field>
+            </FieldRow>
             <FieldRow>
               <Field
                 id="b-count"

@@ -266,7 +266,8 @@ function ManagerHome() {
       {/* The figures, then the places in one card. */}
       <div className="flex min-w-0 flex-col gap-4 desk:gap-6">
         <div className="min-w-0">
-          <div className="grid items-stretch gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))]">
+          {/* Aligned to the top: opening one card's Details lengthens that card only. Closed, they share a minimum height. */}
+          <div className="grid items-start gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))]">
             <StatCard
               compactOnPhone
               icon={<Wrench strokeWidth={1.8} />}
@@ -312,8 +313,6 @@ function ManagerHome() {
               value={number(checkIns + checkOuts)}
               note={loading ? null : arrivalsNote(checkIns, checkOuts)}
               details={checkIns + checkOuts > 0 ? <TodayDetails rows={today} /> : undefined}
-              // Who arrives and leaves today is the morning's first question: up to three show at once.
-              startOpen={checkIns + checkOuts > 0 && checkIns + checkOuts <= 3}
             />
             <StatCard
               compactOnPhone
@@ -550,7 +549,7 @@ function WorkerHome() {
         />
       )}
       {/* The same cards as the manager's home: icon, compact on the phone, one even row. */}
-      <div className="grid items-stretch gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]">
+      <div className="grid items-start gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]">
         <StatCard
           compactOnPhone
           icon={<Wrench strokeWidth={1.8} />}
