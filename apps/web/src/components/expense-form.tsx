@@ -173,7 +173,7 @@ export function ExpenseForm({ token, expense }: { token: string; expense?: Expen
                 <div className="flex min-w-0 flex-[1_1_200px] flex-col gap-2">
                   <Button type="button" variant="outline" className="w-full" onClick={photograph}>
                     <Camera aria-hidden="true" />
-                    <Trans>Photograph receipt</Trans>
+                    <Trans>Add receipt photo</Trans>
                   </Button>
                   <span className="text-[13px] text-muted-foreground">
                     <Trans>A clear photo of the amount and date.</Trans>
@@ -184,7 +184,7 @@ export function ExpenseForm({ token, expense }: { token: string; expense?: Expen
                 ref={input}
                 type="file"
                 accept="image/*"
-                capture="environment"
+                // No capture attribute: the phone offers the camera or a photo already taken.
                 className="hidden"
                 onChange={(e) => {
                   setReceipt(e.target.files?.[0] ?? null)

@@ -42,11 +42,11 @@ msgstr ": "
 msgid "“My reports” shows the reports you sent and their status, with photos and no costs."
 msgstr "«بلاغاتي» تعرض البلاغات التي أرسلتها وحالتها، بالصور ومن دون أي تكاليف."
 
-#: src/components/panel.tsx:500
+#: src/components/panel.tsx:502
 msgid "(optional)"
 msgstr "(اختياري)"
 
-#: src/components/panel.tsx:492
+#: src/components/panel.tsx:494
 msgid "(required)"
 msgstr "(إجباري)"
 
@@ -361,6 +361,10 @@ msgstr "إضافة مصروف"
 msgid "Add maintenance ticket"
 msgstr "إضافة تذكرة صيانة"
 
+#: src/components/report-form.tsx:239
+msgid "Add photos"
+msgstr "إضافة صور"
+
 #: src/components/report-form.tsx:240
 msgid "Add photos that show the damage."
 msgstr "أضف صورًا توضّح العطل."
@@ -371,6 +375,10 @@ msgstr "أضف صورًا توضّح العطل."
 #: src/routes/_authenticated/places.tsx:151
 msgid "Add place"
 msgstr "إضافة عقار"
+
+#: src/components/expense-form.tsx:176
+msgid "Add receipt photo"
+msgstr "إضافة صورة الإيصال"
 
 #: src/components/asset-schedules.tsx:132
 #: src/components/asset-schedules.tsx:350
@@ -1963,7 +1971,7 @@ msgid "New support request"
 msgstr "طلب دعم جديد"
 
 #: src/components/pager.tsx:46
-#: src/components/panel.tsx:468
+#: src/components/panel.tsx:470
 #: src/routes/_authenticated/notifications.tsx:286
 msgid "Next"
 msgstr "التالي"
@@ -2220,7 +2228,7 @@ msgid "Page unpublished."
 msgstr "أُلغي نشر الصفحة."
 
 #: src/components/pager.tsx:20
-#: src/components/panel.tsx:456
+#: src/components/panel.tsx:458
 msgid "Pages"
 msgstr "الصفحات"
 
@@ -2293,10 +2301,6 @@ msgstr "صورة بعد الإصلاح {n}"
 #: src/routes/_authenticated/profile.tsx:145
 msgid "Photo saved."
 msgstr "حُفظت الصورة."
-
-#: src/components/expense-form.tsx:176
-msgid "Photograph receipt"
-msgstr "تصوير الإيصال"
 
 #: src/components/report-form.tsx:230
 #: src/lib/errors.ts:116
@@ -2382,7 +2386,7 @@ msgid "Preventive"
 msgstr "وقائية"
 
 #: src/components/pager.tsx:32
-#: src/components/panel.tsx:465
+#: src/components/panel.tsx:467
 #: src/routes/_authenticated/notifications.tsx:262
 msgid "Previous"
 msgstr "السابق"
@@ -2695,7 +2699,7 @@ msgstr "حفظ العقار"
 msgid "Saving…"
 msgstr "جارٍ الحفظ…"
 
-#: src/components/panel.tsx:290
+#: src/components/panel.tsx:292
 msgid "Scroll to see the rest"
 msgstr "مرّر لرؤية البقية"
 
@@ -2870,10 +2874,6 @@ msgstr "طلبات الدعم"
 #: src/routes/_authenticated/notifications.tsx:328
 msgid "Support ticket resolved"
 msgstr "حُلّت تذكرة الدعم"
-
-#: src/components/report-form.tsx:239
-msgid "Take a photo"
-msgstr "التقاط صورة"
 
 #: src/components/place-form.tsx:256
 msgid "Tap the lock icon next to the site address."
@@ -3430,8 +3430,8 @@ msgid "We sent the link"
 msgstr "أرسلنا الرابط"
 
 #: src/components/location-permission.tsx:42
-msgid "We use it only when you tap “Take a photo” to attach damage and receipt photos. We never take photos in the background."
-msgstr "نستخدمها فقط عند ضغطك على «التقاط صورة» لإرفاق صور العطل والإيصالات. لا نصوّر شيئًا في الخلفية."
+msgid "We use it only when you tap “Add photos” to attach damage and receipt photos. We never take photos in the background."
+msgstr "نستخدمها فقط عند ضغطك على «إضافة صور» لإرفاق صور العطل والإيصالات. لا نصوّر شيئًا في الخلفية."
 
 #: src/components/location-permission.tsx:47
 msgid "We use your location once to drop the place’s pin on the map. We do not track your location or keep it afterwards."

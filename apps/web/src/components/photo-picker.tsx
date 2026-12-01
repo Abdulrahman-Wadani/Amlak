@@ -22,7 +22,7 @@ export function rememberAsked() {
 }
 
 /**
- * "Take a photo" and the photos chosen: a dashed button that opens the
+ * "Add photos" and the photos chosen: a dashed button that opens the
  * phone's camera-or-gallery chooser (after the design's camera permission
  * step, the first time) and
  * square previews with a delete button each.
@@ -37,7 +37,7 @@ export function PhotoPicker({
 }: {
   photos: File[]
   onChange: (photos: File[]) => void
-  /** The button's text, e.g. "Take a photo" or "Photo after repair". */
+  /** The button's text, e.g. "Add photos" or "Photo after repair". */
   label: ReactNode
   hint?: ReactNode
   max?: number

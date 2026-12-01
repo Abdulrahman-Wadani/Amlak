@@ -40,7 +40,7 @@ export function LocationPermission({
           <DialogDescription className="m-0 max-w-[26em] text-[15px] leading-[1.8] text-muted-foreground">
             {camera ? (
               <Trans>
-                We use it only when you tap “Take a photo” to attach damage and receipt photos. We never take photos in
+                We use it only when you tap “Add photos” to attach damage and receipt photos. We never take photos in
                 the background.
               </Trans>
             ) : (

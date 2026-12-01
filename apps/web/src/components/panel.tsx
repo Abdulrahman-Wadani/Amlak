@@ -137,8 +137,10 @@ export function TabbedPanel<K extends string>({
             {tabs
               .filter((tab) => opened.includes(tab.key))
               .map((tab) => (
-                // One height for every tab, so the card does not jump when the tab
-                // changes; a longer list scrolls up and down inside it.
+                // Desktop: one height for every tab, so the card does not jump when the
+                // tab changes; a longer list scrolls inside it and, at its end, hands
+                // the scroll on to the page (no overscroll-contain). Phone: no inner
+                // scroll at all; the list is as long as it is and the page scrolls.
                 <div
                   key={tab.key}
                   role="tabpanel"
@@ -147,7 +149,7 @@ export function TabbedPanel<K extends string>({
                   hidden={tab.key !== value}
                   // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling region must be reachable by keyboard
                   tabIndex={0}
-                  className="-mx-1 h-[440px] min-w-0 flex-col overflow-x-hidden overflow-y-auto overscroll-contain px-1 pb-1 [scrollbar-width:thin] desk:h-[420px] [&:not([hidden])]:flex"
+                  className="-mx-1 min-w-0 flex-col px-1 pb-1 [scrollbar-width:thin] desk:h-[420px] desk:overflow-x-hidden desk:overflow-y-auto [&:not([hidden])]:flex"
                 >
                   {tab.content}
                 </div>
@@ -274,7 +276,7 @@ export function ScrollList({
       className={
         inTab
           ? "box-border flex flex-none flex-col gap-3"
-          : `box-border flex max-h-[304px] flex-none snap-y snap-mandatory flex-col gap-3 overflow-x-hidden overflow-y-auto overscroll-contain pe-1 [scrollbar-width:thin] ${scrolls ? "pb-10 [mask-image:linear-gradient(to_bottom,#000_calc(100%-40px),transparent)]" : ""}`
+          : `box-border flex max-h-[304px] flex-none snap-y snap-mandatory flex-col gap-3 overflow-x-hidden overflow-y-auto pe-1 [scrollbar-width:thin] ${scrolls ? "pb-10 [mask-image:linear-gradient(to_bottom,#000_calc(100%-40px),transparent)]" : ""}`
       }
     >
       {children}

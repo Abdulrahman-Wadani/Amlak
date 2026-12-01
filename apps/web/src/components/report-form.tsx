@@ -236,7 +236,7 @@ export function ReportForm({ placeId: startPlace }: { placeId?: string }) {
                   clear("photos")
                 }}
                 error={errors.photos}
-                label={<Trans>Take a photo</Trans>}
+                label={<Trans>Add photos</Trans>}
                 hint={<Trans>Add photos that show the damage.</Trans>}
               />
             </div>
