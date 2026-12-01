@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react"
-import { useEmbedded } from "@/components/panel"
+import { FieldNeed, useEmbedded } from "@/components/panel"
 import {
   keepPreviousData,
   useMutation,
@@ -16,8 +16,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Dialog,
   DialogContent,
-  DialogFooter,
-  DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
 import {
@@ -436,13 +434,12 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
       >
         <DialogContent
           showCloseButton={false}
-          className="grid-rows-[auto_minmax(0,1fr)] max-h-[calc(100dvh-2rem)] sm:max-w-md"
+          // The same dialog as on the booking page: square, bordered, an xl title, buttons side by side.
+          className="box-border flex max-h-[calc(100dvh-2rem)] flex-col gap-3 rounded-none border border-border bg-card p-6 shadow-lg ring-0 sm:max-w-[440px]"
         >
-          <DialogHeader>
-            <DialogTitle>
-              <Trans>Cancel this booking?</Trans>
-            </DialogTitle>
-          </DialogHeader>
+          <DialogTitle className="m-0 text-xl leading-[1.4] font-bold">
+            <Trans>Cancel this booking?</Trans>
+          </DialogTitle>
 
           <form
             id="booking-cancel-form"
@@ -468,7 +465,8 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="booking-cancel-reason">
-                  <Trans>Cancellation reason</Trans>
+                  <Trans>Reason for cancelling</Trans>
+                  <FieldNeed required />
                 </FieldLabel>
                 <Textarea
                   id="booking-cancel-reason"
@@ -498,7 +496,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
             )}
             </div>
 
-            <DialogFooter>
+            <div className="flex flex-wrap justify-end gap-2.5 pt-3">
               <Button
                 type="button"
                 variant="outline"
@@ -510,10 +508,10 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
               >
                 <Trans>Back</Trans>
               </Button>
-              <Button type="submit" form="booking-cancel-form" variant="destructive" disabled={busy}>
-                {cancelMutation.isPending ? <Trans>Cancelling…</Trans> : <Trans>Confirm cancel</Trans>}
+              <Button type="submit" form="booking-cancel-form" variant="destructive-soft" disabled={busy}>
+                {cancelMutation.isPending ? <Trans>Cancelling…</Trans> : <Trans>Cancel booking</Trans>}
               </Button>
-            </DialogFooter>
+            </div>
           </form>
         </DialogContent>
       </Dialog>
@@ -529,17 +527,16 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
       >
         <DialogContent
           showCloseButton={false}
-          className="grid-rows-[auto_minmax(0,1fr)] max-h-[calc(100dvh-2rem)] sm:max-w-md"
+          // Square and bordered like every other confirmation.
+          className="box-border flex max-h-[calc(100dvh-2rem)] flex-col gap-3 rounded-none border border-border bg-card p-6 shadow-lg ring-0 sm:max-w-[440px]"
         >
-          <DialogHeader>
-            <DialogTitle>
-              {confirmStay?.action === "check-out" ? (
-                <Trans>Check this guest out?</Trans>
-              ) : (
-                <Trans>Check this guest in?</Trans>
-              )}
-            </DialogTitle>
-          </DialogHeader>
+          <DialogTitle className="m-0 text-xl leading-[1.4] font-bold">
+            {confirmStay?.action === "check-out" ? (
+              <Trans>Check this guest out?</Trans>
+            ) : (
+              <Trans>Check this guest in?</Trans>
+            )}
+          </DialogTitle>
 
           <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-1">
             {confirmStay && (
@@ -573,7 +570,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
             )}
           </div>
 
-          <DialogFooter>
+          <div className="flex flex-wrap justify-end gap-2.5 pt-1">
             <Button
               type="button"
               variant="outline"
@@ -604,7 +601,7 @@ export function PlaceBookings({ placeId }: { placeId: string }) {
                 <Trans>Confirm check-in</Trans>
               )}
             </Button>
-          </DialogFooter>
+          </div>
         </DialogContent>
       </Dialog>
     </Card>

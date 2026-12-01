@@ -155,20 +155,23 @@ function NotificationsPage() {
         <ListToolbar
           filters={
             // Refresh sits at the end of the filters' row, not on a row of its own.
-            <div className="flex min-w-0 items-center justify-between gap-2">
-            <div role="group" aria-label={t`Filter notifications`} className="flex min-w-0 flex-wrap gap-2">
+            // Refresh lines up with the first row of filters if they ever wrap.
+            <div className="flex min-w-0 items-start justify-between gap-2">
+            {/* Tighter tabs on the phone, so all three and Refresh fit on one line in Arabic too. */}
+            <div role="group" aria-label={t`Filter notifications`} className="flex min-w-0 flex-wrap gap-2 max-desk:[&>.am-tab]:px-2">
               {filterButton("all", <Trans>All</Trans>)}
               {filterButton(
                 "unread",
                 <>
                   <Trans>Unread</Trans>
-                  <span className="am-tab-count">{money(unreadCount)}</span>
+                  {/* No "0": it took the room that kept the three filters on one line in Arabic. */}
+                  {unreadCount > 0 && <span className="am-tab-count">{money(unreadCount)}</span>}
                 </>,
               )}
               {filterButton("read", <Trans>Read</Trans>)}
             </div>
             {/* Icon only on the phone, so it stays in the filters' row; the label is still read out. */}
-            <Button type="button" variant="outline" onClick={loadNotifications} disabled={loading} aria-label={t`Refresh`}>
+            <Button type="button" variant="outline" className="flex-none" onClick={loadNotifications} disabled={loading} aria-label={t`Refresh`}>
               <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
               <span className="hidden desk:inline">
                 <Trans>Refresh</Trans>

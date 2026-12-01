@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react"
+import { Fragment, useCallback, useEffect, useState, type FormEvent } from "react"
 import { Link, createFileRoute, useParams } from "@tanstack/react-router"
 import { Trans } from "@lingui/react/macro"
 import { plural, t } from "@lingui/core/macro"
@@ -412,17 +412,11 @@ function TicketPage() {
         <>
           {/* On the phone what broke (description and photos) comes first, then the forms; on the desktop the
               actions come first. The order changes in the page itself, so keyboard and screen readers follow it. */}
-          {desk ? (
-            <>
-              {actionCards}
-              {whatHappened}
-            </>
-          ) : (
-            <>
-              {whatHappened}
-              {actionCards}
-            </>
-          )}
+          {/* Keyed, so when the order flips (a tablet turned across the breakpoint) React moves the blocks
+              instead of remounting them, and nothing typed in their forms is lost. */}
+          {(desk ? ["actions", "what"] : ["what", "actions"]).map((block) => (
+            <Fragment key={block}>{block === "actions" ? actionCards : whatHappened}</Fragment>
+          ))}
         </>
       )}
     </Page>
@@ -605,7 +599,7 @@ function ReviewPanel({
         </PhoneActionBar>
       )}
       <Dialog open={rejecting} onOpenChange={(open) => !open && !busy && setRejecting(false)}>
-        <DialogContent showCloseButton={false} className="box-border flex flex-col gap-3 rounded-[4px] bg-card p-6 ring-0 sm:max-w-[440px]">
+        <DialogContent showCloseButton={false} className="box-border flex flex-col gap-3 rounded-none border border-border bg-card p-6 shadow-lg ring-0 sm:max-w-[440px]">
           <DialogTitle className="m-0 text-xl leading-[1.4] font-bold">
             <Trans>Reject ticket</Trans>
           </DialogTitle>

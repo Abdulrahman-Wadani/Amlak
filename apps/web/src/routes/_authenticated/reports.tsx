@@ -194,21 +194,29 @@ function ReportsPage() {
             </p>
           )}
           <Chart rows={rows} lang={lang} monthLabel={(d) => dateFormat({ month: "short" }).format(d)} format={number} />
-          {/* Four narrow columns that fit the card at any width: nothing scrolls sideways. */}
+          {/* Four narrow columns that fit the card at any width: nothing scrolls sideways. The headers are a
+              size smaller on the phone and break only between words, so "Expenses" stays whole. */}
           <section className="min-w-0 border border-border bg-card">
             <table className="w-full table-fixed border-collapse text-sm desk:text-[15px]">
+              {/* Short month names need less room than the amounts and their headers. */}
+              <colgroup>
+                <col className="w-[22%]" />
+                <col className="w-[26%]" />
+                <col className="w-[26%]" />
+                <col className="w-[26%]" />
+              </colgroup>
               <thead>
                 <tr className="border-b border-border text-start text-[13px] font-semibold text-muted-foreground">
-                  <th scope="col" className="px-2.5 py-3 text-start font-semibold [overflow-wrap:anywhere] desk:px-4">
+                  <th scope="col" className="px-2.5 py-3 text-start font-semibold text-[12px] [overflow-wrap:break-word] desk:px-4 desk:text-[13px]">
                     <Trans>Month</Trans>
                   </th>
-                  <th scope="col" className="px-1.5 py-3 text-end font-semibold [overflow-wrap:anywhere] desk:px-4">
+                  <th scope="col" className="px-1 py-3 text-end font-semibold text-[12px] [overflow-wrap:break-word] desk:px-4 desk:text-[13px]">
                     <Trans>Income</Trans>
                   </th>
-                  <th scope="col" className="px-1.5 py-3 text-end font-semibold [overflow-wrap:anywhere] desk:px-4">
+                  <th scope="col" className="px-1 py-3 text-end font-semibold text-[12px] [overflow-wrap:break-word] desk:px-4 desk:text-[13px]">
                     <Trans>Expenses</Trans>
                   </th>
-                  <th scope="col" className="px-1.5 py-3 text-end font-semibold [overflow-wrap:anywhere] desk:px-4">
+                  <th scope="col" className="px-1 py-3 text-end font-semibold text-[12px] [overflow-wrap:break-word] desk:px-4 desk:text-[13px]">
                     <Trans>Profit</Trans>
                   </th>
                 </tr>
