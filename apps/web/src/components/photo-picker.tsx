@@ -62,7 +62,8 @@ export function PhotoPicker({
         aria-invalid={error ? true : undefined}
         disabled={photos.length >= max}
         onClick={open}
-        className="flex h-24 w-full cursor-pointer flex-col items-center justify-center gap-1.5 border-[1.5px] border-dashed border-primary bg-primary/6 text-[15px] font-semibold text-primary disabled:cursor-not-allowed disabled:opacity-50"
+        // Red when it is the field in error, like an invalid input.
+        className={`flex h-24 w-full cursor-pointer flex-col items-center justify-center gap-1.5 border-[1.5px] border-dashed text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-50 ${error ? "border-destructive bg-destructive/5 text-destructive" : "border-primary bg-primary/6 text-primary"}`}
       >
         <Camera aria-hidden="true" className="size-6" strokeWidth={1.8} />
         {label}

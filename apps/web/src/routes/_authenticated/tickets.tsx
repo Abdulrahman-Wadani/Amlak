@@ -327,9 +327,6 @@ function MyTasks() {
           </div>
         )}
 
-        <p className="m-0 text-[13px] text-muted-foreground">
-          <Trans>“My reports” shows the reports you sent and their status, with photos and no costs.</Trans>
-        </p>
       </Panel>
     </Page>
   )

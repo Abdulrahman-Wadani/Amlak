@@ -42,8 +42,9 @@ function monthsOf(from: string, to: string) {
 /** Income, expenses and profit for a period and the places, with a month by month chart and table. */
 function ReportsPage() {
   const { accessToken } = useAuth()
-  const { number, money, lang, dateFormat } = useFormat()
-  const [period, setPeriod] = useState<Period>("SIX")
+  const { number, amount, lang, dateFormat } = useFormat()
+  // This month first: the question a manager opens Finance with.
+  const [period, setPeriod] = useState<Period>("MONTH")
   const today = isoDay(new Date())
   const [custom, setCustom] = useState({ from: isoDay(new Date(new Date().getFullYear(), new Date().getMonth() - 2, 1)), to: today })
   const [places, setPlaces] = useState<Place[] | null>(null)
@@ -112,7 +113,7 @@ function ReportsPage() {
     <Page
       title={<Trans>Financial reports</Trans>}
       phoneTitle={<Trans>Reports</Trans>}
-      description={<Trans>In Saudi riyals. Visible to the manager only.</Trans>}
+      description={<Trans>In Saudi riyals.</Trans>}
       phoneEnd="none"
       actions={
         <Link to="/expenses" className={cn(buttonVariants({ variant: "outline" }))}>
@@ -182,7 +183,7 @@ function ReportsPage() {
             <p className="m-0 text-[13px] text-muted-foreground">
               <Trans>
                 Places in other currencies are not added to these totals:{" "}
-                {others.map((x) => money(x.profit, x.currency)).join(", ")} profit.
+                {others.map((x) => amount(x.profit, x.currency)).join(", ")} profit.
               </Trans>
             </p>
           )}
@@ -301,7 +302,9 @@ function Chart({
         <div className="flex flex-1 justify-around px-2 text-[13px] text-muted-foreground desk:text-lg">
           {rows.map((row) => (
             <span key={row.from} className="min-w-0 flex-1 truncate text-center">
-              {monthLabel(row.month)}
+              {/* Arabic month names do not fit six to a phone row: the month's number there; the table below names them. */}
+              <span className={lang === "ar" ? "hidden desk:inline" : undefined}>{monthLabel(row.month)}</span>
+              {lang === "ar" && <span className="desk:hidden">{row.month.getMonth() + 1}</span>}
             </span>
           ))}
         </div>

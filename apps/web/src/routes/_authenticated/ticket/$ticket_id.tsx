@@ -53,7 +53,7 @@ function TicketPage() {
   const { ticket_id } = useParams({ from: "/_authenticated/ticket/$ticket_id" })
   const { accessToken, user } = useAuth()
   const isManager = user?.role === "MANAGER"
-  const { date, relative, dateFormat, number } = useFormat()
+  const { date, dateFormat, number } = useFormat()
 
   const [ticket, setTicket] = useState<Ticket | null>(null)
   const [asset, setAsset] = useState<Asset | null>(null)
@@ -182,6 +182,8 @@ function TicketPage() {
     history.sort((a, b) => b.at.localeCompare(a.at))
   }
 
+  // While the manager's "Assignee and due date" card shows them, Details does not repeat them.
+  const editing = Boolean(isManager && approved && place)
   const detailRows = ticket
     ? [
         { label: <Trans>Status</Trans>, value: <TicketChip ticket={ticket} /> },
@@ -194,10 +196,10 @@ function TicketPage() {
               },
             ]
           : []),
-        ...(!pending && ticket.status !== "REJECTED" && nameOf(ticket.assignee_id)
+        ...(!editing && !pending && ticket.status !== "REJECTED" && nameOf(ticket.assignee_id)
           ? [{ label: <Trans>Assigned to</Trans>, value: nameOf(ticket.assignee_id) }]
           : []),
-        ...(approved && due ? [{ label: <Trans>Due</Trans>, value: due }] : []),
+        ...(!editing && approved && due ? [{ label: <Trans>Due</Trans>, value: due }] : []),
         ...(approved && ticket.estimated_cost != null && place
           ? [{ label: <Trans>Estimated cost</Trans>, value: <Amount value={ticket.estimated_cost} currency={place.currency} bold={false} /> }]
           : []),
@@ -233,7 +235,9 @@ function TicketPage() {
         )
       }
       phoneTitle={<Trans>Maintenance ticket</Trans>}
-      phoneSubtitle={ticket && place ? t`${place.place_name}, ${relative(ticket.created_at)}` : undefined}
+      // The title already names the place: the line under it says when it was reported.
+      description={ticket ? <Trans>Reported on {date(ticket.created_at, { day: "numeric", month: "long" })}</Trans> : undefined}
+      phoneSubtitle={ticket ? t`Reported on ${date(ticket.created_at, { day: "numeric", month: "long" })}` : undefined}
       parent={
         isManager
           ? { label: <Trans>Maintenance tickets</Trans>, link: { to: "/tickets" } }
@@ -428,7 +432,7 @@ function ReviewPanel({
   phone?: boolean
 }) {
   const { accessToken } = useAuth()
-  const { money } = useFormat()
+  const { amount } = useFormat()
   const [cost, setCost] = useState("")
   const [assignee, setAssignee] = useState("")
   const [due, setDue] = useState("")
@@ -515,7 +519,7 @@ function ReviewPanel({
           error={errors.cost}
           hint={
             remaining != null ? (
-              <Trans>Left in this place’s budget this month: {money(remaining, place.currency, { maximumFractionDigits: 0 })}</Trans>
+              <Trans>Left in this place’s budget this month: {amount(remaining, place.currency)}</Trans>
             ) : (
               <Trans>In Saudi riyals.</Trans>
             )

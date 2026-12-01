@@ -51,7 +51,8 @@ export function Amount({
   return (
     <span className={`whitespace-nowrap ${className}`}>
       <span className={`font-mono tabular-nums ${bold ? "font-bold" : ""}`}>{number(value, moneyDigits(value))}</span>{" "}
-      <span className={`text-[0.8em] ${bold ? "font-semibold" : ""}`}>{label(currency)}</span>
+      {/* The currency in the text face: "ر.س" in mono read like code. */}
+      <span className={`font-sans text-[0.8em] ${bold ? "font-semibold" : ""}`}>{label(currency)}</span>
     </span>
   )
 }

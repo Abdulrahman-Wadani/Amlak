@@ -337,7 +337,8 @@ export function ReportForm({ placeId: startPlace }: { placeId?: string }) {
               </p>
             )}
 
-            <div className="hidden desk:block">
+            {/* In a popup the buttons are held at its bottom on the desktop too. */}
+            <div className={popup ? "sticky -bottom-4 z-10 -mx-4 -mb-4 hidden border-t border-border bg-card px-4 py-3 desk:block" : "hidden desk:block"}>
               <FormButtons>
                 <FormCancel to={{ to: "/tickets" }} />
                 {send}

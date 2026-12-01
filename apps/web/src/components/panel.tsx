@@ -300,7 +300,7 @@ export function Initial({ name, size = 36 }: { name: string; size?: number }) {
     <span
       aria-hidden="true"
       style={{ width: size, height: size }}
-      className="inline-flex flex-none items-center justify-center rounded-full bg-secondary text-[15px] font-bold text-primary"
+      className="inline-flex flex-none items-center justify-center rounded-full bg-secondary text-[15px] font-bold text-primary-hover"
     >
       {name.trim().charAt(0).toUpperCase()}
     </span>
@@ -452,6 +452,8 @@ export function ListFooter({
   const { number } = useFormat()
   if (total === 0) return null
   const pages = Math.max(1, Math.ceil(total / pageSize))
+  // One page: "1 to 4 of 4" says nothing the list does not show.
+  if (pages === 1) return null
   const from = (page - 1) * pageSize + 1
   const to = Math.min(total, page * pageSize)
   return (
@@ -460,17 +462,12 @@ export function ListFooter({
         {range(number(from), number(to), number(total))}
       </span>
       <div className="flex gap-2">
-        {/* One page: nothing to move between, so no buttons. */}
-        {pages > 1 && (
-          <>
-            <Button type="button" variant="outline" disabled={page <= 1} onClick={() => onPage(page - 1)}>
-              <Trans>Previous</Trans>
-            </Button>
-            <Button type="button" variant="outline" disabled={page >= pages} onClick={() => onPage(page + 1)}>
-              <Trans>Next</Trans>
-            </Button>
-          </>
-        )}
+        <Button type="button" variant="outline" disabled={page <= 1} onClick={() => onPage(page - 1)}>
+          <Trans>Previous</Trans>
+        </Button>
+        <Button type="button" variant="outline" disabled={page >= pages} onClick={() => onPage(page + 1)}>
+          <Trans>Next</Trans>
+        </Button>
       </div>
     </nav>
   )
@@ -604,8 +601,9 @@ export function FormButtons({ children }: { children: ReactNode }) {
  * in place of the tabs. On the desktop the buttons stay in the form.
  */
 export function PhoneActionBar({ children }: { children: ReactNode }) {
-  // In a popup the buttons stay in it, at its end.
-  if (useContext(InPopupContext)) return <div className="flex gap-2.5 desk:hidden [&>*]:flex-1">{children}</div>
+  // In a popup the buttons stay in it, held at its bottom while the form scrolls.
+  if (useContext(InPopupContext))
+    return <div className="sticky -bottom-4 z-10 -mx-4 -mb-4 flex gap-2.5 border-t border-border bg-card px-4 py-3 desk:hidden [&>*]:flex-1">{children}</div>
   return (
     <>
       <div aria-hidden="true" className="h-[calc(76px+env(safe-area-inset-bottom))] desk:hidden" />

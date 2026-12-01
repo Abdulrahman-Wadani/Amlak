@@ -78,6 +78,11 @@ export function Page({
   const start = back ? "back" : (phoneStart ?? "none")
   const end = phoneEnd ?? (back ? "none" : "bell")
   const phoneLine = phoneSubtitle ?? description
+  // On the phone the top bar already shows the title; the band repeats it only
+  // when the page gives the bar a different one (Home and its greeting). A band
+  // left with nothing else to say is not shown on the phone.
+  const titleInBar = phoneTitle === undefined
+  const bandEmptyOnPhone = titleInBar && !phoneLine && !(phoneActions && actions)
 
   return (
     <div className="mx-auto flex w-full max-w-[1240px] min-w-0 flex-1 flex-col">
@@ -87,11 +92,11 @@ export function Page({
           bar,
         )}
       <main className="box-border flex w-full min-w-0 flex-col gap-4 p-4 desk:gap-6 desk:px-10 desk:pt-8 desk:pb-14">
-        <header className="am-band am-rise box-border flex min-h-(--band-min-h) min-w-0 flex-col justify-center gap-5 bg-foreground p-6 text-white desk:flex-row desk:items-center desk:justify-between desk:gap-8 desk:p-8">
+        <header className={`am-band am-rise box-border ${bandEmptyOnPhone ? "hidden desk:flex" : "flex"} min-h-(--band-min-h) min-w-0 flex-col justify-center gap-5 bg-foreground p-6 text-white desk:flex-row desk:items-center desk:justify-between desk:gap-8 desk:p-8`}>
           <div className="flex min-w-0 flex-col gap-2.5 desk:flex-1">
             {/* On the phone the top bar holds the page's h1, so here the title is not a second one. A div, not a p: while loading, the title is a Skeleton (a div). */}
             <h1 className="m-0 hidden text-[28px] leading-[1.35] font-bold [overflow-wrap:anywhere] desk:block">{title}</h1>
-            <div className="m-0 text-[22px] leading-[1.35] font-bold [overflow-wrap:anywhere] desk:hidden">{title}</div>
+            {!titleInBar && <div className="m-0 text-[22px] leading-[1.35] font-bold [overflow-wrap:anywhere] desk:hidden">{title}</div>}
             {parent && (
               <div className="hidden desk:block">
                 <Link

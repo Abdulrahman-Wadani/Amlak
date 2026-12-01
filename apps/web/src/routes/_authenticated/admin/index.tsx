@@ -95,7 +95,7 @@ function AdminUsers() {
   return (
     <Page
       title={<Trans>Users</Trans>}
-      description={<Trans>All manager and worker accounts. The admin does not see places.</Trans>}
+      description={<Trans>All manager and worker accounts.</Trans>}
       phoneStart="logo"
       bell={false}
       phoneEnd="none"
@@ -161,7 +161,7 @@ function AdminUsers() {
                       <span className="font-semibold [overflow-wrap:anywhere]">
                         {user.id === me?.id ? t`${user.fullname} (you)` : user.fullname}
                       </span>
-                      <span dir="ltr" className="truncate text-start text-[13px] text-muted-foreground">
+                      <span dir="ltr" className="text-start text-[13px] text-muted-foreground [overflow-wrap:anywhere]">
                         {user.email}
                       </span>
                     </span>

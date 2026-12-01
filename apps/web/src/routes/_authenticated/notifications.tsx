@@ -11,7 +11,7 @@ import {
   RefreshCw,
 } from "lucide-react"
 import { Trans } from "@lingui/react/macro"
-import { t } from "@lingui/core/macro"
+import { plural, t } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react"
 import { useAuth } from "@/lib/auth"
 import {
@@ -28,6 +28,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton"
 import { MessageBox } from "@/components/message-box"
 import { ListToolbar, Panel } from "@/components/panel"
+import { EmptyState } from "@/components/states"
 import { Page } from "@/components/page"
 import { useUnread } from "@/components/shell-context"
 import { dateFormat, numberFormat } from "@/lib/format"
@@ -139,19 +140,13 @@ function NotificationsPage() {
     <Page
       title={<Trans>Notifications</Trans>}
       phoneStart="back"
+      // What is new, not a general line; no bell here, this is the bell's page.
       description={
-        <>
-          <Trans>Stay updated with your latest activity and announcements.</Trans>
-          {unreadCount > 0 && (
-            <>
-              {t` · `}
-              <Trans>Unread notifications</Trans>
-              {t`: `}
-              <span className="font-mono">{money(unreadCount)}</span>
-            </>
-          )}
-        </>
+        unreadCount > 0
+          ? plural(unreadCount, { one: "One unread notification.", other: "# unread notifications." })
+          : t`You are up to date.`
       }
+      bell={false}
     >
 
       {/* One card holds the list, its filters and its pages. */}
@@ -166,7 +161,13 @@ function NotificationsPage() {
           filters={
             <div role="group" aria-label={t`Filter notifications`} className="flex min-w-0 flex-wrap gap-2">
               {filterButton("all", <Trans>All</Trans>)}
-              {filterButton("unread", <Trans>Unread</Trans>)}
+              {filterButton(
+                "unread",
+                <>
+                  <Trans>Unread</Trans>
+                  <span className="am-tab-count">{money(unreadCount)}</span>
+                </>,
+              )}
               {filterButton("read", <Trans>Read</Trans>)}
             </div>
           }
@@ -190,40 +191,12 @@ function NotificationsPage() {
           </div>
         )}
 
+        {/* The shared empty state, not a card inside the card. */}
         {!loading && !error && notifications.length === 0 && (
-          <Card
-            style={S(
-              "border: 1px solid var(--border); box-shadow: 2px 2px 0 rgba(27,36,48,0.10)"
-            )}
-          >
-            <CardContent
-              style={S(
-                "padding: 48px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center"
-              )}
-            >
-              <span
-                style={S(
-                  "width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; background: var(--muted); color: var(--muted-foreground)"
-                )}
-              >
-                <Bell size={26} />
-              </span>
-
-              <h3 style={S("font-size: 17px; font-weight: 700; margin: 0")}>
-                <Trans>No notifications</Trans>
-              </h3>
-
-              <p
-                style={S(
-                  "font-size: 14px; color: var(--muted-foreground); margin: 0"
-                )}
-              >
-                <Trans>
-                  You don't have any notifications in this category.
-                </Trans>
-              </p>
-            </CardContent>
-          </Card>
+          <EmptyState
+            title={<Trans>No notifications</Trans>}
+            text={<Trans>You don't have any notifications in this category.</Trans>}
+          />
         )}
 
         {!loading && notifications.length > 0 && (

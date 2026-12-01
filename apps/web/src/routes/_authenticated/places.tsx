@@ -301,11 +301,7 @@ function PlacesPage() {
         />
       </Panel>
 
-      {!isManager && places !== null && places.length > 0 && (
-        <p style={S("margin: 0; font-size: 13px; color: var(--muted-foreground)")}>
-          <Trans>Only the places assigned to you appear here.</Trans>
-        </p>
-      )}
+      {/* The band already says these are the places assigned to the worker. */}
     </Page>
   )
 }

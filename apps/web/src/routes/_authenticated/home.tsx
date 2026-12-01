@@ -311,6 +311,8 @@ function ManagerHome() {
               value={number(checkIns + checkOuts)}
               note={arrivalsNote(checkIns, checkOuts)}
               details={checkIns + checkOuts > 0 ? <TodayDetails rows={today} /> : undefined}
+              // Who arrives and leaves today is the morning's first question: up to three show at once.
+              startOpen={checkIns + checkOuts > 0 && checkIns + checkOuts <= 3}
             />
             <StatCard
               compactOnPhone

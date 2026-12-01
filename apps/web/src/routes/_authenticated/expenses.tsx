@@ -105,7 +105,6 @@ function ExpensesPage() {
   return (
     <Page
       title={<Trans>Expenses</Trans>}
-      description={<Trans>Visible to the manager only.</Trans>}
       phoneActions={false}
       phoneEnd={{ label: t`Add expense`, icon: "plus", onClick: () => setAdding(true) }}
       actions={
@@ -169,7 +168,8 @@ function ExpensesPage() {
               onChange={setFilter}
               tabs={[
                 { key: "ALL" as Filter, label: <Trans>All</Trans>, count: countFor("ALL") },
-                ...CATEGORIES.map((c) => ({ key: c as Filter, label: categoryLabel(c), count: countFor(c) })),
+                // Only the categories this month uses (and the one chosen), not seven chips at 0.
+                ...CATEGORIES.filter((c) => countFor(c) > 0 || filter === c).map((c) => ({ key: c as Filter, label: categoryLabel(c), count: countFor(c) })),
               ]}
             />
           }

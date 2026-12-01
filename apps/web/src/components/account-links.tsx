@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import { Link, type LinkProps } from "@tanstack/react-router"
 import { Trans } from "@lingui/react/macro"
-import { Bell, ChevronRight, Inbox, LogOut, Users, Wallet } from "lucide-react"
+import { Bell, ChartColumn, ChevronRight, Inbox, LogOut, Users, Wallet } from "lucide-react"
 import { useAuth } from "@/lib/auth"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { cn } from "cn"
@@ -28,7 +28,7 @@ export function ManageLinks() {
         <ManageLink link={{ to: "/expenses" }} icon={<Wallet />}>
           <Trans>Expenses</Trans>
         </ManageLink>
-        <ManageLink link={{ to: "/reports" }} icon={<Wallet />}>
+        <ManageLink link={{ to: "/reports" }} icon={<ChartColumn />}>
           <Trans>Financial reports</Trans>
         </ManageLink>
         <ManageLink link={{ to: "/notifications" }} icon={<Bell />}>

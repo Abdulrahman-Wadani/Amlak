@@ -20,6 +20,7 @@ export function StatCard({
   compactOnPhone = false,
   bar,
   details,
+  startOpen = false,
 }: {
   title: ReactNode
   value: ReactNode
@@ -30,8 +31,13 @@ export function StatCard({
   /** A 0-100 progress bar under the note. */
   bar?: number | null
   details?: ReactNode
+  /** Show the details at once (a short list worth seeing without a tap). */
+  startOpen?: boolean
 }) {
-  const [open, setOpen] = useState(false)
+  // Null until the user toggles it: until then startOpen decides, even when it
+  // only turns true after the figures load.
+  const [toggled, setToggled] = useState<boolean | null>(null)
+  const open = toggled ?? startOpen
   const id = useId()
   const tone =
     iconTone === "warn"
@@ -85,7 +91,7 @@ export function StatCard({
             className="am-disclose -ms-3 inline-flex h-11 cursor-pointer items-center gap-1.5 self-start border-0 bg-transparent px-3 text-sm font-semibold text-primary"
             aria-expanded={open}
             aria-controls={id}
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setToggled(!open)}
           >
             <span>{open ? <Trans>Hide details</Trans> : <Trans>Details</Trans>}</span>
             <ChevronDown aria-hidden="true" className={`size-4 ${open ? "rotate-180" : ""}`} strokeWidth={1.8} />
