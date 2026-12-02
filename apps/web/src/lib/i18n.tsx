@@ -9,8 +9,7 @@ import {
   type ReactNode,
 } from "react"
 
-import { i18n, type Messages } from "@lingui/core"
-import { msg } from "@lingui/core/macro"
+import { i18n, setupI18n, type I18n, type Messages } from "@lingui/core"
 import { I18nProvider } from "@lingui/react"
 import type { Language } from "@amlak/shared"
 
@@ -33,11 +32,18 @@ const catalogs: Record<Language, Messages> = {
   ar: arMessages,
 }
 
+/**
+ * A separate translator for one language, for a part of the page written in a
+ * language other than the interface's (a public page in Arabic or English).
+ */
+export function i18nFor(lang: Language): I18n {
+  return setupI18n({ locale: lang, messages: { [lang]: catalogs[lang] } })
+}
+
 function activate(lang: Language) {
   i18n.load(lang, catalogs[lang])
   i18n.activate(lang)
-  // The tab title is the brand, written in the interface language.
-  document.title = i18n._(msg`Amlak`)
+  // The tab title stays "Amlak" (index.html) in both languages.
 }
 
 function readInitialLang(): Language {

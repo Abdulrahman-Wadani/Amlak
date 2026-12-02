@@ -137,8 +137,10 @@ export function TabbedPanel<K extends string>({
             {tabs
               .filter((tab) => opened.includes(tab.key))
               .map((tab) => (
-                // One height for every tab, so the card does not jump when the tab
-                // changes; a longer list scrolls up and down inside it.
+                // Desktop: one height for every tab, so the card does not jump when the
+                // tab changes; a longer list scrolls inside it and, at its end, hands
+                // the scroll on to the page (no overscroll-contain). Phone: no inner
+                // scroll at all; the list is as long as it is and the page scrolls.
                 <div
                   key={tab.key}
                   role="tabpanel"
@@ -147,7 +149,7 @@ export function TabbedPanel<K extends string>({
                   hidden={tab.key !== value}
                   // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling region must be reachable by keyboard
                   tabIndex={0}
-                  className="-mx-1 h-[440px] min-w-0 flex-col overflow-x-hidden overflow-y-auto overscroll-contain px-1 pb-1 [scrollbar-width:thin] desk:h-[420px] [&:not([hidden])]:flex"
+                  className="-mx-1 min-w-0 flex-col px-1 pb-1 [scrollbar-width:thin] desk:h-[420px] desk:overflow-x-hidden desk:overflow-y-auto [&:not([hidden])]:flex"
                 >
                   {tab.content}
                 </div>
@@ -274,7 +276,7 @@ export function ScrollList({
       className={
         inTab
           ? "box-border flex flex-none flex-col gap-3"
-          : `box-border flex max-h-[304px] flex-none snap-y snap-mandatory flex-col gap-3 overflow-x-hidden overflow-y-auto overscroll-contain pe-1 [scrollbar-width:thin] ${scrolls ? "pb-10 [mask-image:linear-gradient(to_bottom,#000_calc(100%-40px),transparent)]" : ""}`
+          : `box-border flex max-h-[304px] flex-none snap-y snap-mandatory flex-col gap-3 overflow-x-hidden overflow-y-auto pe-1 [scrollbar-width:thin] ${scrolls ? "pb-10 [mask-image:linear-gradient(to_bottom,#000_calc(100%-40px),transparent)]" : ""}`
       }
     >
       {children}
@@ -298,7 +300,7 @@ export function Initial({ name, size = 36 }: { name: string; size?: number }) {
     <span
       aria-hidden="true"
       style={{ width: size, height: size }}
-      className="inline-flex flex-none items-center justify-center rounded-full bg-secondary text-[15px] font-bold text-primary"
+      className="inline-flex flex-none items-center justify-center rounded-full bg-secondary text-[15px] font-bold text-primary-hover"
     >
       {name.trim().charAt(0).toUpperCase()}
     </span>
@@ -450,6 +452,8 @@ export function ListFooter({
   const { number } = useFormat()
   if (total === 0) return null
   const pages = Math.max(1, Math.ceil(total / pageSize))
+  // One page: "1 to 4 of 4" says nothing the list does not show.
+  if (pages === 1) return null
   const from = (page - 1) * pageSize + 1
   const to = Math.min(total, page * pageSize)
   return (
@@ -597,8 +601,9 @@ export function FormButtons({ children }: { children: ReactNode }) {
  * in place of the tabs. On the desktop the buttons stay in the form.
  */
 export function PhoneActionBar({ children }: { children: ReactNode }) {
-  // In a popup the buttons stay in it, at its end.
-  if (useContext(InPopupContext)) return <div className="flex gap-2.5 desk:hidden [&>*]:flex-1">{children}</div>
+  // In a popup the buttons stay in it, held at its bottom while the form scrolls.
+  if (useContext(InPopupContext))
+    return <div className="sticky -bottom-4 z-10 -mx-4 -mb-4 flex gap-2.5 border-t border-border bg-card px-4 py-3 desk:hidden [&>*]:flex-1">{children}</div>
   return (
     <>
       <div aria-hidden="true" className="h-[calc(76px+env(safe-area-inset-bottom))] desk:hidden" />
@@ -615,11 +620,14 @@ export function Segmented<K extends string>({
   options,
   value,
   onChange,
+  disabled = false,
 }: {
   label: string
   options: { key: K; label: ReactNode }[]
   value: K
   onChange: (key: K) => void
+  /** A real disabled state: no click and no keyboard. */
+  disabled?: boolean
 }) {
   return (
     <div role="group" aria-label={label} className="grid grid-cols-2 gap-2">
@@ -630,8 +638,9 @@ export function Segmented<K extends string>({
             key={option.key}
             type="button"
             aria-pressed={on}
+            disabled={disabled}
             onClick={() => onChange(option.key)}
-            className={`am-seg flex h-12 cursor-pointer items-center justify-center gap-1.5 border px-3 text-[15px] ${on ? "border-primary bg-primary/8 font-semibold text-primary" : "border-border bg-card font-medium text-foreground"}`}
+            className={`am-seg flex h-12 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 items-center justify-center gap-1.5 border px-3 text-[15px] ${on ? "border-primary bg-primary/8 font-semibold text-primary-hover" : "border-border bg-card font-medium text-foreground"}`}
           >
             {on && <Check aria-hidden="true" className="size-4" strokeWidth={1.8} />}
             {option.label}
@@ -639,5 +648,21 @@ export function Segmented<K extends string>({
         )
       })}
     </div>
+  )
+}
+
+/**
+ * An email that may wrap: it breaks after the "@" first (worker.audit@ /
+ * example.com), not in the middle of a word, and only then wherever it must.
+ */
+export function EmailText({ email }: { email: string }) {
+  const at = email.indexOf("@")
+  if (at < 0) return <bdi dir="ltr">{email}</bdi>
+  return (
+    <bdi dir="ltr" className="[overflow-wrap:break-word]">
+      {email.slice(0, at + 1)}
+      <wbr />
+      {email.slice(at + 1)}
+    </bdi>
   )
 }

@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from "react"
-import { useNavigate } from "@tanstack/react-router"
+import { useRef, useState, type FormEvent } from "react"
+import { useBlocker, useNavigate } from "@tanstack/react-router"
 import { Trans } from "@lingui/react/macro"
 import { t } from "@lingui/core/macro"
 import { CircleAlert } from "lucide-react"
@@ -15,6 +15,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { cn } from "cn"
 import { Field, FieldNeed, FormButtons, InfoRows, Panel, PanelTitle, Segmented, TwoColumns } from "@/components/panel"
 import { toast } from "@/components/toast"
+import { ConfirmDialog } from "@/components/states"
 
 /** A draft or published chip for a content page. */
 export function PublishedChip({ published }: { published: boolean }) {
@@ -46,6 +47,19 @@ export function ContentForm({ token, page }: { token: string; page?: WebContent 
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({})
   const [error, setError] = useState("")
   const [busy, setBusy] = useState(false)
+  const [unpublishing, setUnpublishing] = useState(false)
+  const published = Boolean(current?.is_published)
+  // Unsaved: the fields differ from the saved page (or a new page has text).
+  // On its own page, leaving asks first, as the add popups do; a popup has its own guard.
+  const dirty =
+    title !== (current?.title ?? "") || slug !== (current?.slug ?? "") || body !== (current?.body ?? "")
+  // Set just before the page itself moves on after a save, which must not ask.
+  const saved = useRef(false)
+  const blocker = useBlocker({
+    shouldBlockFn: () => !popup && dirty && !saved.current,
+    enableBeforeUnload: () => !popup && dirty,
+    withResolver: true,
+  })
 
   async function save(publish: boolean) {
     const next: Partial<Record<FieldKey, string>> = {}
@@ -62,12 +76,23 @@ export function ContentForm({ token, page }: { token: string; page?: WebContent 
       const fields = { title: title.trim(), slug: slug.trim(), body, is_published: publish }
       if (current) {
         setCurrent(await updateContent(token, current.id, fields))
-        toast(publish ? t`Page published.` : t`Draft saved.`)
+        toast(
+          publish === current.is_published
+            ? publish
+              ? t`Changes published.`
+              : t`Draft saved.`
+            : publish
+              ? t`Page published.`
+              : t`Page unpublished.`,
+        )
       } else {
         await createContent(token, { ...fields, language })
         toast(publish ? t`Page published.` : t`Draft saved.`)
         if (popup) popup.saved()
-        else await navigate({ to: "/content" })
+        else {
+          saved.current = true
+          await navigate({ to: "/content" })
+        }
       }
     } catch (err) {
       setError(
@@ -78,23 +103,25 @@ export function ContentForm({ token, page }: { token: string; page?: WebContent 
     }
   }
 
+  // Publish and Unpublish go through save, so edits not saved yet go out with them.
   async function togglePublished() {
     if (!current) return
-    setBusy(true)
-    setError("")
-    try {
-      setCurrent(await updateContent(token, current.id, { is_published: !current.is_published }))
-      toast(current.is_published ? t`Page unpublished.` : t`Page published.`)
-    } catch (err) {
-      setError(errorMessage(err))
-    } finally {
-      setBusy(false)
-    }
+    if (current.is_published) setUnpublishing(true)
+    else await save(true)
   }
 
   const link = `${window.location.host}/p/${language}/${slug.trim() || "about"}`
 
   return (
+    <>
+    <ConfirmDialog
+      open={blocker.status === "blocked"}
+      title={<Trans>Leave without saving?</Trans>}
+      text={<Trans>Your changes to this page are not saved and will be lost.</Trans>}
+      confirm={<Trans>Leave</Trans>}
+      onConfirm={() => blocker.proceed?.()}
+      onClose={() => blocker.reset?.()}
+    />
     <TwoColumns
       main={
         <Panel pad="lg">
@@ -110,8 +137,9 @@ export function ContentForm({ token, page }: { token: string; page?: WebContent 
               <span className="text-sm font-semibold">
                 <Trans>Language</Trans><FieldNeed required />
               </span>
-              <div className={current ? "pointer-events-none opacity-60" : undefined} aria-disabled={current ? true : undefined}>
+              <div>
                 <Segmented<ContentLanguage>
+                  disabled={Boolean(current)}
                   label={t`Language`}
                   value={language}
                   onChange={setLanguage}
@@ -127,7 +155,7 @@ export function ContentForm({ token, page }: { token: string; page?: WebContent 
                 </span>
               )}
             </div>
-            <Field id="c-title" required label={<Trans>Address</Trans>} error={errors.title}>
+            <Field id="c-title" required label={<Trans>Title</Trans>} error={errors.title}>
               <Input id="c-title" maxLength={LIMITS.title} dir={language === "ar" ? "rtl" : "ltr"} value={title} aria-invalid={errors.title ? true : undefined} onChange={(e) => setTitle(e.target.value)} />
             </Field>
             <Field
@@ -143,8 +171,14 @@ export function ContentForm({ token, page }: { token: string; page?: WebContent 
             >
               <Input id="c-slug" maxLength={100} dir="ltr" value={slug} aria-invalid={errors.slug ? true : undefined} aria-describedby={errors.slug ? "c-slug-error" : "c-slug-hint"} onChange={(e) => setSlug(e.target.value)} />
             </Field>
-            <Field id="c-body" required label={<Trans>Content</Trans>} error={errors.body}>
-              <Textarea id="c-body" rows={8} maxLength={LIMITS.body} dir={language === "ar" ? "rtl" : "ltr"} value={body} aria-invalid={errors.body ? true : undefined} onChange={(e) => setBody(e.target.value)} />
+            <Field
+              id="c-body"
+              required
+              label={<Trans>Content</Trans>}
+              error={errors.body}
+              hint={<Trans>Leave an empty line between paragraphs. Start a line with ## for a heading.</Trans>}
+            >
+              <Textarea id="c-body" rows={8} maxLength={LIMITS.body} dir={language === "ar" ? "rtl" : "ltr"} value={body} aria-invalid={errors.body ? true : undefined} aria-describedby={errors.body ? "c-body-error" : "c-body-hint"} onChange={(e) => setBody(e.target.value)} />
             </Field>
             {error && (
               <p role="alert" className="m-0 flex items-center gap-1.5 text-[13px] text-destructive">
@@ -154,11 +188,14 @@ export function ContentForm({ token, page }: { token: string; page?: WebContent 
             )}
             <FormButtons>
               {popup && <FormCancel to={{ to: "/content" }} />}
-              <Button type="button" variant="outline" disabled={busy} onClick={() => void save(false)}>
-                <Trans>Save draft</Trans>
-              </Button>
+              {/* A published page saves its changes and stays live; only a draft has Save draft. */}
+              {!published && (
+                <Button type="button" variant="outline" disabled={busy} onClick={() => void save(false)}>
+                  <Trans>Save draft</Trans>
+                </Button>
+              )}
               <Button type="submit" disabled={busy}>
-                <Trans>Publish</Trans>
+                {published ? <Trans>Save changes</Trans> : <Trans>Publish</Trans>}
               </Button>
             </FormButtons>
           </form>
@@ -181,6 +218,18 @@ export function ContentForm({ token, page }: { token: string; page?: WebContent 
             <Button type="button" variant="outline" className="w-full" disabled={busy} onClick={() => void togglePublished()}>
               {current.is_published ? <Trans>Unpublish</Trans> : <Trans>Publish</Trans>}
             </Button>
+            <ConfirmDialog
+              open={unpublishing}
+              title={<Trans>Unpublish this page?</Trans>}
+              text={<Trans>Visitors will no longer see it. Edits you have not saved are saved with it as a draft.</Trans>}
+              confirm={<Trans>Unpublish</Trans>}
+              busy={busy}
+              onConfirm={() => {
+                setUnpublishing(false)
+                void save(false)
+              }}
+              onClose={() => setUnpublishing(false)}
+            />
             {current.is_published && (
               <a
                 href={`/p/${current.language}/${current.slug}`}
@@ -195,5 +244,6 @@ export function ContentForm({ token, page }: { token: string; page?: WebContent 
         )
       }
     />
+    </>
   )
 }

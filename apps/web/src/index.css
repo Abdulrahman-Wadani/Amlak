@@ -65,6 +65,8 @@
   --color-good-900: var(--good-900);
   --color-good-foreground: var(--good-foreground);
   --color-good-hover: var(--good-hover);
+  /* The brand gold, for the mark and accents; status warnings keep the warn tokens. */
+  --color-gold: var(--accent-brand);
   --color-warn-50: var(--warn-50);
   --color-warn-200: var(--warn-200);
   --color-warn: var(--warn);
@@ -173,8 +175,8 @@
 
 /*
  * The navy band at the top of every signed-in page (components/page.tsx): a
- * fixed minimum height, whatever its content. Desktop is the Amlak-Dashboard design (about 206px); the phone value
- * is Amlak-Dashboard-Mobile. The breakpoint is --breakpoint-desk (70rem).
+ * fixed minimum height, whatever its content, so it is the same on every page. Desktop is the Amlak-Dashboard
+ * design (about 206px); the phone value is Amlak-Dashboard-Mobile. The breakpoint is --breakpoint-desk (70rem).
  */
 :root {
   --band-min-h: 176px;
@@ -184,7 +186,7 @@
 @media (min-width: 70rem) {
   :root {
     --band-min-h: 206px;
-    --stat-min-h: 240px;
+    --stat-min-h: 250px;
   }
 }
 
@@ -197,7 +199,6 @@
   }
   html {
     @apply font-sans;
-    scrollbar-gutter: stable;
   }
 }
 
@@ -214,6 +215,14 @@
   }
   .am-band .am-btn:hover {
     filter: brightness(0.94);
+  }
+  /* A destructive button (Delete) keeps its red text on the white, so it never looks like Edit. */
+  .am-band .am-btn.text-destructive {
+    color: var(--destructive) !important;
+  }
+  /* On the navy, the keyboard focus outline is white so it shows. */
+  .am-band .am-btn:focus-visible {
+    outline-color: #fff !important;
   }
   .am-band .am-icon {
     color: #fff !important;

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { AmlakMark } from "@/components/amlak-mark"
 import { Trans } from "@lingui/react/macro"
 import { Globe } from "lucide-react"
 import { LANGUAGE_NAMES, useLanguage } from "@/lib/i18n"
@@ -74,12 +75,7 @@ function Wordmark({ size }: { size: "desk" | "phone" }) {
   const desk = size === "desk"
   return (
     <span className={`flex items-center ${desk ? "gap-[13px]" : "gap-2.5"}`}>
-      <span
-        aria-hidden="true"
-        className={`flex flex-none items-center justify-center bg-white leading-none font-extrabold text-foreground ${desk ? "size-10 text-[22px]" : "size-[30px] text-base"}`}
-      >
-        <Trans comment="Brand glyph: negative-space letter inside the white tile; Arabic uses the letter أ">A</Trans>
-      </span>
+      <AmlakMark onDark className={desk ? "size-10" : "size-[30px]"} />
       <span className={`leading-none font-extrabold text-white ${desk ? "text-[31px]" : "text-[23px]"}`}>
         <Trans comment="Brand wordmark, Latin letters only in English">Amlak</Trans>
       </span>

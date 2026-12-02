@@ -10,7 +10,7 @@ import { errorMessage } from "@/lib/errors"
 import { useFormat } from "@/lib/format"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { WorkerStatusChip } from "@/components/place-shared"
-import { FilterTabs, Initial, Panel } from "@/components/panel"
+import { EmailText, FilterTabs, Initial, Panel } from "@/components/panel"
 import { cn } from "cn"
 import { FormPopup } from "@/components/form-popup"
 import { WorkerForm } from "@/components/worker-form"
@@ -141,7 +141,7 @@ function WorkersPage() {
         )}
 
         {workers !== null && workers.length > 0 && visible.length === 0 && (
-          <EmptyState title={<Trans>No workers have this status.</Trans>} />
+          <EmptyState title={<Trans>No workers with this status</Trans>} />
         )}
 
         {toDelete && (
@@ -207,7 +207,9 @@ function WorkerCard({
           <Initial name={worker.fullname} />
           <span className="flex min-w-0 flex-col leading-[1.5]">
             <span className="font-semibold [overflow-wrap:anywhere]">{worker.fullname}</span>
-            <span className="text-[13px] text-muted-foreground [overflow-wrap:anywhere]">{worker.email}</span>
+            <span className="text-[13px] text-muted-foreground">
+              <EmailText email={worker.email} />
+            </span>
           </span>
         </div>
         <WorkerStatusChip status={worker.status} />

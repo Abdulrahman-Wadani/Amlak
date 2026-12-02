@@ -1,7 +1,8 @@
 import { createContext, useContext, useRef, useState, type ReactNode } from "react"
 import { Link, type LinkProps } from "@tanstack/react-router"
 import { Trans } from "@lingui/react/macro"
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { X } from "lucide-react"
+import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/states"
 import { PopupSections } from "@/components/panel"
@@ -57,9 +58,16 @@ export function FormPopup({
         if (!open) cancel()
       }}
     >
-      <DialogContent className="max-h-[90vh] overflow-x-hidden overflow-y-auto sm:max-w-2xl">
-        <DialogHeader>
+      <DialogContent showCloseButton={false} className="max-h-[90vh] overflow-x-hidden overflow-y-auto sm:max-w-2xl">
+        {/* The title and the close button stay at the top while a long form scrolls. */}
+        <DialogHeader className="sticky -top-4 z-20 -mx-4 -mt-4 flex-row items-center justify-between gap-3 border-b border-border bg-popover px-4 py-2.5">
           <DialogTitle>{title}</DialogTitle>
+          <DialogClose render={<Button variant="ghost" size="icon" className="flex-none" />}>
+            <X aria-hidden="true" />
+            <span className="sr-only">
+              <Trans>Close</Trans>
+            </span>
+          </DialogClose>
         </DialogHeader>
         {/* Any change inside the form (typing, picking, choosing a file) marks it as dirty. */}
         <div

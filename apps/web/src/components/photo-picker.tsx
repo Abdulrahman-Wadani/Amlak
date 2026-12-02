@@ -22,8 +22,9 @@ export function rememberAsked() {
 }
 
 /**
- * "Take a photo" and the photos taken: a dashed button that opens the
- * camera (after the design's camera permission step, the first time) and
+ * "Add photos" and the photos chosen: a dashed button that opens the
+ * phone's camera-or-gallery chooser (after the design's camera permission
+ * step, the first time) and
  * square previews with a delete button each.
  */
 export function PhotoPicker({
@@ -36,7 +37,7 @@ export function PhotoPicker({
 }: {
   photos: File[]
   onChange: (photos: File[]) => void
-  /** The button's text, e.g. "Take a photo" or "Photo after repair". */
+  /** The button's text, e.g. "Add photos" or "Photo after repair". */
   label: ReactNode
   hint?: ReactNode
   max?: number
@@ -58,9 +59,11 @@ export function PhotoPicker({
       <button
         type="button"
         aria-describedby={hint || error ? `${id}-note` : undefined}
+        aria-invalid={error ? true : undefined}
         disabled={photos.length >= max}
         onClick={open}
-        className="flex h-24 w-full cursor-pointer flex-col items-center justify-center gap-1.5 border-[1.5px] border-dashed border-primary bg-primary/6 text-[15px] font-semibold text-primary disabled:cursor-not-allowed disabled:opacity-50"
+        // Red when it is the field in error, like an invalid input.
+        className={`flex h-24 w-full cursor-pointer flex-col items-center justify-center gap-1.5 border-[1.5px] border-dashed text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-50 ${error ? "border-destructive bg-destructive/5 text-destructive" : "border-primary bg-primary/6 text-primary"}`}
       >
         <Camera aria-hidden="true" className="size-6" strokeWidth={1.8} />
         {label}
@@ -69,7 +72,8 @@ export function PhotoPicker({
         ref={input}
         type="file"
         accept="image/*"
-        capture="environment"
+        // No capture attribute: the phone then offers the camera and the
+        // gallery, so a photo already on the phone (e.g. from WhatsApp) works.
         multiple
         className="hidden"
         onChange={(event) => {

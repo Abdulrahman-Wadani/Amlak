@@ -30,6 +30,8 @@ import {
 import { Notice } from "@/components/states"
 import { useStayText } from "@/components/booking-parts"
 import { isE164, toE164 } from "@/components/worker-form"
+import { toast } from "@/components/toast"
+import { focusFirstInvalid } from "@/lib/focus"
 
 type FieldKey =
   | "place"
@@ -114,7 +116,7 @@ export function BookingForm({ placeId: startPlace }: { placeId?: string }) {
     next.notes = tooLong(notes, LIMITS.longText)
     setErrors(next)
     setConflict(null)
-    if (Object.values(next).some(Boolean)) return
+    if (Object.values(next).some(Boolean)) return focusFirstInvalid(event.currentTarget)
 
     setSaving(true)
     setFormError("")
@@ -129,6 +131,7 @@ export function BookingForm({ placeId: startPlace }: { placeId?: string }) {
         total_price: total,
         notes: notes.trim() || undefined,
       })
+      toast(t`Booking added for ${name.trim()}.`)
       popup?.saved()
     } catch (err) {
       const other =
@@ -277,6 +280,8 @@ export function BookingForm({ placeId: startPlace }: { placeId?: string }) {
                 {...invalid("name", "b-name")}
               />
             </Field>
+            {/* Phone and email side by side on the desktop, so the whole form fits a laptop screen without scrolling. */}
+            <FieldRow>
             <Field
               id="b-phone"
               required
@@ -313,6 +318,7 @@ export function BookingForm({ placeId: startPlace }: { placeId?: string }) {
                 {...invalid("email", "b-email")}
               />
             </Field>
+            </FieldRow>
             <FieldRow>
               <Field
                 id="b-count"
@@ -375,7 +381,8 @@ export function BookingForm({ placeId: startPlace }: { placeId?: string }) {
                 {formError}
               </p>
             )}
-            <div className="hidden desk:block">
+            {/* In a popup the buttons are held at its bottom on the desktop too. */}
+            <div className={popup ? "sticky -bottom-4 z-10 -mx-4 -mb-4 hidden border-t border-border bg-card px-4 py-3 desk:block" : "hidden desk:block"}>
               <FormButtons>
                 <FormCancel to={{ to: "/bookings" }} />
                 {save}

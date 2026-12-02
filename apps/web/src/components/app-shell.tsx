@@ -1,8 +1,11 @@
+import { useEffect, useState } from "react"
 import { Link, Outlet, useLocation } from "@tanstack/react-router"
 import { Trans } from "@lingui/react/macro"
 import { t } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react"
 import { useAuth } from "@/lib/auth"
+import { AmlakMark } from "@/components/amlak-mark"
+import { apiPage } from "@/lib/api"
 import {
   currentTab,
   desktopNav,
@@ -27,6 +30,36 @@ export function AppShell({ role }: { role: Role }) {
   )
 }
 
+/**
+ * For the admin, how many support requests wait for a reply, shown on the
+ * Support item of both menus. Read again on every page change.
+ */
+function useOpenSupport(role: Role) {
+  const { accessToken } = useAuth()
+  const pathname = useLocation({ select: (l) => l.pathname })
+  const [open, setOpen] = useState(0)
+  useEffect(() => {
+    if (role !== "ADMIN" || !accessToken) return
+    let alive = true
+    apiPage<unknown>("/support-tickets?status=OPEN&page=1&page_size=1", accessToken)
+      .then((result) => alive && setOpen(result.pagination.total))
+      .catch(() => {})
+    return () => {
+      alive = false
+    }
+  }, [role, accessToken, pathname])
+  return open
+}
+
+function NavCount({ count }: { count: number }) {
+  if (count <= 0) return null
+  return (
+    <span aria-label={t`${count} open`} className="inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] leading-5 font-semibold text-white">
+      {count}
+    </span>
+  )
+}
+
 function Shell({ role }: { role: Role }) {
   useLingui() // re-render the labels when the language changes
   const { tabs, setBar } = useShell()
@@ -47,25 +80,14 @@ function Shell({ role }: { role: Role }) {
   )
 }
 
+/** The Amlak mark at the start of the top bars. */
 export function Brand({ size }: { size: "desk" | "phone" }) {
-  const tile =
-    size === "desk"
-      ? "size-[30px] text-base"
-      : "size-7 text-[15px]"
-  return (
-    <span
-      aria-hidden="true"
-      className={`${tile} flex flex-none items-center justify-center bg-foreground leading-none font-extrabold text-white`}
-    >
-      <Trans comment="Brand glyph: negative-space letter inside the white tile; Arabic uses the letter أ">
-        A
-      </Trans>
-    </span>
-  )
+  return <AmlakMark className={size === "desk" ? "size-[30px]" : "size-7"} />
 }
 
 function DesktopBar({ role }: { role: Role }) {
   const { user } = useAuth()
+  const openSupport = useOpenSupport(role)
   const pathname = useLocation({ select: (l) => l.pathname })
   const section = sectionOf(pathname)
   const name = user?.fullname ?? ""
@@ -96,6 +118,7 @@ function DesktopBar({ role }: { role: Role }) {
               >
                 {item.icon}
                 {item.label}
+                {item.section === "support" && <NavCount count={openSupport} />}
               </Link>
             )
           })}
@@ -109,7 +132,7 @@ function DesktopBar({ role }: { role: Role }) {
         >
           <span
             aria-hidden="true"
-            className="inline-flex size-9 flex-none items-center justify-center rounded-full bg-secondary text-[15px] font-bold text-primary"
+            className="inline-flex size-9 flex-none items-center justify-center rounded-full bg-secondary text-[15px] font-bold text-primary-hover"
           >
             {initial}
           </span>
@@ -125,6 +148,7 @@ function DesktopBar({ role }: { role: Role }) {
 
 function PhoneTabs({ role }: { role: Role }) {
   const pathname = useLocation({ select: (l) => l.pathname })
+  const openSupport = useOpenSupport(role)
   const current = currentTab(role, sectionOf(pathname))
   return (
     <nav
@@ -143,7 +167,14 @@ function PhoneTabs({ role }: { role: Role }) {
             // (Arabic "Users", English "Announcements") widens its tab instead of being cut.
             className={`flex flex-1 flex-col items-center justify-center gap-1 text-xs whitespace-nowrap no-underline ${on ? "font-semibold text-primary" : "font-medium text-muted-foreground"}`}
           >
-            {item.icon}
+            <span className="relative">
+              {item.icon}
+              {item.section === "support" && openSupport > 0 && (
+                <span className="absolute -end-3 -top-1.5">
+                  <NavCount count={openSupport} />
+                </span>
+              )}
+            </span>
             <span>{item.label}</span>
           </Link>
         )
