@@ -119,6 +119,51 @@ textarea:focus-visible,
   transform-origin: 50% 100%;
   animation: am-grow 600ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
+/* The Amlak mark builds itself once: each house rises out of the ground line,
+   left to right, on uneven delays so it reads as one motion. Landing page only. */
+@keyframes am-build {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.am-build path {
+  transform-box: fill-box;
+  animation: am-build 640ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.am-build path:nth-child(2) {
+  animation-delay: 90ms;
+}
+.am-build path:nth-child(3) {
+  animation-delay: 160ms;
+}
+/* Landing sections come in once, when they are well inside the screen (see useReveal); children stagger. */
+.am-inview > * {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 700ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 800ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.am-inview[data-shown] > * {
+  opacity: 1;
+  transform: none;
+}
+.am-inview[data-shown] > :nth-child(2) {
+  transition-delay: 100ms;
+}
+.am-inview[data-shown] > :nth-child(3) {
+  transition-delay: 180ms;
+}
+.am-inview[data-shown] > :nth-child(n + 4) {
+  transition-delay: 240ms;
+}
+/* The landing page glides to a section when a link points at it (reduced motion jumps, below). */
+:root:has(.am-landing) {
+  scroll-behavior: smooth;
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -126,6 +171,10 @@ textarea:focus-visible,
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+  .am-inview > * {
+    opacity: 1;
+    transform: none;
   }
 }
 
