@@ -36,6 +36,11 @@ msgstr "، تم"
 msgid ", not yet"
 msgstr "، لم يتحقق بعد"
 
+#: src/routes/index.tsx:580
+#: src/routes/index.tsx:713
+msgid "(GitHub, opens in a new tab)"
+msgstr "(GitHub، يفتح في تبويب جديد)"
+
 #: src/components/panel.tsx:499
 msgid "(optional)"
 msgstr "(اختياري)"
@@ -217,6 +222,10 @@ msgstr "{range}، {count}"
 msgid "{unreadCount, plural, one {One unread notification.} other {# unread notifications.}}"
 msgstr "{unreadCount, plural, one {إشعار واحد غير مقروء.} other {# إشعارات غير مقروءة.}}"
 
+#: src/routes/index.tsx:724
+msgid "© {year} Amlak. All rights reserved."
+msgstr "© {year} أملاك. جميع الحقوق محفوظة."
+
 #. placeholder {0}: staying.guest_name
 #: src/components/repair-day.tsx:45
 msgid "<0>{0}</0> stays until {leaves}. Choose a day from {leaves} on."
@@ -267,6 +276,8 @@ msgstr "رمز مثل ! أو @"
 #: src/routes/_authenticated/admin/$admin_id.tsx:164
 #: src/routes/_authenticated/profile.tsx:108
 #: src/routes/_authenticated/profile.tsx:121
+#: src/routes/index.tsx:665
+#: src/routes/index.tsx:667
 msgid "Account"
 msgstr "حسابي"
 
@@ -403,6 +414,18 @@ msgstr "أضف أول صفحة بزر صفحة جديدة."
 msgid "Add ticket"
 msgstr "رفع تذكرة"
 
+#: src/routes/index.tsx:490
+msgid "Add your chalet or rest house and what is in it."
+msgstr "أضف الشاليه أو الاستراحة وما فيها من أجهزة."
+
+#: src/routes/index.tsx:597
+msgid "Add your first chalet today."
+msgstr "أضف أول شاليه اليوم."
+
+#: src/routes/index.tsx:116
+msgid "Add your first place"
+msgstr "ابدأ بأول عقار"
+
 #: src/routes/_authenticated/home.tsx:352
 msgid "Add your first place to see it here."
 msgstr "أضف عقارك الأول ليظهر هنا."
@@ -424,6 +447,15 @@ msgstr "أدمن"
 #: src/routes/_authenticated/ticket/$ticket_id.tsx:329
 msgid "After the repair"
 msgstr "بعد الإصلاح"
+
+#: src/routes/index.tsx:362
+#: src/routes/index.tsx:411
+msgid "Al Nakheel Chalet"
+msgstr "شاليه النخيل"
+
+#: src/routes/index.tsx:412
+msgid "Al Rawda Rest House"
+msgstr "استراحة الروضة"
 
 #: src/components/tickets-section.tsx:91
 #: src/routes/_authenticated/admin/index.tsx:26
@@ -481,9 +513,11 @@ msgstr "لديك حساب بالفعل؟ <0>دخول</0>"
 
 #. Brand wordmark, Latin letters only in English
 #. Brand wordmark, Latin letters only in English
+#. Brand wordmark, Latin letters only in English
 #: src/components/app-shell.tsx:116
 #: src/components/auth-layout.tsx:84
 #: src/lib/i18n.tsx:48
+#: src/routes/index.tsx:71
 #: src/routes/p/$lang/$slug.tsx:79
 msgid "Amlak"
 msgstr "أملاك"
@@ -684,12 +718,18 @@ msgstr "أُلغي الحجز."
 #: src/routes/_authenticated/booking/$booking_id.tsx:132
 #: src/routes/_authenticated/bookings.tsx:109
 #: src/routes/_authenticated/place/$place_id.tsx:268
+#: src/routes/index.tsx:637
 msgid "Bookings"
 msgstr "الحجوزات"
 
 #: src/routes/_authenticated/home.tsx:291
 msgid "Bookings today"
 msgstr "حجوزات اليوم"
+
+#: src/routes/index.tsx:210
+#: src/routes/index.tsx:648
+msgid "Bookings, maintenance and expenses for your chalets and rest houses, in one app for you and your workers."
+msgstr "حجوزات الشاليهات والاستراحات، وصيانتها، ومصروفاتها، في تطبيق واحد لك ولعمّالك."
 
 #: src/components/asset-form.tsx:143
 #: src/components/form-popup.tsx:107
@@ -986,6 +1026,10 @@ msgstr "تواصل مع مديرك أو مع الدعم لإعادة تفعيل�
 msgid "Content"
 msgstr "المحتوى"
 
+#: src/routes/index.tsx:413
+msgid "Corniche Apartment"
+msgstr "شقة الكورنيش"
+
 #: src/routes/_authenticated/ticket/$ticket_id.tsx:203
 msgid "Corrective"
 msgstr "تصحيحية"
@@ -1072,6 +1116,7 @@ msgstr "تعذّر تحميل حسابك"
 msgid "Could not load your requests"
 msgstr "تعذّر تحميل طلباتك"
 
+#: src/routes/index.tsx:680
 #: src/routes/signup.tsx:130
 msgid "Create a manager account"
 msgstr "أنشئ حساب مدير"
@@ -1079,6 +1124,10 @@ msgstr "أنشئ حساب مدير"
 #: src/routes/signup.tsx:179
 msgid "Create account"
 msgstr "إنشاء الحساب"
+
+#: src/routes/index.tsx:490
+msgid "Create your account and confirm your email."
+msgstr "أنشئ حسابك وأكّد إيميلك."
 
 #: src/routes/_authenticated/ticket/$ticket_id.tsx:168
 msgid "created the ticket."
@@ -1257,6 +1306,18 @@ msgstr "تجاهل"
 #: src/components/form-popup.tsx:89
 msgid "Discard what you entered?"
 msgstr "تجاهل ما أدخلته؟"
+
+#: src/routes/index.tsx:29
+msgid "Do I need to install an app?"
+msgstr "أحتاج أنزّل تطبيق؟"
+
+#: src/routes/index.tsx:31
+msgid "Do my workers sign up on their own?"
+msgstr "العامل لازم يسجّل بنفسه؟"
+
+#: src/routes/index.tsx:32
+msgid "Does it connect to booking platforms?"
+msgstr "يرتبط مع منصات الحجز؟"
 
 #: src/components/content-form.tsx:30
 msgid "Draft"
@@ -1489,6 +1550,7 @@ msgstr "حُفظ المصروف."
 #: src/routes/_authenticated/reports.tsx:178
 #: src/routes/_authenticated/reports.tsx:217
 #: src/routes/_authenticated/reports.tsx:290
+#: src/routes/index.tsx:432
 msgid "Expenses"
 msgstr "المصروفات"
 
@@ -1580,6 +1642,11 @@ msgstr "الاسم الكامل"
 msgid "Getting the address…"
 msgstr "جارٍ جلب العنوان…"
 
+#: src/routes/index.tsx:110
+#: src/routes/index.tsx:673
+msgid "Go to your home"
+msgstr "انتقل إلى صفحتك الرئيسية"
+
 #: src/components/asset-manage.tsx:14
 #: src/components/place-shared.tsx:99
 msgid "Good"
@@ -1650,8 +1717,22 @@ msgstr "عالية"
 #: src/lib/nav.tsx:166
 #: src/routes/_authenticated/home.tsx:244
 #: src/routes/_authenticated/home.tsx:452
+#: src/routes/index.tsx:133
 msgid "Home"
 msgstr "الرئيسية"
+
+#: src/routes/index.tsx:456
+msgid "How much each chalet made this month."
+msgstr "كم ربح كل شاليه هذا الشهر."
+
+#: src/routes/index.tsx:495
+#: src/routes/index.tsx:692
+msgid "How to start"
+msgstr "كيف تبدأ"
+
+#: src/routes/index.tsx:30
+msgid "I have one chalet. Is Amlak for me?"
+msgstr "عندي شاليه واحد، يناسبني؟"
 
 #: src/routes/forgot-password.tsx:75
 msgid "If the email is registered with us, a message will arrive within minutes."
@@ -1685,6 +1766,7 @@ msgstr "غير نشط"
 #: src/routes/_authenticated/reports.tsx:175
 #: src/routes/_authenticated/reports.tsx:214
 #: src/routes/_authenticated/reports.tsx:286
+#: src/routes/index.tsx:428
 msgid "Income"
 msgstr "الإيرادات"
 
@@ -1708,6 +1790,10 @@ msgstr "لغة الواجهة والرسائل"
 msgid "Invitation sent to {0}."
 msgstr "أُرسلت الدعوة إلى {0}."
 
+#: src/routes/index.tsx:476
+msgid "Invite a worker by email, and they see only the places you assign them. The app and its alerts reach them in Arabic or English."
+msgstr "تدعو العامل بإيميله، ويشوف بس العقارات اللي توكّله عليها. والتطبيق والتنبيهات توصله بالعربي أو الإنجليزي."
+
 #: src/routes/_authenticated/workers.tsx:88
 #: src/routes/_authenticated/workers.tsx:92
 #: src/routes/_authenticated/workers.tsx:98
@@ -1718,11 +1804,19 @@ msgstr "دعوة عامل"
 msgid "Invite your first worker with the Invite worker button."
 msgstr "ادعُ أول عامل بزر دعوة عامل."
 
+#: src/routes/index.tsx:490
+msgid "Invite your workers."
+msgstr "ادعُ عمّالك."
+
 #: src/components/place-shared.tsx:202
 #: src/routes/_authenticated/admin/index.tsx:28
 #: src/routes/_authenticated/workers.tsx:28
 msgid "Invited"
 msgstr "مدعو"
+
+#: src/routes/index.tsx:255
+msgid "Is the chalet free on Thursday night?"
+msgstr "الشاليه فاضي ليلة الخميس؟"
 
 #: src/routes/_authenticated/announcements.tsx:277
 msgid "It arrives at once as a notification, in each person's language, and cannot be taken back."
@@ -1809,6 +1903,14 @@ msgstr "جارٍ التحميل…"
 msgid "Location on the map"
 msgstr "الموقع على الخريطة"
 
+#: src/routes/index.tsx:458
+msgid "Log each expense with a photo of the receipt, and Amlak works out the income, expenses and profit for each place, every month."
+msgstr "سجّل المصروف مع صورة الفاتورة، وأملاك يحسب الإيرادات والمصروفات والربح لكل عقار ولكل شهر."
+
+#: src/routes/index.tsx:337
+msgid "Log the booking. If it clashes with another stay or a planned repair, Amlak refuses it."
+msgstr "سجّل الحجز، وإذا تعارض مع حجز ثاني أو صيانة مجدولة، أملاك يرفضه."
+
 #: src/lib/errors.ts:89
 msgid "Longitude"
 msgstr "خط الطول"
@@ -1831,6 +1933,7 @@ msgstr "القائمة الرئيسية"
 #: src/components/finance-parts.tsx:11
 #: src/lib/nav.tsx:168
 #: src/routes/_authenticated/tickets.tsx:121
+#: src/routes/index.tsx:638
 msgid "Maintenance"
 msgstr "الصيانة"
 
@@ -1870,6 +1973,10 @@ msgstr "تذاكر صيانة الأصل"
 #: src/components/account-links.tsx:23
 msgid "Manage"
 msgstr "الإدارة"
+
+#: src/routes/index.tsx:207
+msgid "Manage your properties day to day without a notebook or WhatsApp."
+msgstr "إدارة العقارات بشكل يومي بدون دفتر ولا واتساب"
 
 #: src/lib/nav.tsx:215
 msgid "Manager"
@@ -2118,6 +2225,14 @@ msgstr "لا يوجد عمّال بهذه الحالة"
 msgid "No workers yet"
 msgstr "لا يوجد عمال حتى الآن"
 
+#: src/routes/index.tsx:29
+msgid "No. Amlak opens in the browser on your phone or computer."
+msgstr "لا، أملاك يفتح من متصفح الجوال أو الكمبيوتر."
+
+#: src/routes/index.tsx:31
+msgid "No. You invite each worker by email, and they join your places."
+msgstr "لا، أنت تدعوه بإيميله وينضم لعقاراتك."
+
 #: src/routes/_authenticated/home.tsx:488
 msgid "None of them is overdue."
 msgstr "لا شيء منها متأخر."
@@ -2129,6 +2244,10 @@ msgstr "غير معيّن على أي عقار. عيّن العمّال من ص�
 #: src/components/place-bookings.tsx:166
 msgid "Not checked in yet; the guest was due earlier."
 msgstr "لم يُسجَّل وصوله بعد، وقد فات موعده."
+
+#: src/routes/index.tsx:32
+msgid "Not for now. You log your bookings in Amlak."
+msgstr "لا حالياً، الحجوزات تسجلها في أملاك."
 
 #: src/components/location-permission.tsx:61
 msgid "Not now"
@@ -2173,6 +2292,10 @@ msgstr "من {0}"
 #: src/components/account-links.tsx:82
 msgid "On this device."
 msgstr "من هذا الجهاز."
+
+#: src/routes/index.tsx:319
+msgid "One calendar for each place, never two stays on the same night."
+msgstr "تقويم لكل عقار، ما يقبل حجزين في نفس الليلة."
 
 #: src/routes/_authenticated/admin/$admin_id.tsx:200
 msgid "Only an account with a verified email can be reactivated."
@@ -2420,7 +2543,14 @@ msgstr "الشهر السابق"
 msgid "Priority"
 msgstr "الأولوية"
 
+#: src/routes/index.tsx:651
+#: src/routes/index.tsx:653
+msgid "Product"
+msgstr "المنتج"
+
 #: src/routes/_authenticated/reports.tsx:220
+#: src/routes/index.tsx:441
+#: src/routes/index.tsx:639
 msgid "Profit"
 msgstr "الربح"
 
@@ -2450,6 +2580,15 @@ msgstr "إعدادات النشر"
 #: src/routes/_authenticated/place/asset/$asset_id.tsx:122
 msgid "Purchase date"
 msgstr "تاريخ الشراء"
+
+#: src/routes/index.tsx:521
+#: src/routes/index.tsx:697
+msgid "Questions"
+msgstr "أسئلة شائعة"
+
+#: src/routes/index.tsx:347
+msgid "Rahim reported it with two photos"
+msgstr "رحيم رفع البلاغ مع صورتين"
 
 #: src/components/worker-form.tsx:272
 #: src/routes/_authenticated/workers.tsx:264
@@ -2503,6 +2642,10 @@ msgstr "صورة الإيصال"
 #: src/routes/_authenticated/notifications.tsx:177
 msgid "Refresh"
 msgstr "تحديث"
+
+#: src/routes/index.tsx:389
+msgid "Regular servicing, like cleaning the ACs every three months, opens its own ticket before it is due."
+msgstr "الصيانة الدورية، مثل تنظيف المكيفات كل 3 شهور، تفتح تذكرتها بنفسها قبل موعدها."
 
 #: src/routes/_authenticated/ticket/$ticket_id.tsx:529
 msgid "Reject"
@@ -2640,6 +2783,7 @@ msgstr "حل الطلب وإرسال الرد"
 
 #: src/components/admin-support.tsx:121
 #: src/components/place-shared.tsx:79
+#: src/routes/index.tsx:366
 msgid "Resolved"
 msgstr "تم حلها"
 
@@ -2666,6 +2810,10 @@ msgstr "الصلاحية"
 #: src/components/place-shared.tsx:228
 msgid "Room"
 msgstr "غرفة"
+
+#: src/routes/index.tsx:349
+msgid "Salem fixed it"
+msgstr "سالم أصلحه"
 
 #: src/lib/format.ts:54
 msgid "SAR"
@@ -2816,6 +2964,8 @@ msgid "Show password"
 msgstr "إظهار كلمة المرور"
 
 #. Page title
+#: src/routes/index.tsx:137
+#: src/routes/index.tsx:685
 #: src/routes/p/$lang/$slug.tsx:94
 #: src/routes/signin.tsx:147
 #: src/routes/signin.tsx:245
@@ -2921,6 +3071,10 @@ msgstr "تظهر هنا المهام التي يعتمدها مديرك لك."
 msgid "Taxes"
 msgstr "ضرائب"
 
+#: src/routes/index.tsx:704
+msgid "Team"
+msgstr "الفريق"
+
 #: src/routes/_authenticated/announcements.tsx:152
 msgid "Text in Arabic"
 msgstr "النص بالعربية"
@@ -2929,13 +3083,43 @@ msgstr "النص بالعربية"
 msgid "Text in English"
 msgstr "النص بالإنجليزية"
 
+#: src/routes/index.tsx:250
+msgid "That is how most chalets are run today. And the first to find the broken AC is the guest."
+msgstr "كذا تدار أغلب الشاليهات اليوم. وأول من يكتشف المكيف الخربان هو الضيف."
+
 #: src/lib/errors.ts:185
 msgid "That place name is already taken."
 msgstr "اسم العقار مستخدم بالفعل."
 
+#: src/routes/index.tsx:330
+msgid "The Amlak booking calendar for one villa: each stay as a bar with the guest's name, and repair days marked."
+msgstr "تقويم الحجوزات في أملاك لفيلا واحدة: كل إقامة شريط باسم الضيف، وأيام الإصلاح معلَّمة."
+
+#: src/routes/index.tsx:323
+msgid "The Amlak booking calendar on a phone."
+msgstr "تقويم الحجوزات في أملاك على الجوال."
+
+#: src/routes/index.tsx:222
+#: src/routes/index.tsx:480
+msgid "The Amlak home screen on a phone."
+msgstr "الشاشة الرئيسية في أملاك على الجوال."
+
+#: src/routes/index.tsx:230
+msgid "The Amlak home screen: tickets waiting for review, today's bookings, maintenance spending and the month's profit."
+msgstr "الشاشة الرئيسية في أملاك: التذاكر بانتظار المراجعة، وحجوزات اليوم، وصرف الصيانة، وربح الشهر."
+
+#: src/routes/index.tsx:553
+#: src/routes/index.tsx:702
+msgid "The Amlak team"
+msgstr "فريق أملاك"
+
 #: src/components/repair-day.tsx:60
 msgid "The assignee gets a notice with the guest’s phone number to contact them."
 msgstr "يصل المكلّف إشعار فيه رقم الضيف ليتواصل معه."
+
+#: src/routes/index.tsx:247
+msgid "The booking is in WhatsApp, the fault is in a voice note, and the receipt is in your pocket."
+msgstr "الحجز في الواتساب، والعطل في رسالة صوتية، والفاتورة في جيبك."
 
 #: src/components/repair-day.tsx:53
 msgid "The booking on this day will be cancelled"
@@ -2992,6 +3176,10 @@ msgstr "غادر الضيف."
 msgid "The guest was due on {0}."
 msgstr "كان موعد وصول الضيف {0}."
 
+#: src/routes/index.tsx:359
+msgid "The hall AC is not cooling"
+msgstr "مكيف الصالة ما يبرد"
+
 #: src/components/worker-form.tsx:195
 msgid "The invitation email and the app are in this language. The worker can change it later."
 msgstr "تصل الدعوة ويظهر التطبيق للعامل بهذه اللغة، ويمكنه تغييرها لاحقاً."
@@ -3040,10 +3228,18 @@ msgstr "سيختفي العقار من القوائم ويبقى سجله في �
 msgid "The place is ready for arrival."
 msgstr "العقار جاهز للوصول."
 
+#: src/routes/index.tsx:271
+msgid "The plumber's bill: 350"
+msgstr "فاتورة السباك: 350"
+
 #: src/components/asset-form.tsx:45
 #: src/components/asset-manage.tsx:33
 msgid "The purchase date cannot be in the future."
 msgstr "تاريخ الشراء لا يمكن أن يكون في المستقبل."
+
+#: src/routes/index.tsx:388
+msgid "The ticket is resolved."
+msgstr "تنحل التذكرة."
 
 #: src/routes/_authenticated/ticket/$ticket_id.tsx:405
 msgid "The ticket status changed."
@@ -3138,6 +3334,7 @@ msgid "This link is already used in this language."
 msgstr "هذا الرابط مستخدم في هذه اللغة."
 
 #: src/routes/_authenticated/reports.tsx:134
+#: src/routes/index.tsx:423
 msgid "This month"
 msgstr "هذا الشهر"
 
@@ -3553,6 +3750,7 @@ msgstr "لغة العامل"
 #: src/routes/_authenticated/places.tsx:36
 #: src/routes/_authenticated/worker/$worker_id.tsx:38
 #: src/routes/_authenticated/workers.tsx:85
+#: src/routes/index.tsx:640
 msgid "Workers"
 msgstr "العمّال"
 
@@ -3616,6 +3814,18 @@ msgstr "البريد أو كلمة المرور غير صحيحة."
 #: src/components/asset-schedules.tsx:48
 msgid "Years"
 msgstr "سنوات"
+
+#: src/routes/index.tsx:30
+msgid "Yes. Start with one place and add more whenever you like."
+msgstr "نعم، تبدأ بعقار واحد وتضيف غيره وقت ما تبي."
+
+#: src/routes/index.tsx:387
+msgid "You approve it and choose who fixes it and when."
+msgstr "توافق وتحدد مين يصلحه ومتى."
+
+#: src/routes/index.tsx:348
+msgid "You approved it for Thursday"
+msgstr "وافقت عليه ليوم الخميس"
 
 #: src/routes/_authenticated/home.tsx:520
 msgid "You are not assigned to a place yet."
@@ -3708,3 +3918,15 @@ msgstr "انتهت جلستك. سجّل الدخول مرة أخرى."
 #: src/routes/_authenticated/ticket/$ticket_id.tsx:266
 msgid "Your task"
 msgstr "مهمتك"
+
+#: src/routes/index.tsx:392
+msgid "Your worker photographs the fault, and you know before the guest."
+msgstr "العامل يصوّر العطل، وأنت تعرف قبل الضيف."
+
+#: src/routes/index.tsx:386
+msgid "Your worker reports it from their phone, with photos."
+msgstr "العامل يرفع البلاغ من جواله مع الصور."
+
+#: src/routes/index.tsx:473
+msgid "Your workers use Amlak in their own language."
+msgstr "عمّالك يشتغلون بلغتهم."

@@ -65,6 +65,8 @@
   --color-good-900: var(--good-900);
   --color-good-foreground: var(--good-foreground);
   --color-good-hover: var(--good-hover);
+  /* The brand gold, for the mark and accents; status warnings keep the warn tokens. */
+  --color-gold: var(--accent-brand);
   --color-warn-50: var(--warn-50);
   --color-warn-200: var(--warn-200);
   --color-warn: var(--warn);
