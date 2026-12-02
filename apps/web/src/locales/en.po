@@ -150,7 +150,7 @@ msgstr "{count, plural, one {Every week} other {Every # weeks}}"
 msgid "{count, plural, one {Every year} other {Every # years}}"
 msgstr "{count, plural, one {Every year} other {Every # years}}"
 
-#: src/components/app-shell.tsx:56
+#: src/components/app-shell.tsx:57
 msgid "{count} open"
 msgstr "{count} open"
 
@@ -243,15 +243,6 @@ msgstr "6 months"
 msgid "8 characters or more"
 msgstr "8 characters or more"
 
-#. Brand glyph: negative-space letter inside the white tile; Arabic uses the letter أ
-#. Brand glyph: negative-space letter inside the white tile; Arabic uses the letter أ
-#. Brand glyph: negative-space letter inside the white tile; Arabic uses the letter أ
-#: src/components/app-shell.tsx:92
-#: src/components/auth-layout.tsx:81
-#: src/routes/p/$lang/$slug.tsx:76
-msgid "A"
-msgstr "A"
-
 #: src/components/expense-form.tsx:179
 msgid "A clear photo of the amount and date."
 msgstr "A clear photo of the amount and date."
@@ -298,7 +289,7 @@ msgstr "Account reactivated."
 msgid "Account status"
 msgstr "Account status"
 
-#: src/components/app-shell.tsx:140
+#: src/components/app-shell.tsx:129
 msgid "Account, {name}, {roleName}"
 msgstr "Account, {name}, {roleName}"
 
@@ -494,8 +485,8 @@ msgstr "All roles"
 msgid "All your active workers are already assigned to this place."
 msgstr "All your active workers are already assigned to this place."
 
-#: src/components/auth-layout.tsx:31
-#: src/components/auth-layout.tsx:64
+#: src/components/auth-layout.tsx:32
+#: src/components/auth-layout.tsx:65
 msgid "All your places, their maintenance and bookings in one place."
 msgstr "All your places, their maintenance and bookings in one place."
 
@@ -514,16 +505,15 @@ msgstr "Already have an account? <0>Sign in</0>"
 #. Brand wordmark, Latin letters only in English
 #. Brand wordmark, Latin letters only in English
 #. Brand wordmark, Latin letters only in English
-#: src/components/app-shell.tsx:116
-#: src/components/auth-layout.tsx:84
-#: src/lib/i18n.tsx:48
+#: src/components/app-shell.tsx:105
+#: src/components/auth-layout.tsx:80
 #: src/routes/index.tsx:71
-#: src/routes/p/$lang/$slug.tsx:79
+#: src/routes/p/$lang/$slug.tsx:78
 msgid "Amlak"
 msgstr "Amlak"
 
 #. placeholder {0}: new Date().getFullYear()
-#: src/routes/p/$lang/$slug.tsx:152
+#: src/routes/p/$lang/$slug.tsx:151
 msgid "Amlak {0}"
 msgstr "Amlak {0}"
 
@@ -1614,7 +1604,7 @@ msgstr "First due date"
 msgid "For account <0>{email}</0>"
 msgstr "For account <0>{email}</0>"
 
-#: src/components/auth-layout.tsx:67
+#: src/components/auth-layout.tsx:68
 msgid "For managers and workers, on phone and desktop."
 msgstr "For managers and workers, on phone and desktop."
 
@@ -1925,8 +1915,8 @@ msgstr "Low"
 msgid "Lowercase English letter"
 msgstr "Lowercase English letter"
 
-#: src/components/app-shell.tsx:109
-#: src/components/app-shell.tsx:166
+#: src/components/app-shell.tsx:98
+#: src/components/app-shell.tsx:155
 msgid "Main menu"
 msgstr "Main menu"
 
@@ -2354,7 +2344,7 @@ msgid "Page deleted."
 msgstr "Page deleted."
 
 #: src/routes/_authenticated/content/$content_id.tsx:33
-#: src/routes/p/$lang/$slug.tsx:112
+#: src/routes/p/$lang/$slug.tsx:111
 msgid "Page not found"
 msgstr "Page not found"
 
@@ -2966,7 +2956,7 @@ msgstr "Show password"
 #. Page title
 #: src/routes/index.tsx:137
 #: src/routes/index.tsx:685
-#: src/routes/p/$lang/$slug.tsx:94
+#: src/routes/p/$lang/$slug.tsx:93
 #: src/routes/signin.tsx:147
 #: src/routes/signin.tsx:245
 msgid "Sign in"
@@ -3342,7 +3332,7 @@ msgstr "This month"
 msgid "This month's stays"
 msgstr "This month's stays"
 
-#: src/routes/p/$lang/$slug.tsx:115
+#: src/routes/p/$lang/$slug.tsx:114
 msgid "This page does not exist or is not published."
 msgstr "This page does not exist or is not published."
 
@@ -3630,7 +3620,7 @@ msgstr "We could not load the asset."
 msgid "We could not load the bookings for this place."
 msgstr "We could not load the bookings for this place."
 
-#: src/routes/p/$lang/$slug.tsx:102
+#: src/routes/p/$lang/$slug.tsx:101
 msgid "We could not load this page. Try again later."
 msgstr "We could not load this page. Try again later."
 

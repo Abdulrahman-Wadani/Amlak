@@ -150,7 +150,7 @@ msgstr "{count, plural, one {كل أسبوع} two {كل أسبوعين} few {ك�
 msgid "{count, plural, one {Every year} other {Every # years}}"
 msgstr "{count, plural, one {كل سنة} two {كل سنتين} few {كل # سنوات} many {كل # سنة} other {كل # سنة}}"
 
-#: src/components/app-shell.tsx:56
+#: src/components/app-shell.tsx:57
 msgid "{count} open"
 msgstr "{count} مفتوحة"
 
@@ -243,15 +243,6 @@ msgstr "6 أشهر"
 msgid "8 characters or more"
 msgstr "8 أحرف على الأقل"
 
-#. Brand glyph: negative-space letter inside the white tile; Arabic uses the letter أ
-#. Brand glyph: negative-space letter inside the white tile; Arabic uses the letter أ
-#. Brand glyph: negative-space letter inside the white tile; Arabic uses the letter أ
-#: src/components/app-shell.tsx:92
-#: src/components/auth-layout.tsx:81
-#: src/routes/p/$lang/$slug.tsx:76
-msgid "A"
-msgstr "أ"
-
 #: src/components/expense-form.tsx:179
 msgid "A clear photo of the amount and date."
 msgstr "صورة واضحة للمبلغ والتاريخ."
@@ -298,7 +289,7 @@ msgstr "أُعيد تفعيل الحساب."
 msgid "Account status"
 msgstr "حالة الحساب"
 
-#: src/components/app-shell.tsx:140
+#: src/components/app-shell.tsx:129
 msgid "Account, {name}, {roleName}"
 msgstr "حسابي، {name}، {roleName}"
 
@@ -494,8 +485,8 @@ msgstr "كل الأدوار"
 msgid "All your active workers are already assigned to this place."
 msgstr "كل عمّالك النشطين معيّنون على هذا العقار."
 
-#: src/components/auth-layout.tsx:31
-#: src/components/auth-layout.tsx:64
+#: src/components/auth-layout.tsx:32
+#: src/components/auth-layout.tsx:65
 msgid "All your places, their maintenance and bookings in one place."
 msgstr "كل عقاراتك وصيانتها وحجوزاتها في مكان واحد."
 
@@ -514,16 +505,15 @@ msgstr "لديك حساب بالفعل؟ <0>دخول</0>"
 #. Brand wordmark, Latin letters only in English
 #. Brand wordmark, Latin letters only in English
 #. Brand wordmark, Latin letters only in English
-#: src/components/app-shell.tsx:116
-#: src/components/auth-layout.tsx:84
-#: src/lib/i18n.tsx:48
+#: src/components/app-shell.tsx:105
+#: src/components/auth-layout.tsx:80
 #: src/routes/index.tsx:71
-#: src/routes/p/$lang/$slug.tsx:79
+#: src/routes/p/$lang/$slug.tsx:78
 msgid "Amlak"
 msgstr "أملاك"
 
 #. placeholder {0}: new Date().getFullYear()
-#: src/routes/p/$lang/$slug.tsx:152
+#: src/routes/p/$lang/$slug.tsx:151
 msgid "Amlak {0}"
 msgstr "أملاك {0}"
 
@@ -1614,7 +1604,7 @@ msgstr "أول موعد"
 msgid "For account <0>{email}</0>"
 msgstr "لحساب <0>{email}</0>"
 
-#: src/components/auth-layout.tsx:67
+#: src/components/auth-layout.tsx:68
 msgid "For managers and workers, on phone and desktop."
 msgstr "للمدراء والعمّال، على الجوال وسطح المكتب."
 
@@ -1925,8 +1915,8 @@ msgstr "منخفضة"
 msgid "Lowercase English letter"
 msgstr "حرف إنجليزي صغير"
 
-#: src/components/app-shell.tsx:109
-#: src/components/app-shell.tsx:166
+#: src/components/app-shell.tsx:98
+#: src/components/app-shell.tsx:155
 msgid "Main menu"
 msgstr "القائمة الرئيسية"
 
@@ -2354,7 +2344,7 @@ msgid "Page deleted."
 msgstr "حُذفت الصفحة."
 
 #: src/routes/_authenticated/content/$content_id.tsx:33
-#: src/routes/p/$lang/$slug.tsx:112
+#: src/routes/p/$lang/$slug.tsx:111
 msgid "Page not found"
 msgstr "الصفحة غير موجودة"
 
@@ -2966,7 +2956,7 @@ msgstr "إظهار كلمة المرور"
 #. Page title
 #: src/routes/index.tsx:137
 #: src/routes/index.tsx:685
-#: src/routes/p/$lang/$slug.tsx:94
+#: src/routes/p/$lang/$slug.tsx:93
 #: src/routes/signin.tsx:147
 #: src/routes/signin.tsx:245
 msgid "Sign in"
@@ -3342,7 +3332,7 @@ msgstr "هذا الشهر"
 msgid "This month's stays"
 msgstr "إقامات هذا الشهر"
 
-#: src/routes/p/$lang/$slug.tsx:115
+#: src/routes/p/$lang/$slug.tsx:114
 msgid "This page does not exist or is not published."
 msgstr "هذه الصفحة غير موجودة أو غير منشورة."
 
@@ -3630,7 +3620,7 @@ msgstr "تعذر تحميل بيانات الأصل."
 msgid "We could not load the bookings for this place."
 msgstr "تعذّر تحميل حجوزات هذا العقار."
 
-#: src/routes/p/$lang/$slug.tsx:102
+#: src/routes/p/$lang/$slug.tsx:101
 msgid "We could not load this page. Try again later."
 msgstr "تعذر تحميل هذه الصفحة. حاول لاحقًا."
 
