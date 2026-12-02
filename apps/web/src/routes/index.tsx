@@ -9,6 +9,7 @@ import { useAuth } from "@/lib/auth"
 import { LanguageButton } from "@/components/auth-layout"
 import { AmlakMark } from "@/components/amlak-mark"
 import { buttonVariants } from "@/components/ui/button"
+import { formatNumber } from "@/lib/format"
 
 export const Route = createFileRoute("/")({
   component: Landing,
@@ -412,8 +413,6 @@ function MoneyCard() {
     { place: msg`Corniche Apartment`, income: 7600, expenses: 900 },
   ]
   const max = 18400
-  // Latin digits in both languages, as everywhere in the app.
-  const number = new Intl.NumberFormat("en-US")
   return (
     <div
       aria-hidden="true"
@@ -439,7 +438,7 @@ function MoneyCard() {
           <div className="flex items-baseline justify-between gap-3">
             <span className="font-semibold">{i18n._(row.place)}</span>
             <span className="text-sm text-muted-foreground">
-              <Trans>Profit</Trans> <span className="font-mono font-semibold text-good-700">{number.format(row.income - row.expenses)}</span>
+              <Trans>Profit</Trans> <span className="font-mono font-semibold text-good-700">{formatNumber(row.income - row.expenses, i18n.locale)}</span>
             </span>
           </div>
           <div className="flex flex-col gap-1">
