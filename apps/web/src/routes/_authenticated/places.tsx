@@ -38,8 +38,8 @@ const STATS = [
 
 type StatKey = (typeof STATS)[number]["key"]
 
-// Three rows of three cards at 1440.
-const PAGE_SIZE = 12
+// Two rows of three cards on a computer; the pager shows the rest.
+const PAGE_SIZE = 6
 
 function PlacesPage() {
   const { accessToken, user } = useAuth()
