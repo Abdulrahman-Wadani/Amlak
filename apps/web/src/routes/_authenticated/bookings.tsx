@@ -56,6 +56,9 @@ function BookingsPage() {
   // Every repair with a day this month, corrective or preventive, open or done.
   const [repairs, setRepairs] = useState<Ticket[]>([])
   const [failed, setFailed] = useState(false)
+  // Which place, month and retry the calendar on screen (or the last error) belongs to.
+  const [loadedKey, setLoadedKey] = useState("")
+  const [failedKey, setFailedKey] = useState("")
   const [reload, setReload] = useState(0)
 
   useEffect(() => {
@@ -77,31 +80,35 @@ function BookingsPage() {
   useEffect(() => {
     if (!accessToken || !placeId) return
     let alive = true
-    setBookings(null)
-    setFailed(false)
+    // The calendar on screen stays while the next place or month loads, so the
+    // page keeps its height and its scroll; it only dims.
+    const key = `${placeId}|${isoDay(month)}|${reload}`
     const from = isoDay(month)
     const to = isoDay(new Date(month.getFullYear(), month.getMonth() + 1, 0))
-    listAllBookingsForPlace(accessToken, placeId, { from, to })
-      .then((list) => alive && setBookings(list.sort((a, b) => a.check_in_date.localeCompare(b.check_in_date))))
-      .catch(() => alive && setFailed(true))
-    listAllTickets(accessToken, { place_id: placeId })
-      .then(
-        (list) =>
-          alive &&
-          setRepairs(
-            list.filter(
-              (ticket) =>
-                ticket.due_date && ticket.due_date >= from && ticket.due_date <= to && (ticket.status === "APPROVED" || ticket.status === "COMPLETED"),
-            ),
+    Promise.all([
+      listAllBookingsForPlace(accessToken, placeId, { from, to }),
+      listAllTickets(accessToken, { place_id: placeId }).catch(() => []),
+    ])
+      .then(([list, tickets]) => {
+        if (!alive) return
+        setBookings(list.sort((a, b) => a.check_in_date.localeCompare(b.check_in_date)))
+        setRepairs(
+          tickets.filter(
+            (ticket) =>
+              ticket.due_date && ticket.due_date >= from && ticket.due_date <= to && (ticket.status === "APPROVED" || ticket.status === "COMPLETED"),
           ),
-      )
-      .catch(() => alive && setRepairs([]))
+        )
+        setLoadedKey(key)
+      })
+      .catch(() => alive && setFailedKey(key))
     return () => {
       alive = false
     }
   }, [accessToken, placeId, month, reload])
 
   const place = places?.find((p) => p.id === placeId)
+  const key = `${placeId}|${isoDay(month)}|${reload}`
+  const loading = loadedKey !== key
   const [adding, setAdding] = useState(false)
 
   return (
@@ -154,15 +161,15 @@ function BookingsPage() {
               ))}
             </ToolbarSelect>
           </ListToolbar>
-          {failed ? (
+          {failed || failedKey === key ? (
             <LoadError title={<Trans>Could not load bookings</Trans>} onRetry={() => setReload((n) => n + 1)} />
           ) : bookings === null || !place ? (
             <LoadingList />
           ) : (
-            <>
+            <div aria-busy={loading} className={`flex flex-col gap-5 transition-opacity duration-150 ${loading ? "opacity-60" : ""}`}>
               <MonthCalendar month={month} bookings={bookings} repairs={repairs} today={todayIn(place.timezone)} onMonth={setMonth} />
               <MonthStays bookings={bookings} today={todayIn(place.timezone)} />
-            </>
+            </div>
           )}
         </Panel>
       )}
