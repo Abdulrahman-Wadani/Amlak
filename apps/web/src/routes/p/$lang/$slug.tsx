@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
+import { AmlakMark } from "@/components/amlak-mark"
 import { Link, createFileRoute } from "@tanstack/react-router"
 import { Trans } from "@lingui/react/macro"
 import { I18nProvider } from "@lingui/react"
@@ -72,9 +73,7 @@ function PublicContentPage() {
     <div lang={language ?? undefined} dir={language ? dir : undefined} className="flex min-h-screen flex-col bg-background text-[15px] leading-[1.6] text-foreground">
       <header className="flex h-[60px] items-center justify-between gap-3 border-b border-border bg-card px-4 desk:h-[72px] desk:px-10">
         <Link to="/" className="flex min-h-11 items-center gap-2.5 text-foreground no-underline">
-          <span aria-hidden="true" className="flex size-7 items-center justify-center bg-foreground text-[15px] font-extrabold text-white desk:size-[30px]">
-            <Trans comment="Brand glyph: negative-space letter inside the white tile; Arabic uses the letter أ">A</Trans>
-          </span>
+          <AmlakMark className="size-7 desk:size-[30px]" />
           <span className="text-xl font-extrabold desk:text-[23px]">
             <Trans comment="Brand wordmark, Latin letters only in English">Amlak</Trans>
           </span>

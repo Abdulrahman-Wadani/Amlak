@@ -4,6 +4,7 @@ import { Trans } from "@lingui/react/macro"
 import { t } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react"
 import { useAuth } from "@/lib/auth"
+import { AmlakMark } from "@/components/amlak-mark"
 import { apiPage } from "@/lib/api"
 import {
   currentTab,
@@ -79,21 +80,9 @@ function Shell({ role }: { role: Role }) {
   )
 }
 
+/** The Amlak mark at the start of the top bars. */
 export function Brand({ size }: { size: "desk" | "phone" }) {
-  const tile =
-    size === "desk"
-      ? "size-[30px] text-base"
-      : "size-7 text-[15px]"
-  return (
-    <span
-      aria-hidden="true"
-      className={`${tile} flex flex-none items-center justify-center bg-foreground leading-none font-extrabold text-white`}
-    >
-      <Trans comment="Brand glyph: negative-space letter inside the white tile; Arabic uses the letter أ">
-        A
-      </Trans>
-    </span>
-  )
+  return <AmlakMark className={size === "desk" ? "size-[30px]" : "size-7"} />
 }
 
 function DesktopBar({ role }: { role: Role }) {
