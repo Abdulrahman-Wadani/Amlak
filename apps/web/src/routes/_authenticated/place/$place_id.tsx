@@ -16,7 +16,7 @@ import {
   type DashboardPlace,
 } from "@/lib/api"
 import { apiError, errorMessage } from "@/lib/errors"
-import { useFormat } from "@/lib/format"
+import { moneyDigits, useFormat } from "@/lib/format"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "cn"
@@ -130,7 +130,9 @@ function PlaceDetailPage() {
 
   const where = place && (
     <>
-      <TypeLabel type={place.place_type} />, {place.city}
+      <TypeLabel type={place.place_type} />
+      {t`, `}
+      {place.city}
     </>
   )
 
@@ -195,7 +197,7 @@ function PlaceDetailPage() {
         <>
           {/* The place's information on top (cards of one height), then one card with one list at a time. */}
           <div className="grid items-stretch gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))] desk:gap-6">
-            <InfoPanel place={place} isManager={isManager} />
+            <InfoPanel place={place} />
             {budget}
             {!isManager && (
               <Panel>
@@ -280,7 +282,7 @@ function BudgetPanel({
   budget: NonNullable<DashboardPlace["maintenance_budget"]>
   timeZone: string
 }) {
-  const { money, number, date } = useFormat()
+  const { amount, currency, number, date } = useFormat()
   const month = date(new Date(), { month: "long", timeZone })
   const share = budget.budget > 0 ? Math.min(100, (budget.spent / budget.budget) * 100) : 100
   const over = budget.spent > budget.budget
@@ -291,11 +293,11 @@ function BudgetPanel({
       </PanelTitle>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <span className="text-[32px] leading-[1.2] font-bold whitespace-nowrap">
-          <span className="font-mono tabular-nums">{number(budget.spent, { maximumFractionDigits: 2 })}</span>{" "}
-          <span className="text-[0.8em]">{budget.currency}</span>
+          <span className="font-mono tabular-nums">{number(budget.spent, moneyDigits(budget.spent))}</span>{" "}
+          <span className="text-[0.8em]">{currency(budget.currency)}</span>
         </span>
         <span className="text-sm text-muted-foreground">
-          <Trans>of {money(budget.budget, budget.currency, { maximumFractionDigits: 0 })}</Trans>
+          <Trans>of {amount(budget.budget, budget.currency)}</Trans>
         </span>
       </div>
       <div aria-hidden="true" className="h-2 overflow-hidden bg-secondary">
@@ -365,7 +367,7 @@ function AssetsPanel({
       ) : assets.length === 0 ? (
         <p className="m-0 border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
           {isManager ? (
-            <Trans>No assets yet. Add an asset to start tracking this property.</Trans>
+            <Trans>No assets yet. Add an asset to start tracking this place.</Trans>
           ) : (
             <Trans>No assets yet.</Trans>
           )}
@@ -530,8 +532,8 @@ function WorkersPanel({
   )
 }
 
-/** Status, type and address; Managers also see the currency and the time zone. */
-function InfoPanel({ place, isManager }: { place: Place | null; isManager: boolean }) {
+/** Status, type and address. */
+function InfoPanel({ place }: { place: Place | null }) {
   return (
     <Panel labelledBy="info-title" className="gap-2">
       <PanelTitle id="info-title">
@@ -545,12 +547,7 @@ function InfoPanel({ place, isManager }: { place: Place | null; isManager: boole
             { label: <Trans>Status</Trans>, value: <StatusBadge status={String(place.status)} /> },
             { label: <Trans>Type</Trans>, value: <TypeLabel type={place.place_type} /> },
             { label: <Trans>Address</Trans>, value: place.address || place.city },
-            ...(isManager
-              ? [
-                  { label: <Trans>Currency</Trans>, value: <bdi dir="ltr">{place.currency}</bdi> },
-                  { label: <Trans>Time zone</Trans>, value: <bdi dir="ltr">{place.timezone}</bdi> },
-                ]
-              : []),
+            // No currency or time zone rows: every place uses riyals and Saudi time for now.
           ]}
         />
       )}

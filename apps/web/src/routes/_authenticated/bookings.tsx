@@ -12,11 +12,35 @@ import { Page } from "@/components/page"
 import { AddBookingPopup } from "@/components/booking-form"
 import { ListToolbar, Panel, ToolbarSelect } from "@/components/panel"
 import { EmptyState, LoadError, LoadingList } from "@/components/states"
-import { MonthCalendar, isoDay } from "@/components/booking-parts"
+import { MonthCalendar, isoDay, useStayText } from "@/components/booking-parts"
+import { DetailRow } from "@/components/home-parts"
+import { BookingStatusChip } from "@/components/place-shared"
 
 export const Route = createFileRoute("/_authenticated/bookings")({
   component: BookingsPage,
 })
+
+const LAST_PLACE = "amlak.bookingsPlace"
+
+/** The place the calendar opens on: the one chosen last time, else the first active place, else the first. */
+function startingPlace(list: Place[]): string | undefined {
+  let last: string | null = null
+  try {
+    last = localStorage.getItem(LAST_PLACE)
+  } catch {
+    // Private windows may refuse storage; fall back to an active place.
+  }
+  if (last && list.some((place) => place.id === last)) return last
+  return (list.find((place) => place.status === "ACTIVE") ?? list[0])?.id
+}
+
+function rememberPlace(id: string) {
+  try {
+    localStorage.setItem(LAST_PLACE, id)
+  } catch {
+    // Not remembered; the next visit opens on an active place.
+  }
+}
 
 /** A place's bookings, a month at a time: the calendar and the month's list. */
 function BookingsPage() {
@@ -41,7 +65,8 @@ function BookingsPage() {
       .then((list) => {
         if (!alive) return
         setPlaces(list)
-        if (list[0]) setPlaceId((current) => current || list[0].id)
+        const start = startingPlace(list)
+        if (start) setPlaceId((current) => current || start)
       })
       .catch(() => alive && setFailed(true))
     return () => {
@@ -118,7 +143,10 @@ function BookingsPage() {
         // One card holds the place and its calendar.
         <Panel className="gap-5" holdsSections>
           <ListToolbar>
-            <ToolbarSelect id="booking-place" label={t`Place`} value={placeId} onChange={setPlaceId} disabled={!places}>
+            <ToolbarSelect id="booking-place" label={t`Place`} value={placeId} onChange={(id) => {
+              setPlaceId(id)
+              rememberPlace(id)
+            }} disabled={!places}>
               {places?.map((item) => (
                 <option key={item.id} value={item.id}>
                   {item.place_name}
@@ -131,10 +159,55 @@ function BookingsPage() {
           ) : bookings === null || !place ? (
             <LoadingList />
           ) : (
-            <MonthCalendar month={month} bookings={bookings} repairs={repairs} today={todayIn(place.timezone)} onMonth={setMonth} />
+            <>
+              <MonthCalendar month={month} bookings={bookings} repairs={repairs} today={todayIn(place.timezone)} onMonth={setMonth} />
+              <MonthStays bookings={bookings} today={todayIn(place.timezone)} />
+            </>
           )}
         </Panel>
       )}
     </Page>
+  )
+}
+
+/**
+ * The month's stays as a list under the calendar: guest, dates and status,
+ * each opening its booking. Today's arrivals come first. On the phone the
+ * calendar's bars are too thin for names, so this is where they are read.
+ */
+function MonthStays({ bookings, today }: { bookings: Booking[]; today: string }) {
+  const stay = useStayText()
+  const shown = bookings
+    .filter((booking) => booking.status !== "CANCELLED")
+    .sort((a, b) => Number(b.check_in_date === today) - Number(a.check_in_date === today) || a.check_in_date.localeCompare(b.check_in_date))
+  return (
+    <section aria-labelledby="month-stays" className="flex flex-col">
+      <h2 id="month-stays" className="m-0 pb-1 text-base font-bold">
+        <Trans>This month's stays</Trans>
+      </h2>
+      {shown.length === 0 ? (
+        <p className="m-0 py-2.5 text-sm text-muted-foreground">
+          <Trans>No stays this month.</Trans>
+        </p>
+      ) : (
+        <div className="flex flex-col divide-y divide-border">
+          {shown.map((booking) => (
+            <DetailRow
+              key={booking.id}
+              bookingId={booking.id}
+              title={
+                booking.check_in_date === today && booking.status === "CONFIRMED" ? (
+                  <Trans>Arrives today: {booking.guest_name}</Trans>
+                ) : (
+                  <bdi>{booking.guest_name}</bdi>
+                )
+              }
+              sub={stay(booking)}
+              end={<BookingStatusChip status={booking.status} />}
+            />
+          ))}
+        </div>
+      )}
+    </section>
   )
 }

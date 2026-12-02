@@ -19,6 +19,8 @@ import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Field, FieldRow, FormButtons, NativeSelect, Panel, PanelTitle } from "@/components/panel"
 import { FormCancel, FormPopup, useFormPopup } from "@/components/form-popup"
+import { toast } from "@/components/toast"
+import { focusFirstInvalid } from "@/lib/focus"
 
 function repeats(schedule: Schedule): string {
   const count = schedule.interval_count
@@ -236,7 +238,7 @@ function ScheduleForm({
     if (!due) next.due = t`Choose the first due date.`
     if (!Number.isInteger(before) || before < 0 || before > 60) next.lead = t`Enter a whole number from 0 to 60.`
     setErrors(next)
-    if (Object.values(next).some(Boolean)) return
+    if (Object.values(next).some(Boolean)) return focusFirstInvalid(event.currentTarget)
 
     setSaving(true)
     setFormError("")
@@ -249,6 +251,7 @@ function ScheduleForm({
         lead_days: before,
         default_assignee_id: chosen || undefined,
       })
+      toast(t`Maintenance schedule added.`)
       popup?.saved()
     } catch (err) {
       setFormError(errorMessage(err))

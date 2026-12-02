@@ -34,14 +34,16 @@ export function useStayText() {
 
 /** The colours of a stay in the calendar, those of the booking status chips. */
 const STAY_TONE: Record<string, string> = {
-  CONFIRMED: "bg-info text-white desk:border-info",
-  CHECKED_IN: "bg-good text-white desk:border-good",
+  // The -700 shades, so white names reach 4.5:1 (info and good alone gave 3.4 and 3.7).
+  CONFIRMED: "bg-info-700 text-white desk:border-info-700",
+  CHECKED_IN: "bg-good-700 text-white desk:border-good-700",
   CHECKED_OUT: "bg-muted-foreground/50 desk:border-border desk:bg-secondary desk:text-muted-foreground",
 }
 
 /** The colours of a repair in the calendar. */
 const REPAIR_TONE: Record<string, string> = {
-  CORRECTIVE: "border-warn bg-warn text-white",
+  // Dark text on the gold: white on it was 2.6:1.
+  CORRECTIVE: "border-warn bg-warn text-foreground",
   PREVENTIVE: "border-warn bg-warn-50 text-warn-900",
 }
 
@@ -67,7 +69,7 @@ export function MonthCalendar({
   today: string
   onMonth: (month: Date) => void
 }) {
-  const { dateFormat } = useFormat()
+  const { dateFormat, lang } = useFormat()
   const stay = useStayText()
   const year = month.getFullYear()
   const index = month.getMonth()
@@ -75,7 +77,8 @@ export function MonthCalendar({
   const days = new Date(year, index + 1, 0).getDate()
   const title = dateFormat({ month: "long", year: "numeric" }).format(first)
   const longDay = dateFormat({ weekday: "long" })
-  const shortDay = dateFormat({ weekday: "short" })
+  // Arabic "short" weekdays are the full names, which run together in a phone's narrow columns.
+  const shortDay = dateFormat({ weekday: lang === "ar" ? "narrow" : "short" })
   // Sunday first, as in the design; 4 Jan 2026 was a Sunday.
   const weekdays = Array.from({ length: 7 }, (_, i) => new Date(2026, 0, 4 + i))
   const stays = bookings.filter((b) => b.status !== "CANCELLED")
@@ -157,6 +160,8 @@ export function MonthCalendar({
                   params={{ booking_id: booking.id }}
                   aria-label={t`${booking.guest_name}, ${stay(booking)}`}
                   title={`${booking.guest_name} · ${stay(booking)}`}
+                  // The bar follows the name's own direction, so a Latin name in Arabic is cut at its end, not its start.
+                  dir="auto"
                   className={`mt-auto box-border block h-1.5 w-full min-w-0 truncate border-0 text-xs leading-[22px] font-semibold no-underline after:absolute after:inset-0 after:content-[''] desk:h-6 desk:border desk:px-1.5 ${STAY_TONE[booking.status] ?? STAY_TONE.CONFIRMED} ${starts ? "rounded-s-[3px]" : "desk:border-s-0"} ${ends ? "rounded-e-[3px]" : "desk:border-e-0"}`}
                 >
                   <span aria-hidden="true" className="hidden desk:inline">
@@ -171,8 +176,8 @@ export function MonthCalendar({
       <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0 text-[13px] text-muted-foreground">
         {(
           [
-            ["CONFIRMED", "bg-info", <Trans key="c">Confirmed</Trans>],
-            ["CHECKED_IN", "bg-good", <Trans key="s">Staying</Trans>],
+            ["CONFIRMED", "bg-info-700", <Trans key="c">Confirmed</Trans>],
+            ["CHECKED_IN", "bg-good-700", <Trans key="s">Staying</Trans>],
             ["CHECKED_OUT", "bg-muted-foreground/50", <Trans key="o">Checked out</Trans>],
             ["CORRECTIVE", "bg-warn", <Trans key="r">Repair (no bookings that day)</Trans>],
             ["PREVENTIVE", "border border-warn bg-warn-50", <Trans key="p">Periodic maintenance</Trans>],

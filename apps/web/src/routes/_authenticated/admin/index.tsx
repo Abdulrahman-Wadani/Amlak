@@ -8,7 +8,7 @@ import { apiPage } from "@/lib/api"
 import { roleLabel } from "@/lib/nav"
 import { useFormat } from "@/lib/format"
 import { Page } from "@/components/page"
-import { FilterTabs, Initial, ListFooter, ListToolbar, Panel, ToolbarSearch, ToolbarSelect } from "@/components/panel"
+import { EmailText, FilterTabs, Initial, ListFooter, ListToolbar, Panel, ToolbarSearch, ToolbarSelect } from "@/components/panel"
 import { UserStatusChip } from "@/components/place-shared"
 import { EmptyState, LoadError, LoadingList } from "@/components/states"
 import { LIMITS } from "@/lib/limits"
@@ -95,7 +95,7 @@ function AdminUsers() {
   return (
     <Page
       title={<Trans>Users</Trans>}
-      description={<Trans>All manager and worker accounts. The admin does not see places.</Trans>}
+      description={<Trans>All manager and worker accounts.</Trans>}
       phoneStart="logo"
       bell={false}
       phoneEnd="none"
@@ -161,8 +161,8 @@ function AdminUsers() {
                       <span className="font-semibold [overflow-wrap:anywhere]">
                         {user.id === me?.id ? t`${user.fullname} (you)` : user.fullname}
                       </span>
-                      <span dir="ltr" className="truncate text-start text-[13px] text-muted-foreground">
-                        {user.email}
+                      <span dir="ltr" className="text-start text-[13px] text-muted-foreground">
+                        <EmailText email={user.email} />
                       </span>
                     </span>
                   </span>

@@ -11,7 +11,7 @@ import {
   RefreshCw,
 } from "lucide-react"
 import { Trans } from "@lingui/react/macro"
-import { t } from "@lingui/core/macro"
+import { plural, t } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react"
 import { useAuth } from "@/lib/auth"
 import {
@@ -28,6 +28,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton"
 import { MessageBox } from "@/components/message-box"
 import { ListToolbar, Panel } from "@/components/panel"
+import { EmptyState } from "@/components/states"
 import { Page } from "@/components/page"
 import { useUnread } from "@/components/shell-context"
 import { dateFormat, numberFormat } from "@/lib/format"
@@ -128,60 +129,54 @@ function NotificationsPage() {
     }).format(new Date(date))
   }
 
+  // The same filter look as every other list (am-tab), so the chosen one is blue here too.
   const filterButton = (value: FilterType, label: ReactNode) => (
-    <Button
-      type="button"
-      variant="outline"
-      size="sm"
-      onClick={() => setFilter(value)}
-      className="am-btn"
-      style={S(
-        `height: 40px; padding: 0 16px; background: ${
-          filter === value ? "var(--foreground)" : "transparent"
-        }; color: ${
-          filter === value ? "#fff" : "var(--foreground)"
-        }; border: 1px solid ${
-          filter === value ? "var(--foreground)" : "var(--border)"
-        }; font-weight: 600`
-      )}
-    >
+    <button type="button" className="am-tab" aria-pressed={filter === value} onClick={() => setFilter(value)}>
       {label}
-    </Button>
+    </button>
   )
 
   return (
     <Page
       title={<Trans>Notifications</Trans>}
       phoneStart="back"
+      // What is new, not a general line; no bell here, this is the bell's page.
       description={
-        <>
-          <Trans>Stay updated with your latest activity and announcements.</Trans>
-          {unreadCount > 0 && (
-            <>
-              {t` · `}
-              <Trans>Unread notifications</Trans>
-              {t`: `}
-              <span className="font-mono">{money(unreadCount)}</span>
-            </>
-          )}
-        </>
+        unreadCount > 0
+          ? plural(unreadCount, { one: "One unread notification.", other: "# unread notifications." })
+          : t`You are up to date.`
       }
+      bell={false}
+      phoneEnd="none"
     >
 
       {/* One card holds the list, its filters and its pages. */}
       <Panel className="gap-5">
         <ListToolbar
-          end={
-            <Button type="button" variant="outline" onClick={loadNotifications} disabled={loading}>
-              <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
-              <Trans>Refresh</Trans>
-            </Button>
-          }
           filters={
-            <div role="group" aria-label={t`Filter notifications`} className="flex min-w-0 flex-wrap gap-2">
+            // Refresh sits at the end of the filters' row, not on a row of its own.
+            // Refresh lines up with the first row of filters if they ever wrap.
+            <div className="flex min-w-0 items-start justify-between gap-2">
+            {/* Tighter tabs on the phone, so all three and Refresh fit on one line in Arabic too. */}
+            <div role="group" aria-label={t`Filter notifications`} className="flex min-w-0 flex-wrap gap-2 max-desk:[&>.am-tab]:px-2">
               {filterButton("all", <Trans>All</Trans>)}
-              {filterButton("unread", <Trans>Unread</Trans>)}
+              {filterButton(
+                "unread",
+                <>
+                  <Trans>Unread</Trans>
+                  {/* No "0": it took the room that kept the three filters on one line in Arabic. */}
+                  {unreadCount > 0 && <span className="am-tab-count">{money(unreadCount)}</span>}
+                </>,
+              )}
               {filterButton("read", <Trans>Read</Trans>)}
+            </div>
+            {/* Icon only on the phone, so it stays in the filters' row; the label is still read out. */}
+            <Button type="button" variant="outline" className="flex-none" onClick={loadNotifications} disabled={loading} aria-label={t`Refresh`}>
+              <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
+              <span className="hidden desk:inline">
+                <Trans>Refresh</Trans>
+              </span>
+            </Button>
             </div>
           }
         />
@@ -204,40 +199,12 @@ function NotificationsPage() {
           </div>
         )}
 
+        {/* The shared empty state, not a card inside the card. */}
         {!loading && !error && notifications.length === 0 && (
-          <Card
-            style={S(
-              "border: 1px solid var(--border); box-shadow: 2px 2px 0 rgba(27,36,48,0.10)"
-            )}
-          >
-            <CardContent
-              style={S(
-                "padding: 48px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center"
-              )}
-            >
-              <span
-                style={S(
-                  "width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; background: var(--muted); color: var(--muted-foreground)"
-                )}
-              >
-                <Bell size={26} />
-              </span>
-
-              <h3 style={S("font-size: 17px; font-weight: 700; margin: 0")}>
-                <Trans>No notifications</Trans>
-              </h3>
-
-              <p
-                style={S(
-                  "font-size: 14px; color: var(--muted-foreground); margin: 0"
-                )}
-              >
-                <Trans>
-                  You don't have any notifications in this category.
-                </Trans>
-              </p>
-            </CardContent>
-          </Card>
+          <EmptyState
+            title={<Trans>No notifications</Trans>}
+            text={<Trans>You don't have any notifications in this category.</Trans>}
+          />
         )}
 
         {!loading && notifications.length > 0 && (

@@ -100,9 +100,9 @@ export function fieldLabel(field: string): string {
     case "title":
       return t`Title`
     case "slug":
-      return t`Slug`
+      return t`Link`
     case "body":
-      return t`Body`
+      return t`Content`
     case "language":
     case "preferred_language":
       return t`Language`

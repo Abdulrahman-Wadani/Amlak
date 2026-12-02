@@ -167,7 +167,7 @@ export function desktopNav(role: Role): NavItem[] {
         { section: "places", to: "/places", label: <Trans>Places</Trans>, icon: <NavIcon name="places" /> },
         { section: "tickets", to: "/tickets", label: <Trans>Maintenance</Trans>, icon: <NavIcon name="tickets" /> },
         { section: "bookings", to: "/bookings", label: <Trans>Bookings</Trans>, icon: <NavIcon name="bookings" /> },
-        { section: "finance", to: "/expenses", label: <Trans>Finance</Trans>, icon: <NavIcon name="finance" /> },
+        { section: "finance", to: "/reports", label: <Trans>Finance</Trans>, icon: <NavIcon name="finance" /> },
         { section: "workers", to: "/workers", label: <Trans>Workers</Trans>, icon: <NavIcon name="people" /> },
       ]
   }
